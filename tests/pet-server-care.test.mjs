@@ -139,6 +139,24 @@ await test("local service is loopback-only and token-guarded", async () => {
   assert.match(preflight.headers["access-control-allow-headers"], /x-magpie-pet-token/i);
 });
 
+// The dashboard HTML carries window.PET_TOKEN. A sandboxed iframe on any site
+// can reach 127.0.0.1 with Host: 127.0.0.1:<port> and Origin: null, so if the
+// HTML answer carried access-control-allow-origin, that page could read the
+// token and drive every /api/* route. app.html and "/" must answer with no CORS
+// headers at all; ordinary page assets keep them.
+await test("dashboard HTML never carries CORS headers, even to Origin: null", async () => {
+  for (const path of ["/", "/app.html"]) {
+    const res = await httpJson(serverA.port, path, { headers: { origin: "null" } });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers["access-control-allow-origin"], undefined, `${path} must not send ACAO`);
+    assert.equal(res.headers["access-control-allow-methods"], undefined, `${path} must not send ACAM`);
+    assert.match(res.text, /window\.PET_TOKEN=/, `${path} must still be the token-bearing dashboard`);
+  }
+  const asset = await httpJson(serverA.port, "/app.js", { headers: { origin: "null" } });
+  assert.equal(asset.status, 200);
+  assert.equal(asset.headers["access-control-allow-origin"], "null");
+});
+
 await test("state exposes default care snapshot, collection and frames after spawn", async () => {
   const res = await httpJson(serverA.port, "/api/state");
   assert.equal(res.status, 200);
