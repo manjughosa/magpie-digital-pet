@@ -13,6 +13,7 @@
   <h1>宠物</h1>
   <p class="muted small" id="sub">烧 token，养电子宠物</p>
   <div class="gear-wrap">
+    <button type="button" class="quest-entry" id="quest-open" aria-haspopup="dialog" aria-controls="quest-book"><span class="quest-mark" aria-hidden="true">!</span><span>入门</span></button>
     <button type="button" class="gear-btn" id="difficulty-gear" aria-haspopup="true" aria-expanded="false"
       title="养成难度选择" aria-label="养成难度选择">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"
@@ -313,6 +314,27 @@
 
   <div id="say" role="status" aria-live="polite"></div>
 </main>
+
+<dialog class="quest-book" id="quest-book" aria-labelledby="quest-title" aria-describedby="quest-intro">
+  <div class="quest-paper">
+    <header class="quest-heading">
+      <div><p class="quest-kicker">旅伴手记</p><h2 id="quest-title">初入数字世界</h2></div>
+      <button type="button" class="quest-close" id="quest-close" aria-label="关闭入门手记" autofocus>×</button>
+    </header>
+    <p class="quest-intro" id="quest-intro">八条小提示，陪你开始这段旅程。</p>
+    <ul class="quest-list">
+      <li><span class="quest-icon" data-quest-icon="energy" aria-hidden="true"></span><div><h3>让旅伴成长</h3><p>使用 Agent 的 token 会喂给出战伙伴；展示只切换你正在看的宠物。</p></div></li>
+      <li><span class="quest-icon" data-quest-icon="snack" aria-hidden="true"></span><div><h3>照顾它的状态</h3><p>留意饱食、心情、精力与清洁，良好状态让成长更顺利。</p></div></li>
+      <li><span class="quest-icon" data-quest-icon="pin" aria-hidden="true"></span><div><h3>约定进化方向</h3><p>亲密达到 50、状态良好时，可花碎片锁定分支，进化后会消耗亲密。</p></div></li>
+      <li><span class="quest-icon" data-quest-icon="egg" aria-hidden="true"></span><div><h3>延续新的旅程</h3><p>进化至幼年期 II 起可再领新蛋；进化树可用闲置蛋召回曾拥有的形态。</p></div></li>
+      <li><span class="quest-icon" data-quest-icon="patrol" aria-hidden="true"></span><div><h3>去远处看看</h3><p>派伙伴探险、归来领取收获，攒下碎片为栖息地添置装饰。</p></div></li>
+      <li><span class="quest-icon" data-quest-icon="check" aria-hidden="true"></span><div><h3>收下旅途奖励</h3><p>每日目标完成会自动发奖，也别忘了领取已达成的成就奖励。</p></div></li>
+      <li><span class="quest-icon" data-quest-icon="pet" aria-hidden="true"></span><div><h3>慢慢建立羁绊</h3><p>摸摸、玩耍、适时清洁和一起探险，都能增进亲密。</p></div></li>
+      <li><span class="quest-icon" data-quest-icon="shard" aria-hidden="true"></span><div><h3>积攒数据碎片</h3><p>领取探险收获、完成每日目标与领取成就奖励，都能获得碎片。</p></div></li>
+    </ul>
+    <p class="quest-colophon">随时可从右上角「入门」翻阅</p>
+  </div>
+</dialog>
 
 <div class="gate" id="confirm-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
     <div class="gate-box">

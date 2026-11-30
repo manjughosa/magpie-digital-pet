@@ -1,6 +1,6 @@
 {
   "name": "magpie-digital-pet",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Unofficial third-party plugin. A virtual pet page for the magpie gateway: routed usage feeds the active partner, with local care, expeditions and collections. Depends on @jcendal/opencode-digital-pet 0.18.0; pixel sprite frames are extracted from that Apache-2.0 package's TUI bundle. Polls magpie's own usage API; never touches agents' contexts.",
   "type": "module",
   "main": "./index.mjs",

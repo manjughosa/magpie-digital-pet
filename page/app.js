@@ -4968,6 +4968,36 @@ let busy = false;
 // 获取新蛋确认：点一下待确认，再点一下才真的换蛋。没有倒计时，点别的按钮就取消。
 let spawnArmed = false;
 
+// Native modal supplies keyboard focus containment and Escape dismissal.
+const questBook = $("quest-book");
+const questOpen = $("quest-open");
+const questSeenKey = "magpie_pet_quest_seen";
+for (const el of document.querySelectorAll("[data-quest-icon]")) {
+  el.append(svgIcon(el.dataset.questIcon));
+}
+try {
+  if (!localStorage.getItem(questSeenKey)) questOpen.classList.add("is-unread");
+} catch {}
+questOpen.addEventListener("animationend", () => questOpen.classList.remove("is-unread"));
+questOpen.addEventListener("click", () => {
+  closeGear();
+  questBook.showModal();
+  questOpen.classList.remove("is-unread");
+  try { localStorage.setItem(questSeenKey, "1"); } catch {}
+});
+$("quest-close").addEventListener("click", () => questBook.close());
+questBook.addEventListener("close", () => questOpen.focus({ preventScroll: true }));
+let questBackdropDown = false;
+const outsideQuest = (event) => {
+  const rect = questBook.getBoundingClientRect();
+  return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+};
+questBook.addEventListener("pointerdown", (event) => { questBackdropDown = outsideQuest(event); });
+questBook.addEventListener("click", (event) => {
+  if (questBackdropDown && outsideQuest(event)) questBook.close();
+  questBackdropDown = false;
+});
+
 const gearBtnEl = $("difficulty-gear");
 if (gearBtnEl) {
   gearBtnEl.addEventListener("click", (e) => {

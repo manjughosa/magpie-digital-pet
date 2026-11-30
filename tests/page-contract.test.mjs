@@ -65,6 +65,8 @@ test("every gameplay button is a data-command button; archive tabs are separate"
     if (/\bclass="[^"]*tab-btn/.test(btn)) continue;
     // 右上角养成难度齿轮：只是开菜单，本身不发命令（选项按钮由 app.js 生成）
     if (/\bid="difficulty-gear"/.test(btn)) continue;
+    // 入门手记只打开或关闭说明，不发送游戏命令。
+    if (/\bid="quest-(open|close)"/.test(btn)) continue;
     // 三级菜单那个「更多…」：也只开合子菜单，不发命令
     if (/\bid="cheat-more"/.test(btn)) continue;
     // 不可逆确认框的「取消」：只关框（真正执行的是带 data-command 的那个确认键）
