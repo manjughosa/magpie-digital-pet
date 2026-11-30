@@ -10,6 +10,7 @@ import {
   careSummary,
   createDefaultCareState,
   decayCareState,
+  evaluatePetStatuses,
 } from "../lib/pet.care-rules.mjs";
 
 let failures = 0;
@@ -209,6 +210,43 @@ test("careSummary reports a mood label and attention flag", () => {
 
   const neglected = careSummary({ ...createDefaultCareState("p1", 0), satiety: 10, mood: 5 });
   assert.equal(neglected.needsAttention, true);
+});
+
+test("evaluatePetStatuses covers weak (4-low), sick, single debuffs, radiant, bonded, and decay/action modifiers", () => {
+  const base = createDefaultCareState("p1", 0);
+
+  // 1. 羸弱（四项全低）
+  const weakState = { ...base, satiety: 10, mood: 10, energy: 22, hygiene: 10 };
+  const weakEv = evaluatePetStatuses(weakState);
+  assert.equal(weakEv.flags.weak, true);
+  assert.equal(weakEv.xpMultiplier, 0.75);
+  assert.equal(weakEv.blockVisitors, true);
+  assert.equal(weakEv.blockPlay.reason, "weak");
+  assert.equal(weakEv.blockExpedition.reason, "weak");
+  assert.equal(careSummary(weakState).moodLabel, "羸弱");
+  assert.equal(applyCareAction(weakState, "play", 0).reason, "weak");
+
+  // 2. 饿肚子拦截玩耍，闹别扭拦截清洁亲密加成
+  const hungry = { ...base, satiety: 20 };
+  assert.equal(applyCareAction(hungry, "play", 0).reason, "hungry");
+  const grumpyDirty = { ...base, mood: 15, hygiene: 20, bond: 5 };
+  const cleaned = applyCareAction(grumpyDirty, "clean", 0);
+  assert.equal(cleaned.ok, true);
+  assert.equal(cleaned.state.bond, 5, "grumpy mood blocks extra bond from clean");
+
+  // 3. 脏兮兮加速心情衰减 ×1.5，深度羁绊 (bond >= 50) 减缓衰减 ×0.8
+  const dirtyDecayed = decayCareState({ ...base, hygiene: 20, mood: 50 }, 1 * HOUR);
+  assert.ok(Math.abs(dirtyDecayed.mood - (50 - 1.5 * 1.5)) < 0.01);
+  const bondedDecayed = decayCareState({ ...base, bond: 50, satiety: 80 }, 1 * HOUR);
+  assert.ok(Math.abs(bondedDecayed.satiety - (80 - 2 * 0.8)) < 0.01);
+
+  // 4. 元气满满 + 心意相通
+  const radiant = evaluatePetStatuses({ ...base, satiety: 80, mood: 80, energy: 80, hygiene: 80, bond: 80 });
+  assert.equal(radiant.flags.radiant, true);
+  assert.equal(radiant.flags.bonded, true);
+  assert.equal(radiant.xpMultiplier, 1.1);
+  assert.ok(radiant.statuses.some((s) => s.id === "radiant" && s.tone === "buff"));
+  assert.ok(radiant.statuses.some((s) => s.id === "bonded" && s.label === "心意相通"));
 });
 
 if (failures > 0) {

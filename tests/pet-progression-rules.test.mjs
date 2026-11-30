@@ -133,6 +133,41 @@ test("claimExpedition is deterministic for the same random source", () => {
   assert.equal(other.ok, true);
 });
 
+test("startExpedition and claimExpedition apply named status debuffs and buffs", () => {
+  const base = createDefaultCareState("p1", 0);
+  const hungry = startExpedition({ careState: { ...base, satiety: 10 }, activeExpedition: null, kind: "patrol", nowMs: 0 });
+  assert.equal(hungry.ok, false);
+  assert.equal(hungry.reason, "hungry");
+
+  const weak = startExpedition({
+    careState: { ...base, satiety: 10, mood: 10, energy: 20, hygiene: 10 },
+    activeExpedition: null,
+    kind: "patrol",
+    nowMs: 0,
+  });
+  assert.equal(weak.ok, false);
+  assert.equal(weak.reason, "weak");
+
+  const exp = runningExpedition({ kind: "field", endsAt: EXPEDITIONS.field.durationMs });
+  const grumpyClaim = claimExpedition({
+    expedition: exp,
+    nowMs: exp.endsAt,
+    random: () => 0,
+    careState: { ...base, mood: 10 },
+  });
+  assert.equal(grumpyClaim.ok, true);
+  assert.equal(grumpyClaim.reward.fragments, Math.round(EXPEDITIONS.field.fragments * 0.75));
+
+  const radiantClaim = claimExpedition({
+    expedition: exp,
+    nowMs: exp.endsAt,
+    random: () => 0,
+    careState: { ...base, satiety: 85, mood: 85, energy: 85, hygiene: 85, bond: 80 },
+  });
+  assert.equal(radiantClaim.ok, true);
+  assert.equal(radiantClaim.reward.fragments, EXPEDITIONS.field.fragments + 2);
+});
+
 test("evaluateDailyGoals applies the fixed 2 care / 1 expedition / 10 feed thresholds", () => {
   const goals = evaluateDailyGoals({ careEventsToday: 2, fedRequestsToday: 10, expeditionClaimsToday: 1 });
   assert.equal(goals.length, 3);

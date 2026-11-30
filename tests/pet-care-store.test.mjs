@@ -17,6 +17,7 @@ import {
   DIFFICULTY_CHEAT,
   DIFFICULTY_KNOWN,
   RESET_CARE_USES_COST,
+  eggRedeemCost,
 } from "../lib/pet.care-store.mjs";
 import { EXPEDITIONS } from "../lib/pet.care-rules.mjs";
 
@@ -101,7 +102,7 @@ test("reopening the database runs migrations once and keeps data", () => {
     .all()
     .map((row) => row.name);
   raw.close();
-  assert.equal(version, 7);
+  assert.equal(version, 8);
   assert.ok(columns.includes("cooldown_pet"), "v3 migration must add cooldown_pet");
   assert.ok(columns.includes("snack_burst_used"), "v7 migration must add snack_burst_used");
   assert.ok(columns.includes("play_burst_used"), "v7 migration must add play_burst_used");
@@ -109,6 +110,7 @@ test("reopening the database runs migrations once and keeps data", () => {
     "magpie_pet_achievements",
     "magpie_pet_care_events",
     "magpie_pet_care_state",
+    "magpie_pet_consumed_eggs",
     "magpie_pet_daily",
     "magpie_pet_egg_gate",
     "magpie_pet_expeditions",
@@ -172,14 +174,19 @@ test("performAction allows four snacks before cooldown and persists the count", 
   store.close();
 });
 
-test("resetCareUses costs two fragments and clears only snack/play uses and cooldowns", () => {
+test("resetCareUses costs two fragments and clears snack/play/clean/rest uses and cooldowns", () => {
   const databasePath = freshDbPath();
   const store = createCareStore({ databasePath });
   const t0 = 1_000_000;
   for (let i = 0; i < 4; i += 1) {
     assert.equal(store.performAction("p1", "snack", t0 + i, {}).ok, true);
   }
-  assert.ok(store.getCareSnapshot("p1", t0 + 4).state.cooldowns.snack > t0 + 4);
+  assert.equal(store.performAction("p1", "clean", t0 + 4, {}).ok, true);
+  assert.equal(store.performAction("p1", "rest", t0 + 5, {}).ok, true);
+  const beforeReset = store.getCareSnapshot("p1", t0 + 6).state;
+  assert.ok(beforeReset.cooldowns.snack > t0 + 6);
+  assert.ok(beforeReset.cooldowns.clean > t0 + 6);
+  assert.ok(beforeReset.cooldowns.rest > t0 + 6);
 
   const raw = new Database(databasePath);
   raw.run(
@@ -194,6 +201,8 @@ test("resetCareUses costs two fragments and clears only snack/play uses and cool
   const snapshot = store.getCareSnapshot("p1", t0 + 10);
   assert.equal(snapshot.state.cooldowns.snack, 0);
   assert.equal(snapshot.state.cooldowns.play, 0);
+  assert.equal(snapshot.state.cooldowns.clean, 0);
+  assert.equal(snapshot.state.cooldowns.rest, 0);
   assert.deepEqual(snapshot.state.burstUses, { snack: 0, play: 0 });
   assert.equal(store.getCollection().fragments, 3);
 
@@ -453,6 +462,19 @@ test("cheat gear is a known level, kept out of the six-gear menu", () => {
   store.setSetting("difficulty", DIFFICULTY_CHEAT.value);
   assert.equal(store.getSetting("difficulty", "1"), "0.01");
   store.close();
+});
+
+test("eggRedeemCost scales linearly with stage 1..7 and rejects eggs or invalid stages", () => {
+  assert.equal(eggRedeemCost(0), null);
+  assert.equal(eggRedeemCost(1), 1);
+  assert.equal(eggRedeemCost(2), 2);
+  assert.equal(eggRedeemCost(3), 3);
+  assert.equal(eggRedeemCost(4), 4);
+  assert.equal(eggRedeemCost(5), 5);
+  assert.equal(eggRedeemCost(6), 6);
+  assert.equal(eggRedeemCost(7), 7);
+  assert.equal(eggRedeemCost(8), null);
+  assert.equal(eggRedeemCost(-1), null);
 });
 
 if (failures > 0) {

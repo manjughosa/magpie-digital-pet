@@ -72,7 +72,7 @@ test("every gameplay button is a data-command button; archive tabs are separate"
     assert.ok(/\bdata-command="[^"]+"/.test(btn), `button missing data-command: ${btn}`);
   }
   const tabs = [...html.matchAll(/data-tab="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(tabs, ["dex", "events", "gens", "collection", "actions"]);
+  assert.deepEqual(tabs, ["dex", "evo", "events", "gens", "collection", "actions"]);
 });
 
 test("all pet-* and digital-pet-* commands have buttons", () => {
@@ -216,6 +216,11 @@ test("canvas pointer interactions are wired: petting, click, hover, drag, dblcli
   assert.ok(js.includes("dizzyUntil"), "fast-swipe dizzy missing");
   assert.ok(js.includes("inter.dragX"), "drag offset missing");
   assert.ok(js.includes("inter.hover"), "hover highlight missing");
+  assert.ok(js.includes("habitatVisitorsEnabled") && js.includes("setHabitatVisitorsEnabled"), "habitat visitor toggle wiring missing");
+  assert.ok(js.includes("dex-meta-row") && js.includes("is-engine") && js.includes("is-frozen"), "dex card status/freeze/active-ring wiring missing");
+  assert.ok(js.includes("care-status-strip") && js.includes("drawPetStatusAura") && js.includes("drawPixelMatrix"), "status strip & bespoke 16-bit VFX wiring missing");
+  assert.ok(css.includes(".dex-card.is-engine") && css.includes(".dex-chip.is-frozen") && css.includes(".habitat-mode-btn"), "dex card & habitat toggle styles missing");
+  assert.ok(css.includes(".care-status-strip") && css.includes(".status-pill.is-severe") && css.includes(".dex-chip.is-severe"), "status pill & severe debuff styles missing");
 });
 
 test("renderScene draws from a local frame set, never bare window.frames", () => {
@@ -274,6 +279,41 @@ test("养成难度的标签认作弊档，不会兜底成「普通」", () => {
   assert.ok(js.includes("String(value) === cheatValue ? cheat : null"), "档位名要认得三级菜单的作弊档");
   assert.ok(js.includes("levelOf(current)?.label"), "顶栏与提示用的是解析后的档位名");
   assert.ok(html.includes("养成难度选择"), "齿轮标题还在");
+});
+
+test("evolution tree tab and egg-redeem controls are wired cleanly", () => {
+  for (const id of ["panel-evo", "evo-tree", "evo-nav", "evo-egg-count", "evo-bg-canvas", "evo-hud", "ui-tooltip"]) {
+    assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
+  }
+  assert.ok(js.includes("paintEvoTree"), "paintEvoTree missing");
+  assert.ok(js.includes('command("pet-redeem-egg", focus.id)'), "pet-redeem-egg wiring missing");
+  assert.ok(js.includes("is-silhouette"), "unowned species silhouette class missing");
+  assert.ok(js.includes("evoExpanded") && js.includes("evoMode") && js.includes("evo-bud"), "top-down expandable tree missing");
+  assert.ok(js.includes("createElementNS") && js.includes("svgIcon"), "SVG icon helper missing");
+  assert.ok(js.includes("bindUiTooltips") && css.includes(".ui-tooltip"), "floating RPG tooltip missing");
+  assert.ok(css.includes(".evo-focus-card") && css.includes(".evo-edge-glow"), "evo tree circuit & HUD styles missing");
+  assert.ok(html.includes('id="pet-attr-badge"'), "hero attribute badge missing");
+  assert.ok(html.includes('class="dev-fold"'), "developer fold wrapper missing");
+  assert.ok(js.includes("deco-caption"), "scene gallery caption missing");
+  assert.match(css, /\.deco-grid\s*\{[^}]*grid-auto-rows:/, ".deco-grid must set explicit grid-auto-rows so scene cards never stack");
+  assert.match(css, /\.archive\s*\{[^}]*overflow:\s*hidden/, ".archive must clip internal scroll panels");
+  assert.match(css, /\.tab-panel\s*\{[^}]*overflow:\s*hidden/, ".tab-panel must constrain internal scroll height");
+  assert.match(css, /\.action-grid\s*\{[^}]*align-content:\s*start/, ".action-grid must align rows to start");
+});
+
+test("2D habitat dynamics: 20% smaller main pet, pacing, depth visitors, weather and speech bubbles", () => {
+  assert.ok(js.includes("PET_PNG_SCALE = 4"), "main pet PNG scale must be 4 (20% smaller than 5)");
+  assert.ok(js.includes("const petActor =") && js.includes("updatePetActor"), "1D horizontal pacing state machine missing");
+  assert.ok(js.includes("updateVisitors") && js.includes("drawVisitors"), "depth-layered background visitors missing");
+  assert.ok(js.includes("drawAmbientParticles") && js.includes("drawTimeAtmosphere"), "ambient weather particles missing");
+  assert.ok(js.includes("drawPetBubble") && js.includes("showPetBubble"), "local speech bubble missing");
+  assert.ok(js.includes("requestAnimationFrame(step)"), "smooth rAF animation loop missing in restartAnimation");
+  assert.ok(js.includes("syncHabitatCanvasSize"), "full-width canvas sync missing");
+  assert.ok(js.includes("matchesMain"), "anti-clone visitor filtering missing");
+  assert.ok(js.includes("DEPTH_LANES") && js.includes("visitorFootY"), "multi-lane 2.5D depth system missing");
+  assert.ok(js.includes("isHabitatFullscreen") && js.includes("initHabitatFullscreen") && css.includes("is-habitat-fullscreen"), "fullscreen interactive habitat missing");
+  assert.ok(js.includes("inter.dragX = Math.max(min - petActor.x"), "full-width pet drag range missing");
+  assert.match(css, /#pet-canvas\s*\{[^}]*width:\s*100%/, "#pet-canvas must span 100% width of habitat sky");
 });
 
 if (failures > 0) {

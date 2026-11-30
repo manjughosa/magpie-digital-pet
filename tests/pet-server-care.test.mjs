@@ -976,6 +976,225 @@ await test("the rebuilt save still feeds: gauge grows and the receipt keeps the 
 
 await serverC.close();
 
+// ---------------------------------------------------------------- group D --
+// 蛋蛋兑换（pet-redeem-egg）+ 进化图元数据
+const dbD = freshDbPath();
+const adapterD = createPetAdapter({ databasePath: dbD, notifyGate: () => false });
+await adapterD.runCommand("digital-pet-spawn");
+const serverD = createPetServer({ adapter: adapterD, port: 0, notifyGate: () => false });
+assert.equal(await serverD.start(), true);
+authToken = serverD.apiToken;
+
+await test("state exposes idleEggs and evolution graph metadata on dex entries", async () => {
+  const res = await httpJson(serverD.port, "/api/state");
+  assert.equal(res.status, 200);
+  assert.equal(res.json.idleEggs, 0, "only active egg exists, so 0 idle eggs");
+  const egg = res.json.dex.find((d) => d.id === "0-001");
+  const botamon = res.json.dex.find((d) => d.id === "1-001");
+  const agumon = res.json.dex.find((d) => d.id === "3-001");
+  assert.ok(Array.isArray(egg.next) && egg.next.includes("1-001"));
+  assert.equal(egg.redeemCost, null);
+  assert.ok(Array.isArray(botamon.prev) && botamon.prev.includes("0-001"));
+  assert.equal(botamon.redeemCost, 1);
+  assert.equal(agumon.redeemCost, 3);
+  assert.ok("spriteDir" in agumon && "attribute" in agumon && "attributeLabel" in agumon);
+});
+
+await test("pet-redeem-egg validates species, stage, lineage and idle egg count (protecting principal egg)", async () => {
+  const unknown = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-redeem-egg", args: "9-999" },
+  });
+  assert.equal(unknown.status, 400);
+  assert.equal(unknown.json.reason, "unknown-species");
+
+  const eggTarget = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-redeem-egg", args: "0-001" },
+  });
+  assert.equal(eggTarget.status, 400);
+  assert.equal(eggTarget.json.reason, "cannot-redeem-egg");
+
+  const unvisited = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-redeem-egg", args: "1-001" },
+  });
+  assert.equal(unvisited.status, 400);
+  assert.equal(unvisited.json.reason, "not-visited");
+
+  // 写入一条曾经持有过的 2-001（Koromon，stage 2）和 1-001（Botamon，stage 1），
+  // 但背包里只有 1 颗闲置蛋 + 1 颗在役出战蛋：换 1-001 可，换 2-001 必须被拒（不能吃在役蛋）
+  await withRawDb(dbD, (db) => {
+    const nowIso = new Date().toISOString();
+    db.run(
+      `INSERT INTO partners (partner_id, generation, current_node_id, gauge, is_terminal, created_at, retired_at)
+       VALUES ('hist-p', 2, '2-001', 0, 0, ?, ?)`,
+      [nowIso, nowIso],
+    );
+    db.run(
+      `INSERT INTO partner_events (event_id, partner_id, kind, current_node_id, gauge, is_terminal, token_delta, receipt_key, created_at)
+       VALUES ('ev-hist-1', 'hist-p', 'evolved', '1-001', 0, 0, NULL, NULL, ?)`,
+      [nowIso],
+    );
+    db.run(
+      `INSERT INTO partner_events (event_id, partner_id, kind, current_node_id, gauge, is_terminal, token_delta, receipt_key, created_at)
+       VALUES ('ev-hist-2', 'hist-p', 'evolved', '2-001', 0, 0, NULL, NULL, ?)`,
+      [nowIso],
+    );
+    db.run(
+      `INSERT INTO partners (partner_id, generation, current_node_id, gauge, is_terminal, created_at, retired_at)
+       VALUES ('idle-egg-a', 3, '0-001', 120, 0, ?, ?)`,
+      [nowIso, nowIso],
+    );
+  });
+
+  const short = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-redeem-egg", args: "2-001" },
+  });
+  assert.equal(short.status, 400);
+  assert.equal(short.json.reason, "insufficient-eggs");
+});
+
+await test("pet-redeem-egg consumes empty idle eggs first, grants retired partner, and syncs egg gate", async () => {
+  await withRawDb(dbD, (db) => {
+    const nowIso = new Date().toISOString();
+    // 再塞一颗 gauge=0 的闲置蛋，验证优先消耗 gauge=0 的空蛋
+    db.run(
+      `INSERT INTO partners (partner_id, generation, current_node_id, gauge, is_terminal, created_at, retired_at)
+       VALUES ('idle-egg-zero', 4, '0-001', 0, 0, ?, ?)`,
+      [nowIso, nowIso],
+    );
+    db.run("UPDATE magpie_pet_egg_gate SET snapshot = 2 WHERE control_id = 1");
+  });
+
+  const beforeState = (await httpJson(serverD.port, "/api/state")).json;
+  assert.equal(beforeState.idleEggs, 2);
+  assert.equal(beforeState.eggReady, false);
+
+  // 用 2 颗闲置蛋召回 stage=2 的 2-001（即使背包已有 hist-p，也允许再换一只）
+  const redeem = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-redeem-egg", args: "2-001" },
+  });
+  assert.equal(redeem.status, 200);
+  assert.equal(redeem.json.redeemed.cost, 2);
+  assert.equal(redeem.json.state.idleEggs, 0, "both idle eggs consumed, active egg intact");
+  assert.equal(redeem.json.state.eggReady, false, "snapshot synced by +stage so no infinite-egg exploit");
+  assert.equal(redeem.json.state.dex.find((d) => d.id === "2-001").owned, 2, "allows duplicate species in bag");
+  assert.equal(redeem.json.state.partner.engineNode.id, "0-001", "active principal remains untouched");
+
+  const dbCheck = await withRawDb(dbD, (db) => ({
+    consumed: db.query("SELECT partner_id FROM magpie_pet_consumed_eggs ORDER BY partner_id").all().map((r) => r.partner_id),
+    redeemedEv: db.query("SELECT kind, current_node_id FROM partner_events WHERE kind = 'redeemed'").all(),
+    snapshot: db.query("SELECT snapshot FROM magpie_pet_egg_gate WHERE control_id = 1").get()?.snapshot,
+  }));
+  assert.deepEqual(dbCheck.consumed, ["idle-egg-a", "idle-egg-zero"]);
+  assert.equal(dbCheck.redeemedEv.length, 1);
+  assert.equal(dbCheck.redeemedEv[0].current_node_id, "2-001");
+  assert.equal(dbCheck.snapshot, 4);
+});
+
+await test("pet-display syncs care/expedition to displayed owned partner, enriches dex status, and guards history previews", async () => {
+  try {
+    // 1. 切到背包里的 retired 伙伴 (2-001)：/api/state 应返回它自己的 care & expedition
+    const sw = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-display", args: "2-001" },
+    });
+    assert.equal(sw.status, 200);
+    const shownState = sw.json.state;
+    assert.equal(shownState.partner.displayingOther, true);
+    assert.ok(shownState.partner.viewPartnerId, "owned retired partner must expose viewPartnerId");
+    assert.notEqual(shownState.partner.viewPartnerId, shownState.partner.id);
+    assert.equal(shownState.care.state.partnerId, shownState.partner.viewPartnerId);
+    assert.equal(shownState.expedition, null);
+
+    // 2. 在展示 2-001 时喂点心并派它探险：必须写入 2-001，而不碰出战蛋 (0-001)
+    const fed = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-feed-snack" },
+    });
+    assert.equal(fed.status, 200);
+    assert.equal(fed.json.state.care.state.partnerId, shownState.partner.viewPartnerId);
+    assert.ok(fed.json.state.care.state.satiety > 81.9);
+
+    const exp = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-expedition-start", args: "patrol" },
+    });
+    assert.equal(exp.status, 200);
+    assert.equal(exp.json.state.expedition?.partnerId, shownState.partner.viewPartnerId);
+    assert.equal(exp.json.state.expedition?.status, "running");
+
+    // dex 条目应带上各自的 careSummary 与 expeditionStatus
+    const dex2001 = exp.json.state.dex.find((d) => d.id === "2-001");
+    const dex0001 = exp.json.state.dex.find((d) => d.id === "0-001");
+    assert.ok(dex2001?.careSummary && typeof dex2001.careSummary.moodLabel === "string");
+    assert.equal(dex2001.expeditionStatus, "running");
+    assert.ok(dex0001?.careSummary);
+    assert.equal(dex0001.expeditionStatus, "idle");
+
+    // 3. 切回出战蛋 (0-001)：出战蛋的饱食和探险应原封不动
+    const back = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-display", args: "0-001" },
+    });
+    assert.equal(back.status, 200);
+    assert.equal(back.json.state.partner.displayingOther, false);
+    assert.equal(back.json.state.care.state.partnerId, back.json.state.partner.id);
+    assert.ok(back.json.state.care.state.satiety < 73, "engine partner satiety must remain untouched");
+    assert.equal(back.json.state.expedition, null);
+
+    // 4. 切到仅历史可见形态 (1-001)：care/expedition 为 null，喂食应被拒绝为 preview-only-partner
+    const hist = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-display", args: "1-001" },
+    });
+    assert.equal(hist.status, 200);
+    assert.equal(hist.json.state.partner.viewPartnerId, null);
+    assert.equal(hist.json.state.care, null);
+    assert.equal(hist.json.state.expedition, null);
+
+    const blocked = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-feed-snack" },
+    });
+    assert.equal(blocked.status, 400);
+    assert.equal(blocked.json.reason, "preview-only-partner");
+
+    // 5. 切回出战蛋并置为四项全低（羸弱）：应暴露 weak 状态、xpMultiplier=0.75 并拦住玩耍与探险
+    await httpJson(serverD.port, "/api/command", { method: "POST", body: { name: "pet-display", args: "0-001" } });
+    const nowMs = Date.now();
+    await withRawDb(dbD, (db) => {
+      db.run(
+        `INSERT INTO magpie_pet_care_state (partner_id, satiety, mood, energy, hygiene, bond, last_decay_at, updated_at)
+         VALUES (?, 12, 12, 22, 12, 0, ?, ?)
+         ON CONFLICT(partner_id) DO UPDATE SET satiety=12, mood=12, energy=22, hygiene=12, last_decay_at=?, updated_at=?`,
+        [back.json.state.partner.id, nowMs, nowMs, nowMs, nowMs],
+      );
+    });
+    const weakState = (await httpJson(serverD.port, "/api/state")).json;
+    assert.equal(weakState.care.summary.xpMultiplier, 0.75);
+    assert.ok(weakState.care.summary.statuses.some((st) => st.id === "weak" && st.tone === "severe"));
+    const weakPlay = await httpJson(serverD.port, "/api/command", { method: "POST", body: { name: "pet-play" } });
+    assert.equal(weakPlay.status, 400);
+    assert.equal(weakPlay.json.reason, "weak");
+    const weakExp = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-expedition-start", args: "patrol" },
+    });
+    assert.equal(weakExp.status, 400);
+    assert.equal(weakExp.json.reason, "weak");
+  } finally {
+    await withRawDb(dbD, (db) => {
+      db.run("DELETE FROM magpie_pet_display_state");
+    });
+  }
+});
+
+await serverD.close();
+
 if (failures > 0) {
   console.error(`\n${failures} test(s) failed`);
   process.exit(1);

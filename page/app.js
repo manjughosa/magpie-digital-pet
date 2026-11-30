@@ -87,19 +87,82 @@ function mulberry32(seed) {
 
 const canvas = $("pet-canvas");
 const ctx = canvas.getContext("2d");
-const CW = canvas.width;
-const CH = canvas.height;
-const GROUND_Y = CH - 22;
+let CW = canvas.width;
+let CH = canvas.height;
+let GROUND_Y = CH - 22;
 const SPRITE_COLS = 16;
 const SPRITE_ROWS = 8;
-const PX = Math.floor(Math.min((CW - 48) / SPRITE_COLS, (GROUND_Y - 16) / SPRITE_ROWS));
+const PET_PNG_SCALE = 4;
+const PX = Math.max(10, Math.round(Math.floor(Math.min((CW - 48) / SPRITE_COLS, (GROUND_Y - 16) / SPRITE_ROWS)) * 0.8));
+const DEPTH_LANES = [
+  { frac: 0.92, scale: 0.72, alpha: 0.80 },
+  { frac: 0.64, scale: 0.80, alpha: 0.86 },
+  { frac: 0.36, scale: 0.88, alpha: 0.92 },
+  { frac: 0.12, scale: 0.96, alpha: 0.97 },
+];
+const depthFloorSpan = () => Math.round(CH * 0.12);
+const isHabitatFullscreen = () => document.body.classList.contains("is-habitat-fullscreen");
 
 let tick = 0;
 let lastState = null;
-let particlesCache = { key: null, list: [] };
 let override = null; // { names: string[], until: number }
 
 const EXPEDITION_LABELS = { patrol: "短巡逻", field: "数据原野", night: "深夜远征" };
+const EXPEDITION_META = {
+  patrol: "5 分钟 · +4 碎片 +3 亲密",
+  field: "15 分钟 · +10 碎片 +4 亲密",
+  night: "30 分钟 · +18 碎片 +5 亲密",
+};
+const CARE_BUTTON_HINTS = {
+  snack: { burst: 4, cue: "饱食+10", tip: "饱食 +10、心情 +2，连用 4 次后冷却 10 分钟" },
+  play: { burst: 3, cue: "心情+12", tip: "心情 +12、亲密 +2、精力 −10，需精力 ≥ 20，连用 3 次后冷却 8 分钟" },
+  clean: { cue: "清洁回满", tip: "清洁度回 100（低于 50 时额外 +1 亲密），冷却 10 分钟" },
+  rest: { cue: "精力+25", tip: "精力 +25、饱食 −2，冷却 15 分钟" },
+  petEgg: { cue: "亲密+2", tip: "亲密 +2，冷却 5 分钟，仅在蛋阶段可用" },
+};
+const GOAL_REWARDS = { care: "◆4", expedition: "◆6", feed: "◆4" };
+const GOAL_ICONS = { care: "pet", expedition: "patrol", feed: "energy" };
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const SVG_ICONS = {
+  snack: ["M12 3c4.5 0 8 3 8 7.5 0 2.7-1.6 4.5-3 6l-1.5 4.5h-7L7 16.5C5.6 15 4 13.2 4 10.5 4 6 7.5 3 12 3Z", "M9 12h6"],
+  play: ["m12 3 2.1 5.4L19.5 10l-5.4 1.6L12 17l-2.1-5.4L4.5 10l5.4-1.6L12 3Z"],
+  clean: ["M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z", "M9.5 15a2.5 2.5 0 0 0 2.5 2"],
+  rest: ["M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"],
+  petEgg: ["M12 3c3.5 0 6.5 5 6.5 10.5A6.5 6.5 0 0 1 5.5 13.5C5.5 8 8.5 3 12 3Z", "M9 11c1.5-1 4.5-1 6 0"],
+  egg: ["M12 3c3.5 0 6.5 5 6.5 10.5A6.5 6.5 0 0 1 5.5 13.5C5.5 8 8.5 3 12 3Z"],
+  pet: ["M12 20.5s-7-4.5-9-9a5.2 5.2 0 0 1 9-3.6A5.2 5.2 0 0 1 21 11.5c-2 4.5-9 9-9 9Z"],
+  energy: ["M13 2 4 14h7l-1 8 9-12h-7l1-8Z"],
+  patrol: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "m15 9-2 5-5 2 2-5 5-2Z"],
+  field: ["M3 19h18", "m5 19 5-10 4 6 3-4 4 8"],
+  night: ["M19 14.5A7.5 7.5 0 0 1 9.5 5a6.5 6.5 0 1 0 9.5 9.5Z", "M17 4v3M15.5 5.5h3"],
+  shard: ["M12 3 20 12 12 21 4 12 12 3Z"],
+  check: ["m5 13 4 4L19 7"],
+  eye: ["M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z", "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"],
+  pin: ["M6 3v18", "M6 4h11l-2.5 4.5L17 13H6"],
+  evo: ["M12 5a2 2 0 1 0 0 .1", "M6 19a2 2 0 1 0 0 .1", "M18 19a2 2 0 1 0 0 .1", "M12 7v5", "M12 12H6v5", "M12 12h6v5"],
+  plus: ["M12 5v14M5 12h14"],
+  minus: ["M5 12h14"],
+  center: ["M12 3v3M12 18v3M3 12h3M18 12h3", "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"],
+  expand: ["M15 3h6v6", "M9 21H3v-6", "M21 3l-7 7", "M3 21l7-7"],
+  compress: ["M4 14h6v6", "M20 10h-6V4", "M10 14l-7 7", "M14 10l7-7"],
+  chevronLeft: ["m15 18-6-6 6-6"],
+  chevronRight: ["m9 18 6-6-6-6"],
+  visitors: ["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z", "M22 21v-2a4 4 0 0 0-3-3.87", "M16 3.13a4 4 0 0 1 0 7.75"],
+};
+
+function svgIcon(name, className = "ui-ico") {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", className);
+  for (const d of SVG_ICONS[name] || SVG_ICONS.play) {
+    const p = document.createElementNS(SVG_NS, "path");
+    p.setAttribute("d", d);
+    svg.append(p);
+  }
+  return svg;
+}
 const DECORATION_PRICES = {
   village: 0,
   meadow: 20,
@@ -116,6 +179,23 @@ const DECORATION_PRICES = {
   factory: 360,
   void: 400,
   castle: 520,
+};
+const DECORATION_NAMES = {
+  village: "阳光村落",
+  meadow: "初始原野",
+  night: "月见之丘",
+  gear: "齿轮草原",
+  terminal: "数据神殿",
+  ocean: "网络之海",
+  coast: "黄昏海岸",
+  sunset: "失落遗迹",
+  snow: "永冬雪原",
+  forest: "幽暗密林",
+  tunnel: "悬浮隧道",
+  sakura: "樱之神社",
+  factory: "废弃工厂",
+  void: "星海尽头",
+  castle: "丑皇暗堡",
 };
 const GOAL_LABELS = {
   care: "照顾宠物 2 次",
@@ -153,20 +233,656 @@ function spriteHue(sprite) {
   return hashString(sprite || "egg") % 360;
 }
 
-function particlesFor(key) {
-  if (particlesCache.key === key) return particlesCache.list;
-  const rnd = mulberry32(hashString(`particles:${key}`));
+// ---------- 2D habitat dynamics: weather, pacing, depth visitors & speech bubbles ----------
+
+const petActor = {
+  x: CW / 2,
+  targetX: CW / 2,
+  yFrac: 0.14,
+  targetYFrac: 0.14,
+  facing: -1, // omnipet 默认朝左 (-1)，向右走时水平翻转 (1)
+  mode: "idle",
+  modeUntil: 0,
+  speed: 34,
+  walkPhase: 0,
+  speciesId: "",
+  lastFeedCount: null,
+  clickRing: null,
+};
+
+const petFootY = () => GROUND_Y - Math.round(petActor.yFrac * depthFloorSpan());
+const petDepthScale = () => 1 - Math.max(0, petActor.yFrac) * 0.16;
+const activePetFootY = () => Math.max(GROUND_Y - depthFloorSpan(), Math.min(GROUND_Y, petFootY() + (inter.dragging ? inter.dragY : 0)));
+const visitorFootY = (v) => {
+  const lane = DEPTH_LANES[v.laneIndex ?? 1] || DEPTH_LANES[1];
+  return GROUND_Y - Math.round(lane.frac * depthFloorSpan());
+};
+
+const petBubble = {
+  text: "",
+  born: 0,
+  life: 3800,
+  nextAutoAt: Date.now() + 5000,
+};
+
+const visitors = [];
+let nextVisitorAt = Date.now() + 2500;
+let habitatVisitorsEnabled = (() => {
+  try {
+    return localStorage.getItem("magpie_pet_visitors") !== "0";
+  } catch {
+    return true;
+  }
+})();
+let ambientCache = { variant: null, list: [], shootingStar: null, nextStarAt: Date.now() + 6000 };
+
+function showPetBubble(text, life = 3800) {
+  if (!text) return;
+  const now = Date.now();
+  petBubble.text = text;
+  petBubble.born = now;
+  petBubble.life = life;
+  petBubble.nextAutoAt = now + 14000 + Math.random() * 12000;
+}
+
+const PET_QUIPS = {
+  click: [
+    "嘿嘿！",
+    "干嘛戳我呀～",
+    "嗯？叫我吗？",
+    "噗啾！",
+    "今天也在认真搬砖吗？",
+    "有小点心吗！",
+    "蹦一下！✨",
+    "抓不到我吧～",
+    "再戳一下试试看！",
+    "收到信号！哔哔！",
+    "摸摸头～",
+    "元气充电中 ⚡",
+    "哇，吓我一跳！",
+    "陪我玩一会儿嘛 ♪",
+  ],
+  dblclick: [
+    "转圈圈～ ✨",
+    "陀螺模式启动！",
+    "看我华丽转身！",
+    "呼啦呼啦～",
+    "炫技时间到！⭐",
+    "哎呀转太快了～",
+    "旋转跳跃我闭着眼 ♪",
+    "数码回旋踢！（假的）",
+    "360° 无死角可爱！",
+    "咻——稳稳落地！",
+  ],
+  dizzy: [
+    "好晕呀… @_@",
+    "天旋地转的…",
+    "别晃啦别晃啦！",
+    "看见好多小星星…",
+    "鼠标太快跟不上啦！",
+    "呜哇…世界在转圈",
+    "慢一点嘛，要晕船了",
+    "眼睛变成蚊香了 @_@",
+    "谁把重力关了？",
+    "停一停，让我缓两秒…",
+  ],
+  pet: [
+    "好舒服 ♥",
+    "呼噜呼噜～",
+    "最喜欢被摸摸了 ♥",
+    "再多摸一会儿嘛～",
+    "暖呼呼的真安心",
+    "眯起眼睛享受中…",
+    "好感度 +10086！",
+    "蹭蹭你的手心 ♥",
+    "感觉被治愈了 ♪",
+    "嘿嘿，痒痒的～",
+  ],
+  drag: [
+    "哇，飞起来了！",
+    "轻轻放我下来呀～",
+    "高空视野真不错！",
+    "稳稳着陆！",
+    "换个地方晒太阳～",
+    "这里风景更好呢",
+    "咻——空降成功！",
+    "脚踏实地最舒服啦",
+  ],
+};
+
+function pickQuip(kind) {
+  const pool = PET_QUIPS[kind];
+  if (!pool?.length) return "";
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function pickAutoBubble(s) {
+  const stage = s?.partner?.node?.stage ?? 0;
+  const care = s?.care?.state;
+  const statuses = s?.care?.summary?.statuses || [];
+  const hasSt = (id) => statuses.some((st) => st.id === id);
+  const expRunning = s?.expedition?.status === "running";
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  if (stage === 0) return pick(["咕噜…好像动了一下", "暖呼呼的…", "好期待孵出来！", "壳里面好舒服呀", "再喂点 token 就要破壳啦"]);
+  if (s?.frozen) return pick(["时间静止中 ❄", "安静待机…", "定格在这一刻也不错", "冰雪结界展开中 ❄"]);
+  if (expRunning) return pick(["探险装备检查完毕！", "出发去寻宝 ♪", "一定带回好多碎片！", "数码原野，我来啦！"]);
+  if (hasSt("weak")) return pick(["浑身没力气了…快照顾我", "好虚弱…需要食物和休息", "救命…快撑不住啦", "给我一点点心和抱抱吧…"]);
+  if (hasSt("sick")) return pick(["有点发蔫…抱抱我", "状态不太好，帮我补补吧", "感觉头重脚轻的…", "想被好好照料一下"]);
+  if (hasSt("dirty") || (care && care.hygiene < 25)) return pick(["屋里有点脏，帮我洗洗吧", "想洗个泡泡澡～", "身上黏糊糊的不舒服", "小伙伴都不敢来串门啦"]);
+  if (hasSt("hungry") || (care && care.satiety < 25)) return pick(["咕噜噜…好饿呀", "想吃香喷喷的点心！", "肚子唱空城计了…", "投喂雷达已开启！"]);
+  if (hasSt("grumpy")) return pick(["哼，有点不开心…", "快来哄哄我嘛", "今天不想理人（其实想）", "陪我玩一会儿就原谅你"]);
+  if (hasSt("sleepy") || (care && care.energy < 20)) return pick(["Zzz…好困呀", "眼皮在打架…", "想盖小被子睡一觉", "电量不足 20%…"]);
+  const nearby = visitors.find((v) => v.state !== "exit" && Math.abs(v.x - petActor.x) < 95);
+  if (nearby) return pick([`呀，是 ${nearby.name}！`, "一起散步吧 ♪", `欢迎 ${nearby.name} 来串门！`, "今天好热闹呀～"]);
+  if (hasSt("radiant")) return pick(["今天状态超棒！✨", "元气满满，冲呀！", "最喜欢你啦 ♪", "感觉浑身都在发光！", "写代码也交给我加油吧！"]);
+  if (care && care.mood >= 80) return pick(["今天状态超棒！", "一起写代码吧 ♪", "最喜欢这里啦", "心情像晴天一样好 ☀"]);
+  return pick([
+    "四处溜达一下～",
+    "今天的风真舒服",
+    "在看什么呢？",
+    "刚才好像路过一只数据虫",
+    "代码写累了记得喝口水哦",
+    "发呆也是一种修行…",
+    "哼着不知名的小调 ♪",
+    "这片栖息地真惬意呀",
+    "偷偷观察你在忙什么",
+    "伸个懒腰～",
+  ]);
+}
+
+function activePetMetrics(s) {
+  const usable = (s?.pngFrames || []).filter((u) => !u.endsWith("/15.png"));
+  if (usable.length > 0) {
+    const img = pngImage(usable[0]);
+    if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      return { w: img.naturalWidth * PET_PNG_SCALE, h: img.naturalHeight * PET_PNG_SCALE };
+    }
+  }
+  return { w: SPRITE_COLS * PX, h: SPRITE_ROWS * PX };
+}
+
+function walkBounds(s = lastState) {
+  const pad = Math.max(44, Math.min(84, Math.round(activePetMetrics(s).w * 0.45)));
+  return { min: pad, max: Math.max(pad + 10, CW - pad) };
+}
+
+function syncHabitatCanvasSize() {
+  const rect = canvas.getBoundingClientRect();
+  if (!(rect.width > 0 && rect.height > 0)) return;
+  // 非全屏按容器实际 CSS 像素 1:1 对齐，画布拉高后宠物不会跟着等比放大；全屏保持 460 逻辑高
+  const nextH = isHabitatFullscreen() ? 460 : Math.max(260, Math.min(540, Math.round(rect.height)));
+  const nextW = Math.max(360, Math.min(1600, Math.round((rect.width / rect.height) * nextH)));
+  if (Math.abs(nextW - CW) < 2 && Math.abs(nextH - CH) < 2) return;
+  const prevW = CW || 490;
+  const ratio = nextW / prevW;
+  CW = nextW;
+  CH = nextH;
+  GROUND_Y = CH - Math.round(CH * 0.075);
+  canvas.width = CW;
+  canvas.height = CH;
+  const { min, max } = walkBounds(lastState);
+  petActor.x = Math.max(min, Math.min(max, petActor.x * ratio));
+  petActor.targetX = Math.max(min, Math.min(max, petActor.targetX * ratio));
+  for (const v of visitors) {
+    v.x *= ratio;
+    v.targetX *= ratio;
+    v.exitX = v.exitX > prevW / 2 ? CW + 56 : -56;
+  }
+  petActor.clickRing = null;
+  ambientCache.variant = null;
+}
+
+if (typeof ResizeObserver !== "undefined") {
+  const ro = new ResizeObserver(() => syncHabitatCanvasSize());
+  ro.observe(canvas.parentElement || canvas);
+}
+window.addEventListener("resize", syncHabitatCanvasSize);
+
+function ambientPresetFor(variant) {
+  switch (variant) {
+    case "snow": return { kind: "snow", count: 32 };
+    case "sakura": return { kind: "petal", count: 26 };
+    case "night": return { kind: "starFirefly", count: 28 };
+    case "void": return { kind: "voidStar", count: 30 };
+    case "forest":
+    case "meadow":
+    case "village": return { kind: "mote", count: 24 };
+    case "ocean":
+    case "coast": return { kind: "bubble", count: 24 };
+    case "terminal": return { kind: "code", count: 28, hue: 135 };
+    case "tunnel": return { kind: "code", count: 28, hue: 192 };
+    case "factory":
+    case "gear": return { kind: "ember", count: 24 };
+    case "sunset":
+    case "castle": return { kind: "spark", count: 26 };
+    default: return { kind: "dust", count: 18 };
+  }
+}
+
+function initAmbientParticles(variant) {
+  const preset = ambientPresetFor(variant);
+  const count = Math.round(preset.count * Math.max(1, CW / 490));
+  const rnd = mulberry32(hashString(`ambient:${variant || "base"}`));
   const list = [];
-  for (let i = 0; i < 14; i += 1) {
+  for (let i = 0; i < count; i += 1) {
+    const glyphPool = "ｱｲｳｴｵｶｷｸｹｺ01";
     list.push({
-      x: 12 + rnd() * (CW - 24),
-      y: 8 + rnd() * (GROUND_Y - 30),
-      r: 1 + rnd() * 1.8,
+      x: rnd() * CW,
+      y: rnd() * (GROUND_Y + 6),
+      vx: (rnd() - 0.5) * 14,
+      vy: preset.kind === "bubble" || preset.kind === "ember" ? -(12 + rnd() * 18) : (14 + rnd() * 20),
+      size: 1.4 + rnd() * 2.4,
       phase: rnd() * Math.PI * 2,
+      sway: 6 + rnd() * 14,
+      rot: rnd() * Math.PI * 2,
+      spin: (rnd() - 0.5) * 1.6,
+      glyph: glyphPool[Math.floor(rnd() * glyphPool.length)],
+      tone: rnd(),
     });
   }
-  particlesCache = { key, list };
-  return list;
+  ambientCache = { variant, list, shootingStar: null, nextStarAt: Date.now() + 5000 };
+}
+
+function updateAmbientParticles(variant, dt, now) {
+  if (ambientCache.variant !== variant) initAmbientParticles(variant);
+  if (!motionOK() || dt <= 0) return;
+  const preset = ambientPresetFor(variant);
+  for (const p of ambientCache.list) {
+    p.phase += dt * 1.6;
+    p.rot += p.spin * dt;
+    if (preset.kind === "snow") {
+      p.x += Math.sin(p.phase) * p.sway * dt + 6 * dt;
+      p.y += p.vy * 0.9 * dt;
+    } else if (preset.kind === "petal") {
+      p.x += (12 + Math.sin(p.phase) * p.sway) * dt;
+      p.y += p.vy * 0.78 * dt;
+    } else if (preset.kind === "bubble") {
+      p.x += Math.sin(p.phase) * p.sway * 0.5 * dt;
+      p.y += p.vy * dt;
+    } else if (preset.kind === "ember") {
+      p.x += Math.sin(p.phase * 1.3) * 10 * dt;
+      p.y += p.vy * 1.05 * dt;
+    } else if (preset.kind === "code") {
+      p.y += p.vy * 1.45 * dt;
+    } else if (preset.kind === "starFirefly" || preset.kind === "voidStar") {
+      if (p.tone > 0.65 && preset.kind === "starFirefly") {
+        p.x += Math.cos(p.phase * 0.7) * 8 * dt;
+        p.y += Math.sin(p.phase * 1.1) * 5 * dt;
+      }
+    } else {
+      p.x += Math.cos(p.phase * 0.8) * 7 * dt;
+      p.y += Math.sin(p.phase * 0.9) * 5 * dt - 4 * dt;
+    }
+    if (p.y > GROUND_Y + 8) { p.y = -6; p.x = (p.x + CW) % CW; }
+    if (p.y < -8) { p.y = GROUND_Y + 4; p.x = (p.x + CW) % CW; }
+    if (p.x > CW + 8) p.x = -6;
+    if (p.x < -8) p.x = CW + 6;
+  }
+  if ((preset.kind === "starFirefly" || preset.kind === "voidStar") && now >= ambientCache.nextStarAt) {
+    ambientCache.shootingStar = {
+      x0: 40 + Math.random() * Math.max(40, CW - 140),
+      y0: 14 + Math.random() * 68,
+      dx: (Math.random() > 0.35 ? 1 : -1) * (85 + Math.random() * 55),
+      dy: 32 + Math.random() * 24,
+      born: now,
+      life: 620,
+    };
+    ambientCache.nextStarAt = now + 7500 + Math.random() * 9000;
+  }
+}
+
+function drawTimeAtmosphere(variant) {
+  if (variant === "terminal" || variant === "void" || variant === "castle" || variant === "tunnel" || variant === "factory") {
+    return;
+  }
+  const hour = new Date().getHours();
+  let fill = "";
+  if (hour >= 5 && hour < 8) fill = "rgba(255, 198, 152, 0.06)";
+  else if (hour >= 17 && hour < 20) fill = "rgba(235, 146, 86, 0.08)";
+  else if (hour >= 20 || hour < 5) fill = "rgba(20, 32, 68, 0.08)";
+  if (!fill) return;
+  ctx.fillStyle = fill;
+  ctx.fillRect(0, 0, CW, CH);
+}
+
+function drawAmbientParticles(variant, now) {
+  if (ambientCache.variant !== variant) initAmbientParticles(variant);
+  const preset = ambientPresetFor(variant);
+  ctx.save();
+  for (const p of ambientCache.list) {
+    const twinkle = motionOK() ? 0.35 + 0.35 * Math.sin(p.phase * 1.4) : 0.55;
+    if (preset.kind === "snow") {
+      ctx.fillStyle = `rgba(244, 250, 255, ${0.42 + p.tone * 0.44})`;
+      const s = Math.max(2, Math.round(p.size));
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), s, s);
+    } else if (preset.kind === "petal") {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = `rgba(255, 186, 206, ${0.55 + p.tone * 0.32})`;
+      ctx.fillRect(-2.5, -1.2, 5, 2.5);
+      ctx.restore();
+    } else if (preset.kind === "bubble") {
+      ctx.strokeStyle = `rgba(186, 240, 255, ${0.3 + twinkle * 0.4})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.9, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (preset.kind === "code") {
+      ctx.font = `700 ${Math.round(8 + p.size * 1.2)}px ui-monospace, Consolas, monospace`;
+      ctx.fillStyle = `hsla(${preset.hue} 88% 64% / ${0.28 + twinkle * 0.4})`;
+      ctx.fillText(p.glyph, p.x, p.y);
+    } else if (preset.kind === "ember") {
+      ctx.fillStyle = `hsla(${22 + p.tone * 22} 95% 62% / ${0.35 + twinkle * 0.45})`;
+      const s = Math.max(2, Math.round(p.size));
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), s, s);
+    } else if (preset.kind === "starFirefly" || preset.kind === "voidStar") {
+      if (preset.kind === "starFirefly" && p.tone > 0.65 && p.y > GROUND_Y * 0.42) {
+        ctx.fillStyle = `hsla(52 96% 74% / ${0.35 + twinkle * 0.5})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = preset.kind === "voidStar"
+          ? `hsla(${255 + p.tone * 60} 85% 82% / ${0.3 + twinkle * 0.5})`
+          : `hsla(48 92% 84% / ${0.3 + twinkle * 0.5})`;
+        const r = Math.max(1.5, p.size * 0.7);
+        ctx.fillRect(Math.round(p.x - r), Math.round(p.y), Math.round(r * 2), 1);
+        ctx.fillRect(Math.round(p.x), Math.round(p.y - r), 1, Math.round(r * 2));
+      }
+    } else if (preset.kind === "spark") {
+      ctx.fillStyle = variant === "castle"
+        ? `hsla(282 78% 70% / ${0.28 + twinkle * 0.4})`
+        : `hsla(36 92% 66% / ${0.28 + twinkle * 0.4})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = variant
+        ? `hsla(50 92% 76% / ${0.26 + twinkle * 0.46})`
+        : `hsla(35 70% 55% / ${twinkle * 0.7})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  const star = ambientCache.shootingStar;
+  if (star) {
+    const prog = (now - star.born) / star.life;
+    if (prog >= 1) {
+      ambientCache.shootingStar = null;
+    } else {
+      const hx = star.x0 + star.dx * prog;
+      const hy = star.y0 + star.dy * prog;
+      const tx = star.x0 + star.dx * Math.max(0, prog - 0.25);
+      const ty = star.y0 + star.dy * Math.max(0, prog - 0.25);
+      ctx.strokeStyle = `rgba(255, 248, 214, ${Math.sin(prog * Math.PI) * 0.85})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(hx, hy);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function hasPetStatus(s, id) {
+  return Boolean(s?.care?.summary?.statuses?.some((st) => st.id === id));
+}
+
+function updateVisitors(s, dt, now) {
+  if (!motionOK() || !habitatVisitorsEnabled || s?.care?.summary?.blockVisitors) {
+    visitors.length = 0;
+    return;
+  }
+  if (!s?.ok || !Array.isArray(s.dex)) return;
+  const activeId = s.partner?.node?.id || "";
+  const activeName = s.partner?.node?.nameEn || "";
+  const activeDex = s.dex.find((d) => d.id === activeId);
+  const activeDir =
+    activeDex?.spriteDir ||
+    (s.pngFrames?.[0] ? decodeURIComponent(s.pngFrames[0].split("/")[2] || "") : "");
+  const matchesMain = (id, dir, name) =>
+    (activeId && id === activeId) ||
+    (activeDir && dir && dir === activeDir) ||
+    (activeName && name && name === activeName);
+
+  for (let i = visitors.length - 1; i >= 0; i -= 1) {
+    const v = visitors[i];
+    if (matchesMain(v.id, v.dir, v.name)) visitors.splice(i, 1);
+  }
+
+  const pool = s.dex.filter(
+    (d) => d.unlocked && d.stage > 0 && d.spriteDir && !matchesMain(d.id, d.spriteDir, d.nameEn),
+  );
+  const maxVisitors = Math.min(isHabitatFullscreen() ? 6 : 4, pool.length);
+  if (visitors.length < maxVisitors && now >= nextVisitorAt) {
+    const busyIds = new Set(visitors.map((v) => v.id));
+    const busyDirs = new Set(visitors.map((v) => v.dir).filter(Boolean));
+    const busyNames = new Set(visitors.map((v) => v.name).filter(Boolean));
+    const candidates = pool.filter(
+      (d) => !busyIds.has(d.id) && !busyDirs.has(d.spriteDir) && !busyNames.has(d.nameEn),
+    );
+    if (candidates.length > 0) {
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      const laneCounts = DEPTH_LANES.map((_, idx) => visitors.filter((v) => v.laneIndex === idx).length);
+      const minCount = Math.min(...laneCounts);
+      const openLanes = DEPTH_LANES.map((_, idx) => idx).filter((idx) => laneCounts[idx] === minCount);
+      const laneIndex = openLanes[Math.floor(Math.random() * openLanes.length)];
+      const lane = DEPTH_LANES[laneIndex];
+      const fromLeft = Math.random() < 0.5;
+      const startX = fromLeft ? -56 : CW + 56;
+      const span = Math.max(40, CW - 112);
+      let stopX = 56 + Math.random() * span;
+      const sameLane = visitors.filter((v) => v.laneIndex === laneIndex);
+      if (sameLane.length > 0 && sameLane.some((v) => Math.abs(stopX - v.x) < 90)) {
+        stopX = sameLane[0].x > CW / 2 ? 72 : CW - 72;
+      }
+      visitors.push({
+        id: chosen.id,
+        name: chosen.nameEn,
+        dir: chosen.spriteDir,
+        laneIndex,
+        x: startX,
+        targetX: stopX,
+        facing: fromLeft ? 1 : -1,
+        state: "enter",
+        dwellUntil: 0,
+        exitX: fromLeft ? CW + 56 : -56,
+        speed: (22 + Math.random() * 12) * (0.85 + lane.scale * 0.2),
+        phase: Math.random() * 6,
+        hopUntil: 0,
+        labelUntil: 0,
+      });
+    }
+    const radiantBoost = hasPetStatus(s, "radiant") ? 0.72 : 1;
+    nextVisitorAt = now + ((isHabitatFullscreen() ? 2800 : 3800) + Math.random() * 4500) * radiantBoost;
+  }
+  for (let i = visitors.length - 1; i >= 0; i -= 1) {
+    const v = visitors[i];
+    if (v.state === "enter" || v.state === "exit") {
+      const dir = v.targetX >= v.x ? 1 : -1;
+      v.facing = dir;
+      v.phase += dt * 5.2;
+      v.x += dir * v.speed * dt;
+      if ((dir > 0 && v.x >= v.targetX) || (dir < 0 && v.x <= v.targetX)) {
+        v.x = v.targetX;
+        if (v.state === "exit") {
+          visitors.splice(i, 1);
+          nextVisitorAt = Math.min(nextVisitorAt, now + 3500 + Math.random() * 4500);
+        } else {
+          v.state = "dwell";
+          v.dwellUntil = now + 6000 + Math.random() * 7000;
+          v.strollAt = now + 2200 + Math.random() * 2500;
+        }
+      }
+    } else if (v.state === "dwell") {
+      if (Math.abs(v.targetX - v.x) > 1.5) {
+        const dir = v.targetX > v.x ? 1 : -1;
+        v.facing = dir;
+        v.phase += dt * 4.5;
+        v.x += dir * (v.speed * 0.72) * dt;
+        if (Math.abs(v.targetX - v.x) <= 1.5) v.x = v.targetX;
+      } else if (now >= (v.strollAt || Infinity)) {
+        const shift = (Math.random() > 0.5 ? 1 : -1) * (35 + Math.random() * 55);
+        v.targetX = Math.max(54, Math.min(CW - 54, v.x + shift));
+        v.strollAt = now + 2600 + Math.random() * 2800;
+      }
+      if (now >= v.dwellUntil) {
+        v.state = "exit";
+        v.targetX = v.exitX;
+        v.facing = v.targetX > v.x ? 1 : -1;
+      }
+    }
+  }
+}
+
+function drawSingleVisitor(v, now) {
+  const f0 = `/sprites/${encodeURIComponent(v.dir)}/0.png`;
+  const f1 = `/sprites/${encodeURIComponent(v.dir)}/1.png`;
+  const img0 = pngImage(f0);
+  const img1 = pngImage(f1);
+  const moving = v.state !== "dwell" || Math.abs(v.targetX - v.x) > 1.5;
+  const img = moving && Math.floor(v.phase) % 2 === 1 && img1 ? img1 : img0;
+  if (!img) return;
+  const lane = DEPTH_LANES[v.laneIndex ?? 1] || DEPTH_LANES[1];
+  const fy = visitorFootY(v);
+  const baseScale = img.naturalHeight <= 24 ? 3 : 2.3;
+  const depthBoost = isHabitatFullscreen() ? 1.25 : 1;
+  const vScale = Math.max(1.4, baseScale * lane.scale * depthBoost);
+  const w = img.naturalWidth * vScale;
+  const h = img.naturalHeight * vScale;
+  let hopY = 0;
+  if (now < v.hopUntil) {
+    const k = 1 - (v.hopUntil - now) / 450;
+    hopY = -Math.round(Math.sin(k * Math.PI) * 10);
+  }
+  const bounce = moving ? -Math.abs(Math.sin(v.phase * 1.4)) * 2 : 0;
+  ctx.save();
+  ctx.fillStyle = "rgba(18, 12, 6, 0.24)";
+  ctx.beginPath();
+  ctx.ellipse(v.x, fy + 1, Math.max(10, w * 0.34), 3 * lane.scale, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = lane.alpha;
+  ctx.imageSmoothingEnabled = false;
+  ctx.translate(v.x, fy - h / 2 + bounce + hopY);
+  if (v.facing > 0) ctx.scale(-1, 1);
+  ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  ctx.restore();
+  if (now < v.labelUntil) {
+    ctx.save();
+    ctx.font = "600 10px system-ui, sans-serif";
+    const tw = ctx.measureText(v.name).width;
+    const bw = tw + 10;
+    const bx = Math.max(6, Math.min(CW - bw - 6, v.x - bw / 2));
+    const by = Math.max(6, fy - h - 22);
+    ctx.fillStyle = "rgba(24, 18, 12, 0.78)";
+    ctx.fillRect(bx, by, bw, 16);
+    ctx.strokeStyle = "rgba(242, 195, 107, 0.65)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, 15);
+    ctx.fillStyle = "#fff7e6";
+    ctx.textBaseline = "middle";
+    ctx.fillText(v.name, bx + 5, by + 8.5);
+    ctx.restore();
+  }
+}
+
+function drawVisitors(now) {
+  const ordered = [...visitors].sort((a, b) => visitorFootY(a) - visitorFootY(b));
+  for (const v of ordered) drawSingleVisitor(v, now);
+}
+
+function findVisitorAt(p) {
+  const ordered = [...visitors].sort((a, b) => visitorFootY(b) - visitorFootY(a));
+  for (const v of ordered) {
+    const fy = visitorFootY(v);
+    if (Math.abs(p.x - v.x) <= 30 && p.y >= fy - 68 && p.y <= fy + 10) return v;
+  }
+  return null;
+}
+
+function updatePetActor(s, dt, now) {
+  if (!s?.ok || !s.partner) return;
+  const id = s.partner.node?.id || "";
+  const stage = s.partner.node?.stage ?? 0;
+  const feedCount = s.receipts?.count ?? 0;
+  const { min, max } = walkBounds(s);
+  if (id !== petActor.speciesId) {
+    petActor.speciesId = id;
+    petActor.x = Math.max(min, Math.min(max, petActor.x || CW / 2));
+    petActor.targetX = petActor.x;
+    petActor.yFrac = 0.14;
+    petActor.targetYFrac = 0.14;
+    petActor.mode = "idle";
+    petActor.modeUntil = now + 1800;
+    petActor.lastFeedCount = feedCount;
+    petBubble.text = "";
+  } else if (petActor.lastFeedCount !== null && feedCount > petActor.lastFeedCount) {
+    petActor.lastFeedCount = feedCount;
+    showPetBubble("收到能量啦！经验 +1 ✨", 3400);
+  } else {
+    petActor.lastFeedCount = feedCount;
+  }
+
+  const care = s.care?.state;
+  const isSleeping = Boolean((care && care.energy < 20) || hasPetStatus(s, "sleepy"));
+  const isSlow = Boolean(
+    hasPetStatus(s, "weak") || hasPetStatus(s, "sick") || hasPetStatus(s, "hungry") || (care && care.satiety < 25),
+  );
+  const expRunning = s.expedition?.status === "running";
+  const canRoam =
+    motionOK() &&
+    stage > 0 &&
+    !isSleeping &&
+    !expRunning &&
+    !inter.dragging &&
+    !inter.hover &&
+    !(override && now < override.until) &&
+    now >= inter.hopUntil &&
+    now >= inter.spinUntil &&
+    now >= inter.dizzyUntil;
+
+  if (stage === 0) {
+    petActor.mode = "idle";
+    petActor.x += (CW / 2 - petActor.x) * Math.min(1, dt * 4);
+    petActor.yFrac += (0.08 - petActor.yFrac) * Math.min(1, dt * 4);
+  } else if (!canRoam) {
+    petActor.mode = "idle";
+  } else if (petActor.mode === "idle") {
+    if (now >= petActor.modeUntil) {
+      const minDist = Math.min(70, (max - min) * 0.35);
+      let nextX = min + Math.random() * (max - min);
+      if (Math.abs(nextX - petActor.x) < minDist) {
+        nextX = petActor.x > CW / 2 ? min + Math.random() * 40 : max - Math.random() * 40;
+      }
+      petActor.targetX = Math.max(min, Math.min(max, nextX));
+      petActor.targetYFrac = Math.random() * 0.52;
+      petActor.speed = (32 + Math.random() * 14) * (isSlow ? 0.55 : 1);
+      petActor.facing = petActor.targetX > petActor.x ? 1 : -1;
+      petActor.mode = "walk";
+    }
+  } else if (petActor.mode === "walk") {
+    const diff = petActor.targetX - petActor.x;
+    const step = petActor.speed * dt;
+    petActor.yFrac += (petActor.targetYFrac - petActor.yFrac) * Math.min(1, dt * 2.4);
+    if (Math.abs(diff) <= step) {
+      petActor.x = petActor.targetX;
+      petActor.yFrac = petActor.targetYFrac;
+      petActor.mode = "idle";
+      petActor.modeUntil = now + 2200 + Math.random() * 3400;
+      if (Math.random() < 0.35) petActor.facing = -petActor.facing;
+    } else {
+      petActor.facing = diff > 0 ? 1 : -1;
+      petActor.x += Math.sign(diff) * step;
+      petActor.walkPhase += dt * 7.5;
+    }
+  }
+
+  if (motionOK() && now >= petBubble.nextAutoAt && now > petBubble.born + petBubble.life + 1500) {
+    showPetBubble(pickAutoBubble(s), 3600);
+  }
 }
 
 function charShade(ch, hue) {
@@ -177,55 +893,51 @@ function charShade(ch, hue) {
   return null;
 }
 
-function drawParticles(key) {
-  const variant = habitatVariant();
-  const dark = isDark();
-  for (const p of particlesFor(key)) {
-    const twinkle = motionOK() ? 0.35 + 0.3 * Math.sin(tick * 0.7 + p.phase) : 0.5;
-    let color;
-    if (variant === "terminal") color = `hsla(135 80% 60% / ${twinkle})`;
-    else if (variant === "night" || dark) color = `hsla(45 90% 80% / ${twinkle})`;
-    else color = `hsla(35 70% 55% / ${twinkle * 0.8})`;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
+function drawClickRing(now) {
+  const ring = petActor.clickRing;
+  if (!ring) return;
+  const prog = (now - ring.born) / 600;
+  if (prog >= 1) {
+    petActor.clickRing = null;
+    return;
   }
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, (1 - prog) * 0.72);
+  ctx.strokeStyle = "#f2c36b";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.ellipse(ring.x, (ring.y ?? GROUND_Y) + 2, 6 + prog * 18, 2.2 + prog * 4.5, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
 }
 
-function drawGround() {
+function drawGroundStrip() {
+  if (habitatVariant()) return;
+  const dark = isDark();
+  ctx.fillStyle = dark ? "rgba(0, 0, 0, 0.35)" : "rgba(90, 70, 35, 0.18)";
+  ctx.fillRect(0, GROUND_Y, CW, CH - GROUND_Y);
+}
+
+function drawGround(petX = CW / 2, petW = SPRITE_COLS * PX, footY = GROUND_Y) {
   const variant = habitatVariant();
   const dark = isDark();
-  let strip;
   let shadow;
-  if (variant === "terminal") {
-    strip = "hsla(135 70% 40% / 0.5)";
-    shadow = "hsla(135 80% 50% / 0.25)";
-  } else if (variant === "night" || dark) {
-    strip = "rgba(0, 0, 0, 0.35)";
-    shadow = "rgba(0, 0, 0, 0.45)";
-  } else {
-    strip = "rgba(90, 70, 35, 0.18)";
-    shadow = "rgba(90, 70, 35, 0.22)";
-  }
-  // 有装饰背景图时，地面留给画面本身，只画脚下阴影
-  if (!variant) {
-    ctx.fillStyle = strip;
-    ctx.fillRect(0, GROUND_Y, CW, CH - GROUND_Y);
-  }
+  if (variant === "terminal") shadow = "hsla(135 80% 50% / 0.25)";
+  else if (variant === "night" || dark) shadow = "rgba(0, 0, 0, 0.45)";
+  else shadow = "rgba(90, 70, 35, 0.22)";
   // 宠物脚下的柔和阴影
   ctx.fillStyle = shadow;
   ctx.beginPath();
-  ctx.ellipse(CW / 2, GROUND_Y + 2, (SPRITE_COLS * PX) / 2.6, 5, 0, 0, Math.PI * 2);
+  ctx.ellipse(petX, footY + 2, Math.max(20, petW * 0.42), 5, 0, 0, Math.PI * 2);
   ctx.fill();
 }
 
-function drawGlow(hue) {
+function drawGlow(hue, petX = CW / 2, petH = SPRITE_ROWS * PX, footY = GROUND_Y) {
   // 蛋的呼吸光晕：跟着 tick 轻轻起伏
   const alpha = motionOK() ? 0.14 + 0.09 * Math.sin(tick * 0.9) : 0.18;
-  const cx = CW / 2;
-  const cy = GROUND_Y - (SPRITE_ROWS * PX) / 2;
-  const r = (SPRITE_COLS * PX) / 1.7;
+  const cx = petX;
+  const cy = footY - petH / 2;
+  const r = Math.max(44, petH * 0.72);
   const grad = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r);
   grad.addColorStop(0, `hsla(${hue} 80% 65% / ${alpha})`);
   grad.addColorStop(1, `hsla(${hue} 80% 65% / 0)`);
@@ -235,12 +947,12 @@ function drawGlow(hue) {
   ctx.fill();
 }
 
-function drawContent(content, hue, bob) {
+function drawContent(content, hue, bob, centerX = CW / 2, footY = GROUND_Y) {
   const lines = content.split("\n");
   const rows = lines.length;
   const cols = Math.max(...lines.map((l) => [...l].length));
-  const ox = Math.round((CW - cols * PX) / 2);
-  const oy = GROUND_Y - rows * PX + bob;
+  const ox = Math.round(centerX - (cols * PX) / 2);
+  const oy = footY - rows * PX + bob;
   lines.forEach((line, row) => {
     [...line].forEach((ch, col) => {
       const color = charShade(ch, hue);
@@ -251,69 +963,618 @@ function drawContent(content, hue, bob) {
   });
 }
 
-function drawActionEffect() {
-  if (!actionEffect) return;
-  const now = Date.now();
-  const elapsed = now - actionEffect.startedAt;
-  const total = 1400;
-  if (elapsed >= total) {
-    actionEffect = null;
-    return;
-  }
-  const progress = elapsed / total;
-  const style = actionEffect.style;
-  const rnd = mulberry32(hashString(`${actionEffect.kind}:${actionEffect.startedAt}`));
+// ---------- 16-bit HD-2D pixel props & bespoke action VFX ----------
+
+const PIXEL_HEART = [
+  ".rr.rr.",
+  "rwhrrwr",
+  "rrrrrrr",
+  ".rrrrr.",
+  "..rrr..",
+  "...r...",
+];
+
+const PIXEL_MEAT = [
+  "....bbb..",
+  "..bbmmmb.",
+  ".bmmhmmlb",
+  ".bmmmmmlb",
+  "..bbmmmb.",
+  ".ww.bbb..",
+  "w..w.....",
+];
+
+const PIXEL_BALL = [
+  "..bbbb..",
+  ".bwwssb.",
+  "bwwssssb",
+  "bwsssssb",
+  "bssssswb",
+  "bsssswwb",
+  ".bsswwb.",
+  "..bbbb..",
+];
+
+const PIXEL_POOP = [
+  "...oo...",
+  "..ocho..",
+  ".ooccoo.",
+  "ooccccoo",
+  ".oooooo.",
+  "ooccccoo",
+  ".oooooo.",
+];
+
+const PIXEL_CLOUD = [
+  "..ccccc..",
+  ".clllllc.",
+  "clllllllc",
+  "cdddddddc",
+  ".ccccccc.",
+];
+
+const PIXEL_NOTE = [
+  "...nn",
+  "...n.",
+  "...n.",
+  ".nnn.",
+  "nnnn.",
+  ".nn..",
+];
+
+function drawPixelMatrix(matrix, palette, cx, cy, px = 2, alpha = 1) {
+  if (!matrix?.length) return;
+  const rows = matrix.length;
+  const cols = matrix[0].length;
+  const ox = Math.round(cx - (cols * px) / 2);
+  const oy = Math.round(cy - (rows * px) / 2);
   ctx.save();
-  ctx.globalAlpha = Math.max(0, 1 - progress * 0.85);
-  ctx.fillStyle = style.color;
-  ctx.strokeStyle = style.color;
-  ctx.lineWidth = 2;
-  for (let i = 0; i < 12; i += 1) {
-    const angle = rnd() * Math.PI * 2;
-    const radius = 28 + rnd() * 52 + progress * 28;
-    const x = CW / 2 + Math.cos(angle) * radius;
-    const y = GROUND_Y - 38 - Math.sin(angle) * radius * 0.42 - progress * 34;
-    const size = 3 + rnd() * 3;
-    if (style.shape === "star") {
-      ctx.beginPath();
-      for (let p = 0; p < 8; p += 1) {
-        const a = (Math.PI / 4) * p;
-        const r = p % 2 === 0 ? size * 1.7 : size * 0.65;
-        const px = x + Math.cos(a) * r;
-        const py = y + Math.sin(a) * r;
-        if (p === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fill();
-    } else if (style.shape === "drop") {
-      ctx.beginPath();
-      ctx.ellipse(x, y, size * 0.7, size * 1.3, 0, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (style.shape === "sleep") {
-      ctx.font = `700 ${Math.round(size * 5)}px system-ui`;
-      ctx.fillText("Z", x, y);
-    } else if (style.shape === "heart") {
-      ctx.beginPath();
-      ctx.arc(x - size * 0.45, y, size * 0.55, 0, Math.PI * 2);
-      ctx.arc(x + size * 0.45, y, size * 0.55, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(x - size, y + size * 0.25);
-      ctx.lineTo(x + size, y + size * 0.25);
-      ctx.lineTo(x, y + size * 1.35);
-      ctx.closePath();
-      ctx.fill();
-    } else {
-      ctx.beginPath();
-      ctx.arc(x, y, size, 0, Math.PI * 2);
-      ctx.fill();
+  if (alpha < 1) ctx.globalAlpha *= Math.max(0, alpha);
+  for (let r = 0; r < rows; r += 1) {
+    const row = matrix[r];
+    for (let c = 0; c < cols; c += 1) {
+      const col = palette[row[c]];
+      if (!col) continue;
+      ctx.fillStyle = col;
+      ctx.fillRect(ox + c * px, oy + r * px, px, px);
     }
   }
   ctx.restore();
 }
 
+function drawDiamondGlint(x, y, r, color, core = "#ffffff") {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x, y - r);
+  ctx.quadraticCurveTo(x + r * 0.14, y - r * 0.14, x + r, y);
+  ctx.quadraticCurveTo(x + r * 0.14, y + r * 0.14, x, y + r);
+  ctx.quadraticCurveTo(x - r * 0.14, y + r * 0.14, x - r, y);
+  ctx.quadraticCurveTo(x - r * 0.14, y - r * 0.14, x, y - r);
+  ctx.closePath();
+  ctx.fill();
+  if (core && r >= 3) {
+    ctx.fillStyle = core;
+    ctx.fillRect(Math.round(x - 1), Math.round(y - 1), 2, 2);
+  }
+  ctx.restore();
+}
+
+function drawPetStatusAura(s, petX, footY, petW, petH, nowMs) {
+  if (!s?.ok || !s.partner || !motionOK()) return;
+  const stage = s.partner.node?.stage ?? 0;
+  if (stage === 0) return;
+  const statuses = s.care?.summary?.statuses;
+  if (!Array.isArray(statuses) || statuses.length === 0) return;
+  const has = (id) => statuses.some((st) => st.id === id);
+  const t = nowMs / 1000;
+
+  ctx.save();
+  // 1. 脏兮兮：地面经典像素便便 + 细微飘动臭气波纹（点清洁后立刻冲走）
+  if (has("dirty")) {
+    const side = petX > CW * 0.55 ? -1 : 1;
+    const px = Math.round(petX + side * (petW * 0.42 + 18));
+    const py = Math.round(footY - 6);
+    drawPixelMatrix(
+      PIXEL_POOP,
+      { o: "#4a2e16", c: "#8b5a2b", h: "#b8824c" },
+      px,
+      py,
+      2,
+      0.95,
+    );
+    ctx.strokeStyle = "rgba(156, 163, 108, 0.65)";
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 2; i += 1) {
+      const bx = px - 4 + i * 8;
+      const phase = (t * 1.4 + i * 0.5) % 1;
+      ctx.globalAlpha = Math.sin(phase * Math.PI) * 0.72;
+      ctx.beginPath();
+      const baseY = py - 9 - phase * 14;
+      ctx.moveTo(bx, baseY + 6);
+      ctx.quadraticCurveTo(bx + (i ? 3 : -3), baseY + 3, bx, baseY);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // 2. 闹别扭：头顶像素小乌云 + 2 根细雨丝
+  if (has("grumpy")) {
+    const cx = Math.round(petX + Math.sin(t * 1.4) * 3);
+    const cy = Math.round(footY - petH - 16 + Math.sin(t * 2.2) * 1.5);
+    drawPixelMatrix(
+      PIXEL_CLOUD,
+      { c: "#475569", l: "#94a3b8", d: "#64748b" },
+      cx,
+      cy,
+      2,
+      0.9,
+    );
+    ctx.strokeStyle = "rgba(148, 197, 240, 0.75)";
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 2; i += 1) {
+      const rp = (t * 2.1 + i * 0.5) % 1;
+      const rx = cx - 4 + i * 8;
+      const ry = cy + 6 + rp * 10;
+      ctx.globalAlpha = (1 - rp) * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx - 1.5, ry + 4);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // 3. 羸弱 / 发蔫：周期性冷汗滴
+  if (has("weak") || has("sick")) {
+    const sp = (t * 0.9) % 1;
+    const sx = petX + petW * 0.34;
+    const sy = footY - petH * 0.78 + sp * 12;
+    ctx.globalAlpha = Math.sin(sp * Math.PI) * 0.88;
+    ctx.fillStyle = "#7dd3fc";
+    ctx.beginPath();
+    ctx.moveTo(sx, sy - 4);
+    ctx.quadraticCurveTo(sx + 3.5, sy + 1, sx, sy + 4);
+    ctx.quadraticCurveTo(sx - 3.5, sy + 1, sx, sy - 4);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(Math.round(sx - 1), Math.round(sy), 1, 1);
+    ctx.globalAlpha = 1;
+  }
+
+  // 4. 犯困：轻柔慢速单字 z
+  if (has("sleepy")) {
+    const zp = (t * 0.55) % 1;
+    const zx = petX + petW * 0.28 + Math.sin(zp * Math.PI * 2) * 3;
+    const zy = footY - petH - 6 - zp * 22;
+    ctx.globalAlpha = Math.sin(zp * Math.PI) * 0.85;
+    ctx.font = "700 11px ui-monospace, Consolas, monospace";
+    ctx.strokeStyle = "rgba(30, 27, 75, 0.7)";
+    ctx.lineWidth = 2.4;
+    ctx.strokeText("z", zx, zy);
+    ctx.fillStyle = "#c4b5fd";
+    ctx.fillText("z", zx, zy);
+    ctx.globalAlpha = 1;
+  }
+
+  // 5. 元气满满：柔和金色菱形微光
+  if (has("radiant")) {
+    for (let i = 0; i < 2; i += 1) {
+      const gp = (t * 0.8 + i * 0.5) % 1;
+      const gx = petX + (i === 0 ? -petW * 0.42 : petW * 0.42);
+      const gy = footY - petH * (0.35 + i * 0.38) - gp * 8;
+      const r = Math.sin(gp * Math.PI) * 5.2;
+      if (r > 0.6) {
+        ctx.globalAlpha = Math.sin(gp * Math.PI) * 0.9;
+        drawDiamondGlint(gx, gy, r, "#fde047", "#ffffff");
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function drawActionEffect(nowMs = Date.now()) {
+  if (!actionEffect) return;
+  const elapsed = nowMs - actionEffect.startedAt;
+  const total = 1650;
+  if (elapsed >= total) {
+    actionEffect = null;
+    return;
+  }
+  const p = elapsed / total;
+  const kind = actionEffect.kind;
+  const rnd = mulberry32(hashString(`${kind}:${actionEffect.startedAt}`));
+  const metrics = activePetMetrics(lastState);
+  const footY = activePetFootY();
+  const anchorX = petActor.x + inter.dragX;
+  const anchorY = footY - metrics.h * 0.52;
+  const dir = petActor.facing >= 0 ? 1 : -1;
+
+  ctx.save();
+
+  // 1. 喂食点心：像素带骨肉抛物线飞入 → 两下咀嚼光刺 + 重力落屑 + 暖雾音符
+  if (kind === "pet-feed-snack") {
+    const meatPal = { b: "#5c2b12", m: "#d96b27", h: "#f59e0b", l: "#b44a14", w: "#fef3c7" };
+    if (p < 0.4) {
+      const t = p / 0.4;
+      const sx = anchorX + dir * 68;
+      const sy = anchorY - 46;
+      const ex = anchorX + dir * 10;
+      const ey = anchorY - 2;
+      const mx = sx + (ex - sx) * t;
+      const my = sy + (ey - sy) * t - Math.sin(t * Math.PI) * 34;
+      ctx.globalAlpha = 0.25 * (1 - t);
+      drawPixelMatrix(PIXEL_MEAT, meatPal, mx - (ex - sx) * 0.08, my + 4, 2, 0.5);
+      ctx.globalAlpha = 1;
+      drawPixelMatrix(PIXEL_MEAT, meatPal, mx, my, 2, 1);
+    }
+    // 咀嚼瞬间（0.36 与 0.56）
+    for (const biteAt of [0.36, 0.56]) {
+      if (p >= biteAt && p < biteAt + 0.18) {
+        const bt = (p - biteAt) / 0.18;
+        ctx.strokeStyle = "#fde68a";
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = (1 - bt) * 0.9;
+        for (let i = 0; i < 6; i += 1) {
+          const a = (i * Math.PI) / 3 + biteAt * 4;
+          const r1 = 8 + bt * 12;
+          const r2 = r1 + 6;
+          ctx.beginPath();
+          ctx.moveTo(anchorX + Math.cos(a) * r1, anchorY + Math.sin(a) * r1);
+          ctx.lineTo(anchorX + Math.cos(a) * r2, anchorY + Math.sin(a) * r2);
+          ctx.stroke();
+        }
+      }
+    }
+    // 重力像素碎屑
+    if (p >= 0.35) {
+      const ct = (p - 0.35) / 0.65;
+      const crumbCols = ["#f59e0b", "#fbbf24", "#d97706", "#fef3c7"];
+      for (let i = 0; i < 8; i += 1) {
+        const vx = (rnd() - 0.5) * 68;
+        const vy0 = -(28 + rnd() * 34);
+        const cx = anchorX + vx * ct;
+        const cy = anchorY + vy0 * ct + 95 * ct * ct;
+        if (cy > footY + 4) continue;
+        ctx.globalAlpha = Math.max(0, 1 - ct * 1.15);
+        ctx.fillStyle = crumbCols[i % crumbCols.length];
+        ctx.fillRect(Math.round(cx), Math.round(cy), 3, 3);
+      }
+    }
+    // 满足暖光 + 像素音符 ♪
+    if (p >= 0.52) {
+      const nt = (p - 0.52) / 0.48;
+      const grad = ctx.createRadialGradient(anchorX, anchorY, 6, anchorX, anchorY, 44);
+      grad.addColorStop(0, `rgba(251, 191, 36, ${Math.sin(nt * Math.PI) * 0.24})`);
+      grad.addColorStop(1, "rgba(251, 191, 36, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(anchorX, anchorY, 44, 0, Math.PI * 2);
+      ctx.fill();
+      for (let i = 0; i < 2; i += 1) {
+        const lp = Math.max(0, Math.min(1, (nt - i * 0.2) / 0.8));
+        if (lp <= 0) continue;
+        const nx = anchorX + (i === 0 ? -24 : 26) + Math.sin(lp * 5) * 4;
+        const ny = anchorY - 16 - lp * 34;
+        drawPixelMatrix(PIXEL_NOTE, { n: i === 0 ? "#fbbf24" : "#fb923c" }, nx, ny, 2, Math.sin(lp * Math.PI));
+      }
+    }
+    ctx.restore();
+    return;
+  }
+
+  // 2. 玩耍：像素条纹球地面二次弹跳（挤压拉伸 + 地面阴影）+ 旋转彩带纸屑 + 音符
+  if (kind === "pet-play") {
+    const ballPal = { b: "#1e293b", w: "#fff7ed", s: "#38bdf8" };
+    const bx = anchorX - dir * 56 + dir * p * 124;
+    const bounce = Math.abs(Math.sin(p * Math.PI * 2.4));
+    const decay = Math.max(0.25, 1 - p * 0.55);
+    const by = footY - 10 - bounce * 56 * decay;
+    const ballAlpha = p > 0.85 ? (1 - p) / 0.15 : 1;
+    // 球底阴影
+    ctx.globalAlpha = ballAlpha * (0.28 - bounce * 0.14);
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.ellipse(bx, footY + 1, 9 - bounce * 3, 2.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 球体（触地瞬间轻微压扁）
+    ctx.save();
+    ctx.globalAlpha = ballAlpha;
+    ctx.translate(bx, by);
+    const sq = bounce < 0.12 ? 0.18 : 0;
+    ctx.scale(1 + sq, 1 - sq);
+    ctx.rotate(p * Math.PI * 3.5 * dir);
+    drawPixelMatrix(PIXEL_BALL, ballPal, 0, 0, 2, 1);
+    ctx.restore();
+    // 彩带纸屑
+    const confettiCols = ["#facc15", "#38bdf8", "#fb7185", "#4ade80", "#c084fc"];
+    for (let i = 0; i < 12; i += 1) {
+      const ang = -Math.PI * 0.85 + rnd() * Math.PI * 0.7;
+      const spd = 38 + rnd() * 54;
+      const cx = anchorX + Math.cos(ang) * spd * p;
+      const cy = anchorY - 10 + Math.sin(ang) * spd * p + 68 * p * p;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - p * 1.05);
+      ctx.translate(cx, cy);
+      ctx.rotate(p * (5 + i) + rnd() * 6);
+      ctx.fillStyle = confettiCols[i % confettiCols.length];
+      ctx.fillRect(-3, -1.5, 6, 3);
+      ctx.restore();
+    }
+    // 顶部音符
+    const np = Math.sin(p * Math.PI);
+    drawPixelMatrix(PIXEL_NOTE, { n: "#facc15" }, anchorX - 24, anchorY - 26 - p * 22, 2, np);
+    drawPixelMatrix(PIXEL_NOTE, { n: "#38bdf8" }, anchorX + 26, anchorY - 18 - p * 26, 2, np);
+    ctx.restore();
+    return;
+  }
+
+  // 3. 清洁：虹彩高光肥皂泡上浮破裂 + 斜向洁净光带扫过 + 4 点星芒闪烁
+  if (kind === "pet-clean") {
+    for (let i = 0; i < 9; i += 1) {
+      const delay = rnd() * 0.25;
+      const bp = (p - delay) / (0.75 - delay * 0.3);
+      if (bp <= 0 || bp >= 1) continue;
+      const bx0 = anchorX + (rnd() - 0.5) * 86;
+      const by0 = footY - 8 - rnd() * 34;
+      const r = 4.5 + rnd() * 5.5;
+      const bx = bx0 + Math.sin(bp * 6 + i) * 7;
+      const by = by0 - bp * (58 + rnd() * 28);
+      if (bp < 0.84) {
+        const a = Math.sin((bp / 0.84) * Math.PI) * 0.92;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = "rgba(186, 230, 253, 0.22)";
+        ctx.beginPath();
+        ctx.arc(bx, by, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = i % 2 === 0 ? "#7dd3fc" : "#e0f2fe";
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+        // 高光月牙
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(bx, by, r * 0.62, -Math.PI * 0.85, -Math.PI * 0.35);
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        // 破裂瞬间小水环
+        const pop = (bp - 0.84) / 0.16;
+        ctx.save();
+        ctx.globalAlpha = (1 - pop) * 0.85;
+        ctx.strokeStyle = "#bae6fd";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(bx, by, r + pop * 6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    // 斜向洁净高光扫过
+    if (p >= 0.42 && p <= 0.82) {
+      const st = (p - 0.42) / 0.4;
+      const sx = anchorX - 48 + st * 96;
+      const grad = ctx.createLinearGradient(sx - 14, anchorY - 38, sx + 14, anchorY + 38);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0)");
+      grad.addColorStop(0.5, `rgba(224, 242, 254, ${Math.sin(st * Math.PI) * 0.48})`);
+      grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(anchorX, anchorY, metrics.w * 0.56, metrics.h * 0.56, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 4 点菱形洁净星芒
+    const glints = [
+      [-32, -26, 0.45],
+      [34, -18, 0.52],
+      [-18, 12, 0.58],
+      [24, 16, 0.64],
+    ];
+    for (const [gx, gy, at] of glints) {
+      if (p < at || p > at + 0.34) continue;
+      const gp = (p - at) / 0.34;
+      drawDiamondGlint(anchorX + gx, anchorY + gy, Math.sin(gp * Math.PI) * 8.5, "#7dd3fc", "#ffffff");
+    }
+    ctx.restore();
+    return;
+  }
+
+  // 4. 休息：柔和紫蓝暮光晕 + 摇曳弯月 + 仅 3 枚错落描边 z/Z/Z
+  if (kind === "pet-rest") {
+    const fade = Math.sin(p * Math.PI);
+    const grad = ctx.createRadialGradient(anchorX, anchorY, 8, anchorX, anchorY, 58);
+    grad.addColorStop(0, `rgba(167, 139, 250, ${fade * 0.24})`);
+    grad.addColorStop(1, "rgba(99, 102, 241, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(anchorX, anchorY, 58, 0, Math.PI * 2);
+    ctx.fill();
+    // 弯月
+    ctx.save();
+    ctx.globalAlpha = fade * 0.92;
+    ctx.translate(anchorX - 30, anchorY - 34);
+    ctx.rotate(-0.2 + Math.sin(p * Math.PI * 2) * 0.12);
+    ctx.fillStyle = "#fde68a";
+    ctx.beginPath();
+    ctx.arc(0, 0, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(4, -2, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    // 3 枚微星
+    for (let i = 0; i < 3; i += 1) {
+      const sp = Math.sin((p * 1.4 + i * 0.3) * Math.PI);
+      if (sp > 0.1) {
+        drawDiamondGlint(anchorX + (i - 1) * 32, anchorY - 30 - i * 6, sp * 4.5, "#ddd6fe", "#ffffff");
+      }
+    }
+    // 3 枚错落 S 曲线描边 Z
+    const zs = [
+      { ch: "z", delay: 0.02, sz: 12 },
+      { ch: "Z", delay: 0.22, sz: 15 },
+      { ch: "Z", delay: 0.42, sz: 18 },
+    ];
+    for (const z of zs) {
+      const zp = (p - z.delay) / 0.58;
+      if (zp <= 0 || zp >= 1) continue;
+      const zx = anchorX + 14 + Math.sin(zp * Math.PI * 2) * 7 + zp * 14;
+      const zy = anchorY - 12 - zp * 44;
+      ctx.globalAlpha = Math.sin(zp * Math.PI) * 0.95;
+      ctx.font = `700 ${z.sz}px ui-monospace, Consolas, monospace`;
+      ctx.strokeStyle = "rgba(30, 27, 75, 0.72)";
+      ctx.lineWidth = 3;
+      ctx.strokeText(z.ch, zx, zy);
+      ctx.fillStyle = "#ddd6fe";
+      ctx.fillText(z.ch, zx, zy);
+    }
+    ctx.restore();
+    return;
+  }
+
+  // 5. 摸蛋：两道同心琥珀心跳波纹 + 螺旋上升萤火微粒
+  if (kind === "pet-pet-egg") {
+    for (let ring = 0; ring < 2; ring += 1) {
+      const rp = (p - ring * 0.22) / 0.72;
+      if (rp <= 0 || rp >= 1) continue;
+      ctx.globalAlpha = (1 - rp) * 0.78;
+      ctx.strokeStyle = ring === 0 ? "#fbbf24" : "#fda4af";
+      ctx.lineWidth = 2.2 - rp * 1.2;
+      ctx.beginPath();
+      ctx.ellipse(anchorX, anchorY, 16 + rp * 48, 20 + rp * 42, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 8; i += 1) {
+      const ang = p * 5 + (i * Math.PI * 2) / 8;
+      const rad = 18 + Math.sin(p * Math.PI) * 26;
+      const fx = anchorX + Math.cos(ang) * rad;
+      const fy = anchorY + 14 - p * 48 + Math.sin(ang) * 8;
+      ctx.globalAlpha = Math.sin(p * Math.PI) * 0.9;
+      drawDiamondGlint(fx, fy, 4 + (i % 2) * 1.5, i % 2 === 0 ? "#fde047" : "#fda4af", "#ffffff");
+    }
+    ctx.restore();
+    return;
+  }
+
+  // 6. 抚摸：柔粉暖晕 + 像素高光红心弹性飘升
+  if (kind === "pet-pet") {
+    const grad = ctx.createRadialGradient(anchorX, anchorY, 6, anchorX, anchorY, 50);
+    grad.addColorStop(0, `rgba(251, 113, 133, ${Math.sin(p * Math.PI) * 0.24})`);
+    grad.addColorStop(1, "rgba(251, 113, 133, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(anchorX, anchorY, 50, 0, Math.PI * 2);
+    ctx.fill();
+    const heartPal = { r: "#fb7185", h: "#fda4af", w: "#ffffff" };
+    for (let i = 0; i < 4; i += 1) {
+      const hp = (p - i * 0.14) / 0.72;
+      if (hp <= 0 || hp >= 1) continue;
+      const hx = anchorX + (i - 1.5) * 18 + Math.sin(hp * 5 + i) * 5;
+      const hy = anchorY - 8 - hp * 46;
+      const pop = hp < 0.2 ? 0.5 + (hp / 0.2) * 0.65 : 1;
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.scale(pop, pop);
+      drawPixelMatrix(PIXEL_HEART, heartPal, 0, 0, 2, Math.sin(hp * Math.PI));
+      ctx.restore();
+    }
+    ctx.restore();
+    return;
+  }
+
+  // 7. 进化试炼对决：交叉新月能量斩击 + 冲击波环 + 速度感拖尾火花
+  if (kind === "pet-battle") {
+    // 第一斩（0..0.48）与第二斩（0.18..0.68）
+    const slashes = [
+      { at: 0, dur: 0.48, rot: -0.62, color: "#f87171" },
+      { at: 0.18, dur: 0.48, rot: 0.62, color: "#38bdf8" },
+    ];
+    for (const sl of slashes) {
+      if (p < sl.at || p > sl.at + sl.dur) continue;
+      const st = (p - sl.at) / sl.dur;
+      ctx.save();
+      ctx.translate(anchorX, anchorY);
+      ctx.rotate(sl.rot);
+      ctx.globalAlpha = Math.sin(st * Math.PI);
+      const len = 36 + st * 44;
+      ctx.strokeStyle = sl.color;
+      ctx.lineWidth = 6 * (1 - st * 0.6);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-len, 0);
+      ctx.quadraticCurveTo(0, -14, len, 0);
+      ctx.stroke();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.2 * (1 - st * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(-len * 0.85, 0);
+      ctx.quadraticCurveTo(0, -11, len * 0.85, 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+    // 冲击波环
+    if (p >= 0.15 && p <= 0.78) {
+      const rp = (p - 0.15) / 0.63;
+      ctx.globalAlpha = (1 - rp) * 0.8;
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 2.4 * (1 - rp);
+      ctx.beginPath();
+      ctx.arc(anchorX, anchorY, 12 + rp * 56, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    // 高速拖尾火花
+    for (let i = 0; i < 10; i += 1) {
+      const a = (i * Math.PI * 2) / 10 + 0.3;
+      const dist = 16 + p * 68;
+      const tail = Math.max(4, 18 * (1 - p));
+      ctx.globalAlpha = Math.max(0, 1 - p * 1.1);
+      ctx.strokeStyle = i % 2 === 0 ? "#fde047" : "#f87171";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(anchorX + Math.cos(a) * Math.max(0, dist - tail), anchorY + Math.sin(a) * Math.max(0, dist - tail));
+      ctx.lineTo(anchorX + Math.cos(a) * dist, anchorY + Math.sin(a) * dist);
+      ctx.stroke();
+    }
+    ctx.restore();
+    return;
+  }
+
+  ctx.restore();
+}
+
+function drawPetBubble(petX, petH, now, footY = GROUND_Y) {
+  if (!petBubble.text) return;
+  const age = now - petBubble.born;
+  if (age >= petBubble.life) {
+    petBubble.text = "";
+    return;
+  }
+  const prog = age / petBubble.life;
+  const fade = age > petBubble.life - 520 ? Math.max(0, (petBubble.life - age) / 520) : Math.min(1, age / 140);
+  // 轻量浮空字幕（无厚重对话框，不喧宾夺主，适配大小不同体型的宠物）
+  const lift = prog * 10;
+  ctx.save();
+  ctx.globalAlpha = fade;
+  ctx.font = "600 11px system-ui, -apple-system, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "bottom";
+  const tw = ctx.measureText(petBubble.text).width;
+  const pad = Math.ceil(tw / 2) + 10;
+  const tx = Math.round(Math.max(pad, Math.min(CW - pad, petX)));
+  const ty = Math.round(Math.max(18, footY - petH - 10 - lift));
+  ctx.lineJoin = "round";
+  ctx.lineWidth = 3.2;
+  ctx.strokeStyle = "rgba(22, 16, 10, 0.78)";
+  ctx.strokeText(petBubble.text, tx, ty);
+  ctx.fillStyle = "#fff8e8";
+  ctx.fillText(petBubble.text, tx, ty);
+  ctx.restore();
+}
+
 // 缺帧兜底：按 node.id + stage 生成稳定的对称像素团，绝不空白。
-function drawFallback(key, hue, bob) {
+function drawFallback(key, hue, bob, centerX = CW / 2, footY = GROUND_Y) {
   const rnd = mulberry32(hashString(`fallback:${key}`));
   const rows = SPRITE_ROWS;
   const half = 6;
@@ -328,7 +1589,7 @@ function drawFallback(key, hue, bob) {
     }
     grid.push(rowArr.join("") + [...rowArr].reverse().join(""));
   }
-  drawContent(grid.join("\n"), hue, bob);
+  drawContent(grid.join("\n"), hue, bob, centerX, footY);
 }
 
 function pickFrameNames(state, frames) {
@@ -350,21 +1611,30 @@ function pickFrameNames(state, frames) {
   return regular().filter(ok);
 }
 
-function renderScene() {
+function renderScene(nowMs = Date.now()) {
   const s = lastState;
+  const variant = habitatVariant();
   ctx.clearRect(0, 0, CW, CH);
+  drawTimeAtmosphere(variant);
+  drawGroundStrip();
+  drawAmbientParticles(variant, nowMs);
+  drawClickRing(nowMs);
   const sprite = s?.partner?.node?.sprite || "egg";
   const stage = s?.partner?.node?.stage ?? 0;
   const hue = spriteHue(sprite);
-  drawParticles(sprite);
-  drawGround();
+  const metrics = activePetMetrics(s);
+  const petX = petActor.x;
+  const footY = activePetFootY();
+  const fsZoom = isHabitatFullscreen() ? 1.25 : 1;
+  const depthScale = petDepthScale() * fsZoom;
+  const petW = metrics.w * depthScale;
+  const petH = metrics.h * depthScale;
   const isEgg = stage === 0 || sprite === "egg";
-  if (isEgg) drawGlow(hue);
-  // 任何阶段都给一点呼吸式上下浮动；原来只在蛋期 bob，进化后看起来
-  // 就像整张图卡死了。幅度 2px，跟蛋的浮动同量级。
+  const isWalking = petActor.mode === "walk" && !isEgg;
+  // 任何阶段都给一点呼吸式上下浮动；走路时带轻微步态弹跳
   const bob = motionOK() ? Math.round(Math.sin(tick * 0.9) * 2) : 0;
+  const walkBounce = isWalking && motionOK() ? -Math.round(Math.abs(Math.sin(petActor.walkPhase)) * 3) : 0;
   // 指针交互的位移/旋转/形变，叠加在呼吸浮动之上
-  const nowMs = Date.now();
   let dx = 0;
   let dy = 0;
   let rot = 0;
@@ -372,7 +1642,10 @@ function renderScene() {
   else if (Math.abs(inter.dragX) > 0.5) {
     inter.dragX *= 0.82; // 松手后弹簧回位
     dx = inter.dragX;
-  } else inter.dragX = 0;
+  } else {
+    inter.dragX = 0;
+    inter.dragY = 0;
+  }
   if (nowMs < inter.hopUntil) {
     const k = 1 - (inter.hopUntil - nowMs) / 450;
     dy = -Math.round(Math.sin(k * Math.PI) * 14);
@@ -382,84 +1655,130 @@ function renderScene() {
   }
   const squash = inter.squish;
   inter.squish *= 0.8;
-  // 悬停注视：宠物身上一层跟随呼吸的微光
-  if (inter.hover && s?.partner && motionOK()) {
-    ctx.save();
-    ctx.globalAlpha = 0.1 + 0.05 * Math.sin(tick * 0.9);
-    ctx.fillStyle = `hsl(${hue} 85% 70%)`;
-    ctx.beginPath();
-    ctx.ellipse(CW / 2, GROUND_Y - (SPRITE_ROWS * PX) / 2, (SPRITE_COLS * PX) / 1.9, (SPRITE_ROWS * PX) / 1.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
+
   const frameSet = s?.frames || {};
   const available = pickFrameNames(s, frameSet);
-  ctx.save();
-  if (dx || dy || rot || squash > 0.05) {
-    const cx = CW / 2;
-    const cy = GROUND_Y - (SPRITE_ROWS * PX) / 2;
-    ctx.translate(cx + dx, cy + dy);
-    if (rot) ctx.rotate(rot);
-    if (squash > 0.05) ctx.scale(1 + squash * 0.12, 1 - squash * 0.18);
-    ctx.translate(-cx, -cy);
-  }
-  if (s?.pngFrames?.length > 0) {
-    // PNG 精灵（omnipet）：选帧映射到 0-14，frame 15 是卡片不用
-    const usable = s.pngFrames.filter((u) => !u.endsWith("/15.png"));
-    if (usable.length > 0) {
-      const idx = pickPngFrame(s, tick, usable.length);
-      const img = pngImage(usable[idx]);
-      if (img) {
-        const scale = 5;
-        const w = img.naturalWidth * scale;
-        const h = img.naturalHeight * scale;
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(img, CW / 2 - w / 2, GROUND_Y - h + bob, w, h);
-      } else {
-        // 加载中：画半透明色块占位，避免文本帧和 PNG 交替闪烁
-        ctx.save();
-        ctx.globalAlpha = 0.3;
-        ctx.fillStyle = `hsl(${hue} 60% 55%)`;
-        const pw = SPRITE_COLS * PX, ph = SPRITE_ROWS * PX;
-        ctx.fillRect(CW / 2 - pw / 2, GROUND_Y - ph + bob, pw, ph);
-        ctx.restore();
+
+  const drawMainPet = () => {
+    drawGround(petX + dx, petW, footY);
+    if (isEgg) drawGlow(hue, petX + dx, petH, footY);
+    // 悬停注视：宠物身上一层跟随呼吸的微光
+    if (inter.hover && s?.partner && motionOK()) {
+      ctx.save();
+      ctx.globalAlpha = 0.1 + 0.05 * Math.sin(tick * 0.9);
+      ctx.fillStyle = `hsl(${hue} 85% 70%)`;
+      ctx.beginPath();
+      ctx.ellipse(petX + dx, footY - petH / 2, petW / 1.9, petH / 1.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    const flipX = !isEgg && nowMs >= inter.spinUntil && petActor.facing > 0 ? -1 : 1;
+    ctx.save();
+    const cx = petX;
+    const cy = footY - petH / 2;
+    if (dx || dy || walkBounce || rot || squash > 0.05 || flipX < 0 || depthScale !== 1) {
+      ctx.translate(cx + dx, cy + dy + walkBounce);
+      if (rot) ctx.rotate(rot);
+      if (flipX < 0 || squash > 0.05 || depthScale !== 1) {
+        ctx.scale(flipX * depthScale * (1 + squash * 0.12), depthScale * (1 - squash * 0.18));
+      }
+      ctx.translate(-cx, -(footY - metrics.h / 2));
+    }
+    if (s?.pngFrames?.length > 0) {
+      // PNG 精灵（omnipet）：选帧映射到 0-14，frame 15 是卡片不用
+      const usable = s.pngFrames.filter((u) => !u.endsWith("/15.png"));
+      if (usable.length > 0) {
+        const idx = pickPngFrame(s, tick, usable.length);
+        const img = pngImage(usable[idx]);
+        if (img) {
+          const w = img.naturalWidth * PET_PNG_SCALE;
+          const h = img.naturalHeight * PET_PNG_SCALE;
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(img, petX - w / 2, footY - h + bob, w, h);
+        } else {
+          // 加载中：画半透明色块占位，避免文本帧和 PNG 交替闪烁
+          ctx.save();
+          ctx.globalAlpha = 0.3;
+          ctx.fillStyle = `hsl(${hue} 60% 55%)`;
+          ctx.fillRect(petX - metrics.w / 2, footY - metrics.h + bob, metrics.w, metrics.h);
+          ctx.restore();
+        }
+      } else if (available.length > 0) {
+        drawContent(frameSet[available[tick % available.length]], hue, bob, petX, footY);
+      } else if (s?.partner) {
+        drawFallback(`${s.partner.node.id}:${stage}`, hue, bob, petX, footY);
       }
     } else if (available.length > 0) {
-      drawContent(frameSet[available[tick % available.length]], hue, bob);
+      drawContent(frameSet[available[tick % available.length]], hue, bob, petX, footY);
     } else if (s?.partner) {
-      drawFallback(`${s.partner.node.id}:${stage}`, hue, bob);
+      drawFallback(`${s.partner.node.id}:${stage}`, hue, bob, petX, footY);
     }
-  } else if (available.length > 0) {
-    drawContent(frameSet[available[tick % available.length]], hue, bob);
-  } else if (s?.partner) {
-    drawFallback(`${s.partner.node.id}:${stage}`, hue, bob);
-  }
-  ctx.restore();
-  // 快速划过的眩晕：绕头顶转圈的星星
-  if (nowMs < inter.dizzyUntil && motionOK()) {
-    for (let i = 0; i < 3; i += 1) {
-      const a = tick * 0.8 + (i * Math.PI * 2) / 3;
-      drawFxShape("star", CW / 2 + Math.cos(a) * 26, GROUND_Y - SPRITE_ROWS * PX - 6 + Math.sin(a) * 6, 3, "#f59e0b");
+    ctx.restore();
+    // 快速划过的眩晕：绕头顶转圈的星星
+    if (nowMs < inter.dizzyUntil && motionOK()) {
+      for (let i = 0; i < 3; i += 1) {
+        const a = tick * 0.8 + (i * Math.PI * 2) / 3;
+        drawFxShape("star", petX + dx + Math.cos(a) * 26, footY - petH - 6 + Math.sin(a) * 6, 3, "#f59e0b");
+      }
+    }
+  };
+
+  // 按脚底 Y 坐标从后往前（小 Y 先画、大 Y 后画）混排主宠与多道纵深客串宠
+  const renderOrder = [
+    ...visitors.map((v) => ({ kind: "visitor", y: visitorFootY(v), v })),
+    { kind: "main", y: footY },
+  ].sort((a, b) => a.y - b.y);
+  for (const entry of renderOrder) {
+    if (entry.kind === "visitor") drawSingleVisitor(entry.v, nowMs);
+    else {
+      drawMainPet();
+      drawPetStatusAura(s, petX + dx, footY, petW, petH, nowMs);
     }
   }
   renderFx();
-  drawActionEffect();
+  drawActionEffect(nowMs);
+  drawPetBubble(petX + dx, petH - dy, nowMs, footY);
 }
 
-// 低帧率循环：2.5fps 足够像素动画；减少动态偏好时完全停止循环。
-let animTimer = null;
+// 丝滑 2D 栖息地循环（rAF 推进连续坐标与粒子，复古精灵帧步进 360ms）；减少动态偏好时停在静止帧。
+let animRaf = null;
+let animLastTs = 0;
+let animElapsed = 0;
 function restartAnimation() {
-  if (animTimer) {
-    clearInterval(animTimer);
-    animTimer = null;
+  if (animRaf) {
+    cancelAnimationFrame(animRaf);
+    animRaf = null;
   }
-  if (motionOK()) {
-    animTimer = setInterval(() => {
-      tick += 1;
-      renderScene();
-    }, 400);
+  animLastTs = 0;
+  if (!motionOK()) {
+    renderScene();
+    return;
   }
+  const step = (ts) => {
+    animRaf = null;
+    if (!motionOK()) return;
+    if (document.hidden) {
+      animLastTs = 0;
+      return;
+    }
+    syncHabitatCanvasSize();
+    const dt = animLastTs ? Math.min(0.05, (ts - animLastTs) / 1000) : 0.016;
+    animLastTs = ts;
+    animElapsed += dt * 1000;
+    tick = Math.floor(animElapsed / 360);
+    const now = Date.now();
+    updateAmbientParticles(habitatVariant(), dt, now);
+    updateVisitors(lastState, dt, now);
+    updatePetActor(lastState, dt, now);
+    renderScene(now);
+    animRaf = requestAnimationFrame(step);
+  };
+  animRaf = requestAnimationFrame(step);
 }
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && motionOK() && !animRaf) restartAnimation();
+});
+syncHabitatCanvasSize();
 restartAnimation();
 
 // ---------- PNG sprite rendering (omnipet CC BY-NC) ----------
@@ -504,6 +1823,13 @@ function pickPngFrame(state, tick, count) {
   if (Date.now() < inter.hopUntil) return 2 % count;
   if (Date.now() < inter.spinUntil) return 1 % count;
   if (inter.hover) return [2, 0][tick % 2] % count;
+  // 状态驱动表情帧：羸弱/发蔫→病弱，犯困→打盹，闹别扭→生气，元气满满→开心
+  if (count >= 14) {
+    if (hasPetStatus(state, "weak") || hasPetStatus(state, "sick")) return [13, 14][tick % 2] % count;
+    if (hasPetStatus(state, "sleepy")) return [11, 12][tick % 2] % count;
+    if (hasPetStatus(state, "grumpy")) return [3, 10][tick % 2] % count;
+    if (hasPetStatus(state, "radiant")) return [2, 0][tick % 2] % count;
+  }
   // 常态呼吸：IDLE1 / IDLE2 交替
   return [0, 1][tick % 2] % count;
 }
@@ -517,7 +1843,9 @@ const inter = {
   dragging: false,
   downAt: 0,
   downX: 0,
+  downY: 0,
   dragX: 0,
+  dragY: 0,
   hopUntil: 0,
   spinUntil: 0,
   dizzyUntil: 0,
@@ -530,8 +1858,13 @@ let strokePrev = null;
 let lastMove = null;
 
 function petHitBox() {
-  const half = (SPRITE_COLS * PX) / 2;
-  return { x0: CW / 2 - half, x1: CW / 2 + half, y0: GROUND_Y - SPRITE_ROWS * PX, y1: GROUND_Y };
+  const m = activePetMetrics(lastState);
+  const scale = petDepthScale() * (isHabitatFullscreen() ? 1.25 : 1);
+  const half = Math.max(36, (m.w * scale) / 2);
+  const h = Math.max(72, m.h * scale);
+  const cx = petActor.x + inter.dragX;
+  const fy = activePetFootY();
+  return { x0: cx - half, x1: cx + half, y0: fy - h, y1: fy };
 }
 function canvasPoint(e) {
   const r = canvas.getBoundingClientRect();
@@ -556,33 +1889,15 @@ function spawnFx(x, y, color, shape, n = 3) {
   }
 }
 function drawFxShape(shape, x, y, size, color) {
-  ctx.fillStyle = color;
   if (shape === "heart") {
-    ctx.beginPath();
-    ctx.arc(x - size * 0.45, y, size * 0.55, 0, Math.PI * 2);
-    ctx.arc(x + size * 0.45, y, size * 0.55, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(x - size, y + size * 0.25);
-    ctx.lineTo(x + size, y + size * 0.25);
-    ctx.lineTo(x, y + size * 1.35);
-    ctx.closePath();
-    ctx.fill();
+    drawPixelMatrix(PIXEL_HEART, { r: color || "#fb7185", h: "#fda4af", w: "#ffffff" }, x, y, Math.max(1.5, size * 0.45), 1);
     return;
   }
   if (shape === "star") {
-    ctx.beginPath();
-    for (let p = 0; p < 8; p += 1) {
-      const a = (Math.PI / 4) * p;
-      const r = p % 2 === 0 ? size * 1.7 : size * 0.65;
-      const px = x + Math.cos(a) * r;
-      const py = y + Math.sin(a) * r;
-      if (p === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    ctx.fill();
+    drawDiamondGlint(x, y, size * 1.9, color || "#facc15", "#ffffff");
     return;
   }
+  ctx.fillStyle = color;
   ctx.beginPath();
   ctx.arc(x, y, size, 0, Math.PI * 2);
   ctx.fill();
@@ -605,25 +1920,57 @@ function renderFx() {
 
 canvas.addEventListener("pointerdown", (e) => {
   const p = canvasPoint(e);
-  if (!inPet(p)) return;
+  if (!inPet(p)) {
+    const v = findVisitorAt(p);
+    const now = Date.now();
+    if (v) {
+      v.hopUntil = now + 450;
+      v.labelUntil = now + 2600;
+      spawnFx(v.x, visitorFootY(v) - 24, "#facc15", "star", 3);
+      return;
+    }
+    const stage = lastState?.partner?.node?.stage ?? 0;
+    const span = depthFloorSpan();
+    if (p.y >= GROUND_Y - span - 90 && stage > 0 && motionOK()) {
+      const { min, max } = walkBounds(lastState);
+      const tx = Math.max(min, Math.min(max, p.x));
+      const tyFrac = Math.max(0, Math.min(0.55, (GROUND_Y - p.y) / Math.max(1, span)));
+      petActor.targetX = tx;
+      petActor.targetYFrac = tyFrac;
+      petActor.facing = tx > petActor.x ? 1 : -1;
+      petActor.mode = "walk";
+      petActor.clickRing = { x: tx, y: GROUND_Y - Math.round(tyFrac * span), born: now };
+    }
+    return;
+  }
   try { canvas.setPointerCapture(e.pointerId); } catch {}
   inter.downAt = Date.now();
   inter.downX = p.x;
+  inter.downY = p.y;
+  inter.dragX = 0;
+  inter.dragY = 0;
   inter.dragging = false;
   strokePrev = p;
 });
 canvas.addEventListener("pointermove", (e) => {
   const p = canvasPoint(e);
   const over = inPet(p);
+  const overVisitor = !over && !!findVisitorAt(p);
   inter.hover = over;
-  canvas.style.cursor = inter.dragging ? "grabbing" : over ? "pointer" : "";
+  canvas.style.cursor = inter.dragging ? "grabbing" : over || overVisitor ? "pointer" : "";
   const now = Date.now();
   if (inter.downAt) {
-    // 拖拽：水平位移超过阈值才算拎起来，避免误触点击
+    // 拖拽：支持全屏横向与纵深拖拽，松手后落在新位置
     const dx = p.x - inter.downX;
-    if (Math.abs(dx) > 12) {
+    const dy = p.y - inter.downY;
+    if (inter.dragging || Math.hypot(dx, dy) > 12) {
       inter.dragging = true;
-      inter.dragX = Math.max(-70, Math.min(70, dx));
+      const { min, max } = walkBounds(lastState);
+      const baseFoot = petFootY();
+      const span = depthFloorSpan();
+      inter.dragX = Math.max(min - petActor.x, Math.min(max - petActor.x, dx));
+      inter.dragY = Math.max(GROUND_Y - span - baseFoot, Math.min(GROUND_Y - baseFoot, dy));
+      if (Math.abs(dx) > 6) petActor.facing = dx > 0 ? 1 : -1;
     }
     // 抚摸：按住并在宠物身上来回划，间隔出爱心，节流后真正计数
     if (strokePrev) {
@@ -631,6 +1978,7 @@ canvas.addEventListener("pointermove", (e) => {
       if (over && moved > 8 && now - inter.lastStrokeAt > 180) {
         inter.lastStrokeAt = now;
         spawnFx(p.x, p.y - 12, "#fb7185", "heart", 2);
+        showPetBubble(pickQuip("pet"), 2400);
         if (now - inter.lastPetCmdAt > 30_000) {
           inter.lastPetCmdAt = now;
           command("pet-pet");
@@ -644,6 +1992,7 @@ canvas.addEventListener("pointermove", (e) => {
       const v = Math.abs(p.x - lastMove.x) / Math.max(1, now - lastMove.t);
       if (v > 1.1 && now > inter.dizzyUntil - 400) {
         inter.dizzyUntil = now + 1200;
+        showPetBubble(pickQuip("dizzy"), 2400);
       }
     }
   }
@@ -652,11 +2001,26 @@ canvas.addEventListener("pointermove", (e) => {
 function endPointer(e) {
   const p = e ? canvasPoint(e) : null;
   const held = Date.now() - (inter.downAt || 0);
-  if (inter.downAt && !inter.dragging && p && inPet(p) && held < 400) {
+  if (inter.dragging) {
+    const { min, max } = walkBounds(lastState);
+    const span = Math.max(1, depthFloorSpan());
+    const nextFoot = activePetFootY();
+    petActor.x = Math.max(min, Math.min(max, petActor.x + inter.dragX));
+    petActor.targetX = petActor.x;
+    petActor.yFrac = Math.max(0, Math.min(0.9, (GROUND_Y - nextFoot) / span));
+    petActor.targetYFrac = petActor.yFrac;
+    petActor.mode = "idle";
+    petActor.modeUntil = Date.now() + 2000;
+    inter.dragX = 0;
+    inter.dragY = 0;
+    inter.squish = 0.7;
+    showPetBubble(pickQuip("drag"), 2000);
+  } else if (inter.downAt && p && inPet(p) && held < 400) {
     // 点击：跳一下 + 落地压扁回弹
     inter.hopUntil = Date.now() + 450;
     inter.squish = 1;
     spawnFx(p.x, p.y - 24, "#facc15", "star", 3);
+    showPetBubble(pickQuip("click"), 2000);
   }
   inter.downAt = 0;
   inter.dragging = false;
@@ -672,7 +2036,9 @@ canvas.addEventListener("pointerleave", () => {
 canvas.addEventListener("dblclick", (e) => {
   if (!inPet(canvasPoint(e))) return;
   inter.spinUntil = Date.now() + 650;
-  spawnFx(CW / 2, GROUND_Y - SPRITE_ROWS * PX - 8, "#a78bfa", "star", 4);
+  const m = activePetMetrics(lastState);
+  spawnFx(petActor.x + inter.dragX, activePetFootY() - m.h - 8, "#a78bfa", "star", 4);
+  showPetBubble(pickQuip("dblclick"), 2200);
 });
 
 // ---------- status & DOM painting ----------
@@ -724,6 +2090,7 @@ function paintHero(s) {
     $("pet-name").textContent = s.ok ? "还没有搭档" : "离线";
     $("pet-jp").textContent = "";
     $("pet-stage-badge").textContent = "";
+    if ($("pet-attr-badge")) $("pet-attr-badge").hidden = true;
     $("pet-pin-badge").hidden = true;
     $("pet-frozen-badge").hidden = true;
     $("evo-fill").style.width = "0%";
@@ -734,23 +2101,24 @@ function paintHero(s) {
     return;
   }
   const showingOther = Boolean(p.displayingOther);
+  const hasOwnRecord = !showingOther || Boolean(p.viewPartnerId);
   // 蛋期什么都不知道：名字、编号、阶段全是问号
   const isEgg = (p.node?.stage ?? 0) === 0;
-  $("pet-name").textContent = isEgg ? "????" : showingOther ? p.node.nameEn : (s.petName || p.node.nameEn);
+  $("pet-name").textContent = isEgg ? "????" : hasOwnRecord ? (s.petName || p.node.nameEn) : p.node.nameEn;
   // 中日名重复时只显示一次，不变成 "DemiVeemon · DemiVeemon" 这种假双名。
   const jp = p.node.nameJp;
   $("pet-jp").textContent = isEgg
     ? "编号 ???? · 未知的蛋"
-    : !showingOther && s.petName
+    : hasOwnRecord && s.petName
       ? (jp && jp !== p.node.nameEn ? `${p.node.nameEn} · ${jp}` : p.node.nameEn)
       : jp;
-  // 命名只对「在役那只」有效：展示别人时清空并禁用，免得旧名字赖在输入框里
+  // 命名只对背包里有档案的这只有效：历史预览或蛋阶段清空并禁用
   const renameInput = $("pet-rename-input");
   const renameBtn = document.querySelector('[data-command="pet-rename"]');
-  const canRename = !showingOther && !isEgg;
+  const canRename = Boolean((!showingOther || p.viewPartnerId) && !isEgg);
   if (renameInput) {
     renameInput.disabled = !canRename;
-    renameInput.placeholder = canRename ? "给它起个名字" : showingOther ? "只能给在役伙伴命名" : "孵出来再取名";
+    renameInput.placeholder = canRename ? "给它起个名字" : showingOther ? "只能给背包里的伙伴命名" : "孵出来再取名";
     if (!canRename) {
       renameInput.value = "";
     } else if (document.activeElement !== renameInput) {
@@ -759,7 +2127,7 @@ function paintHero(s) {
   }
   if (renameBtn) {
     renameBtn.disabled = !canRename;
-    renameBtn.title = canRename ? "" : "只能给在役伙伴命名";
+    renameBtn.title = canRename ? "" : "只能给背包里的伙伴命名";
   }
   // 阶段徽章跟着展示的那只走：gen 也一起换
   $("pet-stage-badge").textContent = isEgg
@@ -767,6 +2135,19 @@ function paintHero(s) {
     : p.generation
       ? `gen ${p.generation} · ${p.stageName}`
       : `${p.stageName}（无存档）`;
+  const attrBadge = $("pet-attr-badge");
+  if (attrBadge) {
+    const attrKey = !isEgg ? p.ownAttribute : null;
+    const attrLabels = { vaccine: "疫苗", data: "数据", virus: "病毒" };
+    if (attrKey && attrLabels[attrKey]) {
+      attrBadge.hidden = false;
+      attrBadge.className = `badge evo-attr evo-attr--${attrKey}`;
+      attrBadge.textContent = attrLabels[attrKey];
+    } else {
+      attrBadge.hidden = true;
+      attrBadge.textContent = "";
+    }
+  }
   // 标题栏右侧的快捷「出战」：只在展示的不是出战那只、且它有存档时出现
   const heroPin = $("hero-pin");
   if (heroPin) {
@@ -818,21 +2199,67 @@ function paintHero(s) {
 
 function paintCareBars(s) {
   const care = s.ok ? s.care?.state : null;
+  const summary = s.ok ? s.care?.summary : null;
+  const labels = { satiety: "饱食", mood: "心情", energy: "精力", hygiene: "清洁", bond: "亲密" };
   document.querySelectorAll("#care-bars .care-row").forEach((row) => {
     const stat = row.dataset.stat;
     const value = care ? care[stat] : null;
     const fill = row.querySelector(".bar-fill");
     const val = row.querySelector(".care-val");
+    const lbl = row.querySelector(".care-label");
     if (value == null || !Number.isFinite(value)) {
       fill.style.width = "0%";
       val.textContent = "–";
       row.classList.remove("low");
+      if (lbl) lbl.dataset.tip = labels[stat] || stat;
       return;
     }
+    const rounded = Math.round(value);
     fill.style.width = `${Math.max(0, Math.min(100, value))}%`;
-    val.textContent = String(Math.round(value));
+    val.textContent = String(rounded);
     row.classList.toggle("low", stat !== "bond" && value < 25);
+    if (lbl) lbl.dataset.tip = `${labels[stat] || stat} · ${rounded} / 100`;
   });
+
+  const host = $("care-bars");
+  if (!host) return;
+  let strip = $("care-status-strip");
+  if (!strip) {
+    strip = document.createElement("div");
+    strip.id = "care-status-strip";
+    strip.className = "care-status-strip";
+    const h2 = host.querySelector("h2");
+    if (h2) h2.after(strip);
+    else host.prepend(strip);
+  }
+  strip.replaceChildren();
+  if (!care) return;
+  const statuses = Array.isArray(summary?.statuses) ? summary.statuses : [];
+  if (statuses.length === 0) {
+    const calm = document.createElement("span");
+    calm.className = "status-pill is-calm";
+    calm.textContent = "状态平稳";
+    calm.dataset.tip = "各项状态正常，无负面异常。";
+    strip.append(calm);
+  } else {
+    for (const st of statuses) {
+      const pill = document.createElement("span");
+      pill.className = `status-pill is-${st.tone || "debuff"}`;
+      pill.textContent = st.label;
+      if (st.tip) pill.dataset.tip = st.tip;
+      strip.append(pill);
+    }
+  }
+  const xpMult = Number(summary?.xpMultiplier ?? 1);
+  if (Number.isFinite(xpMult) && xpMult !== 1) {
+    const xp = document.createElement("span");
+    xp.className = `status-pill is-xp${xpMult > 1 ? " is-buff" : " is-debuff"}`;
+    xp.textContent = `经验 ×${xpMult.toFixed(2).replace(/0$/, "")}`;
+    xp.dataset.tip = xpMult > 1
+      ? "元气满满：当前吸收 token 经验效率提升！"
+      : "状态欠佳：当前吸收 token 经验效率下降，照顾好即可恢复。";
+    strip.append(xp);
+  }
 }
 
 function paintDaily(s) {
@@ -849,13 +2276,30 @@ function paintDaily(s) {
   for (const goal of goals) {
     const li = document.createElement("li");
     if (goal.done) li.classList.add("done");
+    const top = document.createElement("div");
+    top.className = "goal-top";
+    const ico = svgIcon(GOAL_ICONS[goal.id] || "pet", "ui-ico goal-ico");
     const name = document.createElement("span");
     name.className = "goal-name";
     name.textContent = GOAL_LABELS[goal.id] || goal.id;
+    const reward = document.createElement("span");
+    reward.className = "goal-reward";
+    reward.textContent = GOAL_REWARDS[goal.id] || "";
     const progress = document.createElement("span");
     progress.className = "goal-progress";
-    progress.textContent = goal.done ? `${goal.target}/${goal.target} · 已完成` : `${goal.progress}/${goal.target}`;
-    li.append(name, progress);
+    if (goal.done) {
+      progress.append(svgIcon("check", "ui-ico goal-check"), "完成");
+    } else {
+      progress.textContent = `${goal.progress}/${goal.target}`;
+    }
+    top.append(ico, name, reward, progress);
+    const bar = document.createElement("div");
+    bar.className = "goal-bar";
+    const fill = document.createElement("i");
+    const pct = goal.target > 0 ? Math.min(100, Math.round((goal.progress / goal.target) * 100)) : 0;
+    fill.style.width = `${pct}%`;
+    bar.append(fill);
+    li.append(top, bar);
     ul.append(li);
   }
 }
@@ -876,14 +2320,720 @@ function paintCollection(s) {
   document.querySelectorAll('[data-command="pet-decoration-equip"]').forEach((btn) => {
     const id = btn.dataset.args;
     const price = DECORATION_PRICES[id] ?? 0;
-    btn.classList.toggle("equipped", equipped === id);
-    if (equipped === id) btn.textContent = `${btn.dataset.label || ""} · 已装备`;
-    else if (unlocked.has(id)) btn.textContent = `${btn.dataset.label || ""} · 点击装备`;
-    else btn.textContent = price > 0 ? `${btn.dataset.label || ""} · ${price} 碎片` : `${btn.dataset.label || ""} · 免费`;
+    const isEquipped = equipped === id;
+    const isOwned = unlocked.has(id);
+    btn.classList.toggle("equipped", isEquipped);
+    btn.classList.toggle("is-owned", isOwned && !isEquipped);
+    btn.classList.toggle("is-locked", !isOwned && !isEquipped);
+
+    const pill = document.createElement("span");
+    pill.className = "deco-pill";
+    pill.textContent = isEquipped ? "使用中" : isOwned ? "已拥有" : price > 0 ? `${price} 碎片` : "免费";
+
+    const caption = document.createElement("span");
+    caption.className = "deco-caption";
+    caption.textContent = DECORATION_NAMES[id] || btn.dataset.label || id;
+
+    btn.replaceChildren(pill, caption);
   });
 }
 
 let dexPaintKey = "";
+const STAGE_LABELS_ZH = ["蛋", "幼年期 I", "幼年期 II", "成长期", "成熟期", "完全体", "究极体", "超究极体"];
+let evoRootId = null;
+let evoFocusId = null;
+let evoExpanded = new Set();
+let evoMode = "all"; // "all" | "visited"
+let evoCam = { x: 0, y: 0, scale: 1 };
+let evoWorldEl = null;
+let evoNodeBoxes = new Map();
+let evoPendingCenterId = null;
+let evoPaintKey = "";
+let evoMatrixTimer = null;
+let evoMatrixDrops = [];
+
+const EVO_GLYPHS = "0101◇◈△▽⟐⟁アイウエオカキクケコサシスセソタチツテト";
+const EVO_NODE_W = 104;
+const EVO_NODE_H = 92;
+const EVO_H_GAP = 16;
+const EVO_V_GAP = 58;
+const EVO_PAD_X = 48;
+const EVO_PAD_Y = 34;
+
+function isEvoVisible() {
+  const panel = $("panel-evo");
+  return Boolean(panel && !panel.hidden);
+}
+
+function drawEvoMatrixFrame(step = true) {
+  const bg = $("evo-bg-canvas");
+  if (!bg) return;
+  const rect = bg.parentElement?.getBoundingClientRect();
+  const w = Math.max(240, Math.round(rect?.width || 480));
+  const h = Math.max(220, Math.round(rect?.height || 420));
+  if (bg.width !== w || bg.height !== h) {
+    bg.width = w;
+    bg.height = h;
+    evoMatrixDrops = [];
+  }
+  const c = bg.getContext("2d");
+  if (!c) return;
+  const colStep = 12;
+  const cols = Math.max(24, Math.floor(w / colStep));
+  if (evoMatrixDrops.length !== cols) {
+    evoMatrixDrops = Array.from({ length: cols }, (_, i) => {
+      const rnd = mulberry32(hashString(`evo-rain:${i}:${cols}`));
+      return {
+        y: rnd() * (h + 120) - 80,
+        speed: (i % 3 === 0 ? 4.2 : 6.8) + rnd() * 4.5,
+        tail: 5 + Math.floor(rnd() * 5),
+        far: i % 3 === 0,
+        gold: i % 7 === 0,
+        seed: Math.floor(rnd() * 997),
+      };
+    });
+  }
+  c.clearRect(0, 0, w, h);
+  c.textAlign = "center";
+  for (let i = 0; i < cols; i += 1) {
+    const col = evoMatrixDrops[i];
+    const x = i * colStep + colStep / 2;
+    const stepH = col.far ? 13 : 15;
+    c.font = `${col.far ? 10 : 12}px ui-monospace, "JetBrains Mono", Consolas, monospace`;
+    const baseIdx = Math.floor(col.y / stepH) + col.seed;
+    for (let k = 0; k < col.tail; k += 1) {
+      const gy = col.y - k * stepH;
+      if (gy < -16 || gy > h + 16) continue;
+      const ch = EVO_GLYPHS[(Math.abs(baseIdx - k) + i * 3) % EVO_GLYPHS.length];
+      let alpha;
+      if (k === 0) alpha = col.far ? 0.24 : 0.56;
+      else alpha = (col.far ? 0.14 : 0.30) * (1 - k / col.tail);
+      if (col.gold) {
+        c.fillStyle = k === 0 ? `rgba(255, 224, 156, ${alpha})` : `rgba(226, 177, 102, ${alpha * 0.85})`;
+      } else {
+        c.fillStyle = k === 0 ? `rgba(170, 242, 255, ${alpha})` : `rgba(56, 198, 236, ${alpha})`;
+      }
+      c.fillText(ch, x, gy);
+    }
+    if (step && motionOK()) {
+      col.y += col.speed;
+      if (col.y - col.tail * stepH > h + 20) {
+        col.y = -10 - (col.seed % 60);
+      }
+    }
+  }
+}
+
+function syncEvoMatrixLoop() {
+  if (evoMatrixTimer) {
+    clearInterval(evoMatrixTimer);
+    evoMatrixTimer = null;
+  }
+  if (!isEvoVisible()) return;
+  drawEvoMatrixFrame(false);
+  if (motionOK()) {
+    evoMatrixTimer = setInterval(() => {
+      if (!isEvoVisible()) {
+        clearInterval(evoMatrixTimer);
+        evoMatrixTimer = null;
+        return;
+      }
+      drawEvoMatrixFrame(true);
+    }, 90);
+  }
+}
+
+function applyEvoCam() {
+  if (!evoWorldEl) return;
+  evoWorldEl.style.transform = `translate(${evoCam.x}px, ${evoCam.y}px) scale(${evoCam.scale})`;
+}
+
+function centerEvoOn(nodeId) {
+  const treeEl = $("evo-tree");
+  const box = evoNodeBoxes.get(nodeId) || evoNodeBoxes.get(evoRootId);
+  if (!treeEl || !box) return;
+  const r = treeEl.getBoundingClientRect();
+  const vw = r.width || 440;
+  const vh = r.height || 340;
+  evoCam.x = Math.round(vw / 2 - box.cx * evoCam.scale);
+  evoCam.y = Math.round(Math.min(72, vh * 0.22) - box.y * evoCam.scale);
+  applyEvoCam();
+}
+
+function activateTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    const active = b.dataset.tab === tab;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  document.querySelectorAll(".tab-panel").forEach((panel) => {
+    panel.hidden = panel.id !== `panel-${tab}`;
+  });
+  syncEvoMatrixLoop();
+  if (tab === "evo" && lastState) {
+    evoPaintKey = "";
+    paintEvoTree(lastState);
+  }
+}
+
+function focusEvoNode(nodeId, { openTab = false, reRoot = false } = {}) {
+  if (!nodeId) return;
+  evoFocusId = nodeId;
+  if (reRoot || !evoRootId) {
+    evoRootId = nodeId;
+    evoExpanded = new Set([nodeId]);
+    evoPendingCenterId = nodeId;
+  }
+  evoPaintKey = "";
+  if (openTab) activateTab("evo");
+  if (lastState) paintEvoTree(lastState);
+}
+
+function makeSpriteImg(item, sizeClass) {
+  const wrap = document.createElement("span");
+  wrap.className = `evo-sprite-box ${sizeClass}${item.viewable ? "" : " is-silhouette"}`;
+  const fallback = document.createElement("span");
+  fallback.className = "evo-sprite-fallback";
+  fallback.textContent = item.stage === 0 ? "蛋" : item.viewable ? (item.nameEn || "?").slice(0, 2) : "?";
+  if (item.spriteDir) {
+    const img = document.createElement("img");
+    img.src = `/sprites/${encodeURIComponent(item.spriteDir)}/0.png`;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.alt = item.stage === 0 ? "数码蛋" : item.nameEn;
+    img.className = "evo-sprite-img";
+    img.addEventListener("error", () => {
+      img.hidden = true;
+      fallback.hidden = false;
+    });
+    fallback.hidden = true;
+    wrap.append(img, fallback);
+  } else {
+    wrap.append(fallback);
+  }
+  return wrap;
+}
+
+function sortEvoNodes(list, engineId) {
+  return [...list].sort((a, b) => {
+    const rank = (x) => (x.id === engineId ? 0 : x.unlocked ? 1 : x.viewable ? 2 : 3);
+    return rank(a) - rank(b) || a.stage - b.stage || a.id.localeCompare(b.id);
+  });
+}
+
+function buildEvoTreeModel(byId, rootId, engineId) {
+  const build = (id, pathKey, ancestors, depth) => {
+    const data = byId.get(id);
+    if (!data) return null;
+    const allNext = sortEvoNodes(
+      (data.next || []).filter((cid) => !ancestors.has(cid)).map((cid) => byId.get(cid)).filter(Boolean),
+      engineId,
+    );
+    const visibleNext = evoMode === "visited" ? allNext.filter((n) => n.viewable) : allNext;
+    const expanded = evoExpanded.has(pathKey) && depth < 7;
+    const children = [];
+    if (expanded) {
+      const nextAnc = new Set(ancestors);
+      nextAnc.add(id);
+      for (const child of visibleNext) {
+        const sub = build(child.id, `${pathKey}>${child.id}`, nextAnc, depth + 1);
+        if (sub) children.push(sub);
+      }
+    }
+    const width = children.length
+      ? children.reduce((sum, c) => sum + c.width, 0) + EVO_H_GAP * (children.length - 1)
+      : EVO_NODE_W;
+    return {
+      data,
+      pathKey,
+      depth,
+      expanded,
+      branchCount: visibleNext.length,
+      children,
+      width,
+      cx: 0,
+      y: 0,
+    };
+  };
+  const root = build(rootId, rootId, new Set([rootId]), 0);
+  if (!root) return null;
+  let maxDepth = 0;
+  const assign = (node, leftX) => {
+    node.cx = leftX + node.width / 2;
+    node.y = EVO_PAD_Y + node.depth * (EVO_NODE_H + EVO_V_GAP);
+    if (node.depth > maxDepth) maxDepth = node.depth;
+    let cursor = leftX;
+    for (const child of node.children) {
+      assign(child, cursor);
+      cursor += child.width + EVO_H_GAP;
+    }
+  };
+  assign(root, EVO_PAD_X);
+  return {
+    root,
+    totalW: Math.max(EVO_NODE_W + EVO_PAD_X * 2, root.width + EVO_PAD_X * 2),
+    totalH: EVO_PAD_Y * 2 + (maxDepth + 1) * EVO_NODE_H + maxDepth * EVO_V_GAP,
+  };
+}
+
+function renderEvoHud(hudEl, focus, engineId, idleEggs) {
+  hudEl.replaceChildren();
+  const card = document.createElement("div");
+  card.className = `evo-focus-card${focus.viewable ? "" : " is-locked"}`;
+  const portrait = makeSpriteImg(focus, "evo-sprite-lg");
+  const body = document.createElement("div");
+  body.className = "evo-focus-body";
+  const topRow = document.createElement("div");
+  topRow.className = "evo-focus-top";
+  const title = document.createElement("b");
+  title.className = "evo-focus-name";
+  title.textContent = focus.stage === 0 ? "????（数码蛋）" : focus.nameEn;
+  const attr = document.createElement("span");
+  attr.className = `evo-attr evo-attr--${focus.attribute || "none"}`;
+  attr.textContent = focus.attributeLabel || "无属性";
+  const ownBadge = document.createElement("span");
+  ownBadge.className = "evo-own-badge";
+  ownBadge.textContent =
+    focus.id === engineId
+      ? "出战中"
+      : focus.unlocked
+        ? focus.owned > 1
+          ? `背包中 ×${focus.owned}`
+          : "背包中"
+        : focus.viewable
+          ? "曾持有"
+          : "未拥有";
+  topRow.append(title, attr, ownBadge);
+
+  const meta = document.createElement("div");
+  meta.className = "evo-focus-meta";
+  meta.textContent =
+    focus.stage === 0
+      ? "编号 0-0000 · stage 0 · 蛋"
+      : `${focus.nameJp} · ${focus.id} · ${STAGE_LABELS_ZH[focus.stage] ?? `stage ${focus.stage}`}`;
+
+  const actions = document.createElement("div");
+  actions.className = "evo-focus-actions";
+  if (focus.id !== evoRootId) {
+    const rootBtn = document.createElement("button");
+    rootBtn.type = "button";
+    rootBtn.className = "evo-hud-btn";
+    rootBtn.append(svgIcon("evo", "ui-ico"), "以此为根");
+    rootBtn.title = "从这只开始向下展开多叉树";
+    rootBtn.addEventListener("click", () => focusEvoNode(focus.id, { reRoot: true }));
+    actions.append(rootBtn);
+  }
+  if (focus.viewable) {
+    const viewBtn = document.createElement("button");
+    viewBtn.type = "button";
+    viewBtn.dataset.command = "pet-display";
+    viewBtn.dataset.args = focus.id;
+    viewBtn.append(svgIcon("eye", "ui-ico"), focus.current && focus.id !== engineId ? "切回当前" : "显示这只");
+    viewBtn.addEventListener("click", () => command("pet-display", focus.id));
+    actions.append(viewBtn);
+  }
+  if (focus.unlocked && focus.id !== engineId) {
+    const pinBtn = document.createElement("button");
+    pinBtn.type = "button";
+    pinBtn.dataset.command = "pet-pin";
+    pinBtn.dataset.args = focus.id;
+    pinBtn.append(svgIcon("pin", "ui-ico"), "设为出战");
+    pinBtn.addEventListener("click", () => command("pet-pin", focus.id));
+    actions.append(pinBtn);
+  }
+  if (focus.redeemCost) {
+    if (focus.viewable) {
+      const redeemBtn = document.createElement("button");
+      redeemBtn.type = "button";
+      redeemBtn.className = "evo-redeem-btn";
+      redeemBtn.dataset.command = "pet-redeem-egg";
+      redeemBtn.dataset.args = focus.id;
+      const cost = focus.redeemCost;
+      if (idleEggs < cost) {
+        redeemBtn.disabled = true;
+        redeemBtn.append(svgIcon("egg", "ui-ico"), `需 ${cost} 蛋（余 ${idleEggs}）`);
+        redeemBtn.title = "背包中闲置的 0-001 蛋不足；正在出战孵化的蛋受保护不会被消耗。";
+      } else {
+        redeemBtn.append(svgIcon("egg", "ui-ico"), `用 ${cost} 蛋召回`);
+        redeemBtn.title = `消耗 ${cost} 颗闲置蛋，将 ${focus.nameEn} 作为新伙伴放回背包（不顶替当前出战）。`;
+        redeemBtn.addEventListener("click", () => {
+          if (armedConfirm?.btn === redeemBtn && armedConfirm.step === 1) {
+            disarmConfirm();
+            command("pet-redeem-egg", focus.id);
+            return;
+          }
+          disarmConfirm();
+          armedConfirm = { btn: redeemBtn, step: 1, prevText: redeemBtn.textContent };
+          redeemBtn.dataset.armed = "1";
+          redeemBtn.textContent = `再点确认：耗 ${cost} 蛋`;
+          say(`再点一次确认：消耗 ${cost} 颗闲置蛋，将 ${focus.nameEn} 放回背包（不改当前出战）。`);
+        });
+      }
+      actions.append(redeemBtn);
+    } else {
+      const hint = document.createElement("span");
+      hint.className = "evo-hud-hint";
+      hint.textContent = `进化解锁后可用 ${focus.redeemCost} 颗闲置蛋召回`;
+      actions.append(hint);
+    }
+  }
+  body.append(topRow, meta, actions);
+  card.append(portrait, body);
+  hudEl.append(card);
+}
+
+function bindEvoPanZoom() {
+  const treeEl = $("evo-tree");
+  if (!treeEl || treeEl.dataset.panBound === "1") return;
+  treeEl.dataset.panBound = "1";
+  let pan = null;
+  treeEl.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    pan = { x: e.clientX, y: e.clientY, cx: evoCam.x, cy: evoCam.y };
+    treeEl.classList.add("is-dragging");
+    try { treeEl.setPointerCapture(e.pointerId); } catch {}
+  });
+  treeEl.addEventListener("pointermove", (e) => {
+    if (!pan) return;
+    evoCam.x = pan.cx + (e.clientX - pan.x);
+    evoCam.y = pan.cy + (e.clientY - pan.y);
+    applyEvoCam();
+  });
+  const endPan = () => {
+    pan = null;
+    treeEl.classList.remove("is-dragging");
+  };
+  treeEl.addEventListener("pointerup", endPan);
+  treeEl.addEventListener("pointercancel", endPan);
+  treeEl.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.9;
+    const next = Math.max(0.45, Math.min(1.6, evoCam.scale * factor));
+    const rect = treeEl.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    evoCam.x = mx - ((mx - evoCam.x) / evoCam.scale) * next;
+    evoCam.y = my - ((my - evoCam.y) / evoCam.scale) * next;
+    evoCam.scale = next;
+    applyEvoCam();
+  }, { passive: false });
+}
+
+function paintEvoTree(s) {
+  const treeEl = $("evo-tree");
+  const navEl = $("evo-nav");
+  const hudEl = $("evo-hud");
+  const eggEl = $("evo-egg-count");
+  if (!treeEl || !navEl || !hudEl) return;
+  bindEvoPanZoom();
+  const dex = s.ok && Array.isArray(s.dex) ? s.dex : [];
+  const idleEggs = s.ok ? s.idleEggs ?? 0 : 0;
+  if (eggEl) {
+    eggEl.replaceChildren(svgIcon("egg", "ui-ico"), `${idleEggs} 颗闲置蛋`);
+    eggEl.classList.toggle("has-eggs", idleEggs > 0);
+  }
+  if (!dex.length) {
+    treeEl.replaceChildren();
+    navEl.replaceChildren();
+    hudEl.replaceChildren();
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "等待读取进化图鉴…";
+    treeEl.append(empty);
+    return;
+  }
+  const byId = new Map(dex.map((d) => [d.id, d]));
+  const activeId = s.partner?.node?.id || s.partner?.engineNode?.id || "0-001";
+  if (!evoRootId || !byId.has(evoRootId)) {
+    evoRootId = byId.has(activeId) ? activeId : dex[0].id;
+    evoExpanded = new Set([evoRootId]);
+    evoPendingCenterId = evoRootId;
+  }
+  if (!evoFocusId || !byId.has(evoFocusId)) {
+    evoFocusId = evoRootId;
+  }
+  const rootNode = byId.get(evoRootId);
+  const focus = byId.get(evoFocusId);
+  const engineId = s.partner?.engineNode?.id ?? null;
+  const redeemArmed = armedConfirm?.btn?.dataset?.command === "pet-redeem-egg" && armedConfirm?.btn?.dataset?.args === focus.id;
+  const expandedSig = [...evoExpanded].sort().join(",");
+  const key = JSON.stringify([
+    evoRootId,
+    focus.id,
+    evoMode,
+    expandedSig,
+    idleEggs,
+    engineId,
+    s.partner?.node?.id ?? null,
+    focus.unlocked,
+    focus.viewable,
+    focus.owned,
+    redeemArmed ? 1 : 0,
+  ]);
+  if (key === evoPaintKey) return;
+  evoPaintKey = key;
+
+  // 顶部工具栏：模式切换 + 图标起步键 + 缩放 + 上溯前置
+  navEl.replaceChildren();
+  const modeBtn = document.createElement("button");
+  modeBtn.type = "button";
+  modeBtn.className = `evo-tool-btn${evoMode === "visited" ? " is-on" : ""}`;
+  modeBtn.textContent = evoMode === "visited" ? "已走脉络" : "全部路线";
+  modeBtn.dataset.tip = "切换显示全部进化分支或仅显示已解锁脉络";
+  modeBtn.addEventListener("click", () => {
+    evoMode = evoMode === "all" ? "visited" : "all";
+    evoPaintKey = "";
+    evoPendingCenterId = evoRootId;
+    paintEvoTree(s);
+  });
+  const curBtn = document.createElement("button");
+  curBtn.type = "button";
+  curBtn.className = "evo-tool-btn evo-tool-ico";
+  curBtn.ariaLabel = "当前宠";
+  curBtn.dataset.tip = "从当前展示/出战伙伴展开";
+  curBtn.append(svgIcon("pin", "ui-ico"));
+  curBtn.addEventListener("click", () => focusEvoNode(activeId, { reRoot: true }));
+
+  const eggRootBtn = document.createElement("button");
+  eggRootBtn.type = "button";
+  eggRootBtn.className = "evo-tool-btn evo-tool-ico";
+  eggRootBtn.ariaLabel = "数码蛋";
+  eggRootBtn.dataset.tip = "从 0-001 数码蛋根部展开";
+  eggRootBtn.append(svgIcon("egg", "ui-ico"));
+  eggRootBtn.addEventListener("click", () => focusEvoNode("0-001", { reRoot: true }));
+
+  const zoomOutBtn = document.createElement("button");
+  zoomOutBtn.type = "button";
+  zoomOutBtn.className = "evo-tool-btn evo-tool-ico";
+  zoomOutBtn.ariaLabel = "缩小";
+  zoomOutBtn.dataset.tip = "缩小画布";
+  zoomOutBtn.append(svgIcon("minus", "ui-ico"));
+  zoomOutBtn.addEventListener("click", () => {
+    evoCam.scale = Math.max(0.45, +(evoCam.scale * 0.85).toFixed(2));
+    applyEvoCam();
+  });
+
+  const zoomInBtn = document.createElement("button");
+  zoomInBtn.type = "button";
+  zoomInBtn.className = "evo-tool-btn evo-tool-ico";
+  zoomInBtn.ariaLabel = "放大";
+  zoomInBtn.dataset.tip = "放大画布";
+  zoomInBtn.append(svgIcon("plus", "ui-ico"));
+  zoomInBtn.addEventListener("click", () => {
+    evoCam.scale = Math.min(1.6, +(evoCam.scale * 1.15).toFixed(2));
+    applyEvoCam();
+  });
+
+  const centerBtn = document.createElement("button");
+  centerBtn.type = "button";
+  centerBtn.className = "evo-tool-btn evo-tool-ico";
+  centerBtn.ariaLabel = "居中";
+  centerBtn.dataset.tip = "居中重置视图";
+  centerBtn.append(svgIcon("center", "ui-ico"));
+  centerBtn.addEventListener("click", () => {
+    evoCam.scale = 1;
+    centerEvoOn(evoFocusId || evoRootId);
+  });
+
+  navEl.append(modeBtn, curBtn, eggRootBtn, zoomOutBtn, zoomInBtn, centerBtn);
+
+  // 若根节点有前置进化源，在工具栏后补一组快捷上溯芯片
+  const prevRoots = sortEvoNodes((rootNode.prev || []).map((id) => byId.get(id)).filter(Boolean), engineId).slice(0, 4);
+  if (prevRoots.length) {
+    const upWrap = document.createElement("div");
+    upWrap.className = "evo-up-strip";
+    const label = document.createElement("span");
+    label.className = "evo-up-label";
+    label.textContent = "↑ 上溯:";
+    upWrap.append(label);
+    for (const pr of prevRoots) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = `evo-crumb${pr.viewable ? "" : " is-dim"}`;
+      chip.textContent = pr.stage === 0 ? "数码蛋" : pr.nameEn;
+      chip.title = `向上回到 ${pr.nameEn} 并向下保留当前分支`;
+      chip.addEventListener("click", () => {
+        const oldRoot = evoRootId;
+        evoRootId = pr.id;
+        evoFocusId = pr.id;
+        evoExpanded.add(pr.id);
+        // 把从新根到旧根之间的展开态接上
+        const shifted = new Set([pr.id]);
+        for (const k of evoExpanded) {
+          if (k === oldRoot || k.startsWith(`${oldRoot}>`)) shifted.add(`${pr.id}>${k}`);
+          else shifted.add(k);
+        }
+        evoExpanded = shifted;
+        evoPendingCenterId = pr.id;
+        evoPaintKey = "";
+        paintEvoTree(s);
+      });
+      upWrap.append(chip);
+    }
+    navEl.append(upWrap);
+  }
+
+  // 构建纵向树模型与坐标
+  const model = buildEvoTreeModel(byId, evoRootId, engineId);
+  treeEl.replaceChildren();
+  evoNodeBoxes = new Map();
+  if (!model) return;
+
+  const world = document.createElement("div");
+  world.className = "evo-world";
+  world.style.width = `${model.totalW}px`;
+  world.style.height = `${model.totalH}px`;
+  evoWorldEl = world;
+
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", "evo-svg");
+  svg.setAttribute("width", String(model.totalW));
+  svg.setAttribute("height", String(model.totalH));
+
+  const renderSubtree = (tNode) => {
+    const d = tNode.data;
+    evoNodeBoxes.set(d.id, { cx: tNode.cx, y: tNode.y });
+    if (tNode.children.length) {
+      const px = Math.round(tNode.cx);
+      const y1 = Math.round(tNode.y + EVO_NODE_H);
+      const y2 = Math.round(tNode.children[0].y);
+      const busY = Math.round(y1 + (y2 - y1) * 0.46);
+      const hasLitChild = tNode.children.some((c) => d.viewable && c.data.viewable);
+      const hasGoldChild = tNode.children.some(
+        (c) => d.viewable && c.data.viewable && (d.id === evoFocusId || c.data.id === evoFocusId),
+      );
+      const stemCls = hasGoldChild ? "evo-edge--gold" : hasLitChild ? "evo-edge--lit" : "evo-edge--dim";
+      if (hasGoldChild || hasLitChild) {
+        const stemGlow = document.createElementNS(SVG_NS, "path");
+        stemGlow.setAttribute("d", `M ${px} ${y1} L ${px} ${busY}`);
+        stemGlow.setAttribute("class", `evo-edge-glow ${stemCls}`);
+        svg.append(stemGlow);
+      }
+      const stem = document.createElementNS(SVG_NS, "path");
+      stem.setAttribute("d", `M ${px} ${y1} L ${px} ${busY}`);
+      stem.setAttribute("class", `evo-edge ${stemCls}`);
+      svg.append(stem);
+
+      // 总线分流菱形节点
+      if (tNode.children.length > 1) {
+        const junc = document.createElementNS(SVG_NS, "polygon");
+        junc.setAttribute("points", `${px},${busY - 4} ${px + 4},${busY} ${px},${busY + 4} ${px - 4},${busY}`);
+        junc.setAttribute("class", `evo-junction ${stemCls}`);
+        svg.append(junc);
+      }
+
+      for (const child of tNode.children) {
+        const cx = Math.round(child.cx);
+        const cy = Math.round(child.y);
+        const dx = cx - px;
+        let pathD;
+        if (Math.abs(dx) <= 2) {
+          pathD = `M ${px} ${busY} L ${cx} ${cy}`;
+        } else {
+          const dir = dx > 0 ? 1 : -1;
+          const cham = Math.min(10, Math.abs(dx) / 2, Math.max(4, cy - busY - 6));
+          pathD = `M ${px} ${busY} L ${cx - dir * cham} ${busY} L ${cx} ${busY + cham} L ${cx} ${cy}`;
+        }
+        const bothViewable = d.viewable && child.data.viewable;
+        const isFocusLink = d.id === evoFocusId || child.data.id === evoFocusId;
+        const tone = bothViewable && isFocusLink ? "evo-edge--gold" : bothViewable ? "evo-edge--lit" : "evo-edge--dim";
+        if (bothViewable) {
+          const glow = document.createElementNS(SVG_NS, "path");
+          glow.setAttribute("d", pathD);
+          glow.setAttribute("class", `evo-edge-glow ${tone}`);
+          svg.append(glow);
+        }
+        const path = document.createElementNS(SVG_NS, "path");
+        path.setAttribute("d", pathD);
+        path.setAttribute("class", `evo-edge ${tone}${bothViewable ? " evo-edge-pulse" : ""}`);
+        svg.append(path);
+
+        const port = document.createElementNS(SVG_NS, "circle");
+        port.setAttribute("cx", String(cx));
+        port.setAttribute("cy", String(cy - 1));
+        port.setAttribute("r", bothViewable ? "2.6" : "2");
+        port.setAttribute("class", `evo-port ${tone}`);
+        svg.append(port);
+      }
+    }
+
+    const card = document.createElement("div");
+    const cls = [
+      "evo-node",
+      d.id === engineId ? "is-engine" : d.unlocked ? "is-unlocked" : d.viewable ? "is-visited" : "is-locked",
+      d.id === evoFocusId ? "is-selected" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    card.className = cls;
+    card.style.left = `${Math.round(tNode.cx - EVO_NODE_W / 2)}px`;
+    card.style.top = `${Math.round(tNode.y)}px`;
+    card.style.width = `${EVO_NODE_W}px`;
+    card.style.height = `${EVO_NODE_H}px`;
+
+    const hit = document.createElement("button");
+    hit.type = "button";
+    hit.className = "evo-node-btn";
+    hit.dataset.tip = `${d.stage === 0 ? "数码蛋" : d.nameEn} · ${d.id} · ${STAGE_LABELS_ZH[d.stage] ?? ""}`;
+    hit.addEventListener("click", () => {
+      evoFocusId = d.id;
+      evoPaintKey = "";
+      paintEvoTree(s);
+    });
+    const thumb = makeSpriteImg(d, "evo-sprite-holo");
+    const name = document.createElement("span");
+    name.className = "evo-node-name";
+    name.textContent = d.stage === 0 ? "数码蛋" : d.nameEn;
+    const sub = document.createElement("span");
+    sub.className = "evo-node-sub";
+    sub.textContent =
+      d.id === engineId
+        ? "出战中"
+        : d.unlocked
+          ? `背包×${Math.max(1, d.owned || 1)}`
+          : d.viewable
+            ? "曾持有"
+            : STAGE_LABELS_ZH[d.stage] ?? `S${d.stage}`;
+    hit.append(thumb, name, sub);
+    card.append(hit);
+
+    if (tNode.branchCount > 0) {
+      const bud = document.createElement("button");
+      bud.type = "button";
+      bud.className = `evo-bud${tNode.expanded ? " is-open" : ""}`;
+      bud.textContent = tNode.expanded ? "−" : `+${tNode.branchCount}`;
+      bud.dataset.tip = tNode.expanded ? "收起下级分支" : `展开 ${tNode.branchCount} 条进化分支`;
+      bud.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (evoExpanded.has(tNode.pathKey)) evoExpanded.delete(tNode.pathKey);
+        else evoExpanded.add(tNode.pathKey);
+        evoFocusId = d.id;
+        evoPaintKey = "";
+        paintEvoTree(s);
+      });
+      card.append(bud);
+    }
+
+    world.append(card);
+    for (const child of tNode.children) renderSubtree(child);
+  };
+
+  world.append(svg);
+  renderSubtree(model.root);
+  treeEl.append(world);
+
+  renderEvoHud(hudEl, focus, engineId, idleEggs);
+
+  if (evoPendingCenterId) {
+    const cid = evoPendingCenterId;
+    evoPendingCenterId = null;
+    requestAnimationFrame(() => centerEvoOn(cid));
+  } else {
+    applyEvoCam();
+  }
+  syncEvoMatrixLoop();
+}
+
 function paintDex(s) {
   const grid = $("dex-grid");
   if (!grid) return;
@@ -909,8 +3059,19 @@ function paintDex(s) {
   const key = JSON.stringify([
     query,
     filter,
+    Boolean(s?.frozen),
     s.partner?.engineNode?.id ?? null,
-    items.map((i) => [i.id, i.unlocked, i.viewable, i.current, i.owned]),
+    items.map((i) => [
+      i.id,
+      i.unlocked,
+      i.viewable,
+      i.current,
+      i.owned,
+      i.careSummary?.lowStats?.join(",") ?? "",
+      i.careSummary?.statuses?.map((st) => st.id).join(",") ?? "",
+      i.careSummary?.moodLabel ?? "",
+      i.expeditionStatus ?? "",
+    ]),
   ]);
   if (key === dexPaintKey) return;
   dexPaintKey = key;
@@ -930,9 +3091,15 @@ function paintDex(s) {
   }
   for (const item of items) {
     const card = document.createElement("div");
+    const isEngine = Boolean(s.partner?.engineNode?.id === item.id);
     const stateClass = item.unlocked ? "" : item.viewable ? " visited" : " locked";
-    card.className = `dex-card${stateClass}${item.current ? " current" : ""}`;
+    card.className = `dex-card${stateClass}${item.current ? " current" : ""}${isEngine ? " is-engine" : ""}`;
     const isEggCard = item.stage === 0;
+    const head = document.createElement("div");
+    head.className = "dex-card-head";
+    const thumb = makeSpriteImg(item, "dex-sprite");
+    const info = document.createElement("div");
+    info.className = "dex-card-info";
     const title = document.createElement("b");
     title.textContent = isEggCard ? "????" : item.nameEn;
     // 同一物种持有多个（例如两颗蛋）：图鉴合并成一条，但把数量标出来
@@ -948,17 +3115,32 @@ function paintDex(s) {
     jp.textContent = isEggCard
       ? "编号 0-0000 · stage 0 · 蛋"
       : `${item.nameJp} · ${item.id} · stage ${item.stage}`;
-    const status = document.createElement("span");
-    status.className = "dex-status";
+    info.append(title, jp);
+    head.append(thumb, info);
     if (!item.viewable) {
+      const status = document.createElement("span");
+      status.className = "dex-status";
       status.textContent = "未拥有";
-      card.append(title, jp, status);
+      const row = document.createElement("div");
+      row.className = "dex-card-actions";
+      const treeBtn = document.createElement("button");
+      treeBtn.type = "button";
+      treeBtn.className = "dex-tree-btn";
+      treeBtn.append(svgIcon("evo", "ui-ico"), "进化树");
+      treeBtn.title = "在进化树中查看这只的前置与后续路线";
+      treeBtn.addEventListener("click", () => focusEvoNode(item.id, { openTab: true, reRoot: true }));
+      row.append(treeBtn);
+      card.append(head, status, row);
       grid.append(card);
       continue;
     }
     if (!item.unlocked) {
       // 曾经持有过：能看，但不占背包
+      const status = document.createElement("span");
+      status.className = "dex-status";
       status.textContent = "曾持有 · 可展示";
+      const row = document.createElement("div");
+      row.className = "dex-card-actions";
       const viewBtn = document.createElement("button");
       viewBtn.type = "button";
       viewBtn.dataset.command = "pet-display";
@@ -966,23 +3148,85 @@ function paintDex(s) {
       viewBtn.textContent = item.current ? "切回当前伙伴" : "显示这只";
       viewBtn.title = "曾经养过这只，可以切出来看看；它不占背包。";
       viewBtn.addEventListener("click", () => command("pet-display", item.id));
-      card.append(title, jp, status, viewBtn);
+      const treeBtn = document.createElement("button");
+      treeBtn.type = "button";
+      treeBtn.className = "dex-tree-btn";
+      treeBtn.append(svgIcon("evo", "ui-ico"), "进化树");
+      treeBtn.title = item.redeemCost ? `查看进化树 / 用 ${item.redeemCost} 颗蛋召回` : "查看进化树";
+      treeBtn.addEventListener("click", () => focusEvoNode(item.id, { openTab: true, reRoot: true }));
+      row.append(viewBtn, treeBtn);
+      card.append(head, status, row);
       grid.append(card);
       continue;
     }
-    const isEngine = s.partner?.engineNode?.id === item.id;
-    status.textContent = isEngine ? "当前宠物" : item.current ? "展示中" : "背包中";
+
+    const metaRow = document.createElement("div");
+    metaRow.className = "dex-meta-row";
+    const mkChip = (text, cls, tip = "") => {
+      const sp = document.createElement("span");
+      sp.className = `dex-chip${cls ? ` ${cls}` : ""}`;
+      sp.textContent = text;
+      if (tip) sp.dataset.tip = tip;
+      return sp;
+    };
+
+    if (isEngine) {
+      metaRow.append(mkChip("出战中", "is-engine-tag", "正在吸收 token 经验的主力伙伴"));
+    } else if (item.current) {
+      metaRow.append(mkChip("展示中", "is-shown", "当前正展示在栖息地与状态面板上"));
+    } else {
+      metaRow.append(mkChip("背包中", "is-role"));
+    }
+
+    if (s.frozen && isEngine) {
+      metaRow.append(mkChip("❄ 冻结", "is-frozen", "已冻结生长 · 暂停吸收 token 经验"));
+    }
+
+    if (item.careSummary) {
+      const st = item.careSummary.stats;
+      const xp = item.careSummary.xpMultiplier ?? 1;
+      const xpNote = xp !== 1 ? ` · 经验 ×${xp}` : "";
+      const statsTip = `心情「${item.careSummary.moodLabel}」${xpNote} · 饱食 ${st.satiety} / 心情 ${st.mood} / 精力 ${st.energy} / 清洁 ${st.hygiene} / 亲密 ${st.bond}`;
+      const named = Array.isArray(item.careSummary.statuses) ? item.careSummary.statuses : [];
+      if (named.length > 0) {
+        for (const badge of named.slice(0, 2)) {
+          const cls = badge.tone === "severe" ? "is-severe" : badge.tone === "buff" ? "is-buff" : "is-warn";
+          metaRow.append(mkChip(badge.label, cls, `${badge.tip}（${statsTip}）`));
+        }
+      } else if (item.careSummary.lowStats?.length > 0) {
+        metaRow.append(mkChip(`需照顾·${item.careSummary.lowStats.join("/")}`, "is-warn", statsTip));
+      } else {
+        metaRow.append(mkChip("状态佳", "is-ok", statsTip));
+      }
+    }
+
+    if (item.expeditionStatus === "running") {
+      const kLabel = EXPEDITION_LABELS[item.expeditionKind] || "探险";
+      metaRow.append(mkChip("探险中", "is-exp-run", `正在「${kLabel}」中`));
+    } else if (item.expeditionStatus === "ready") {
+      metaRow.append(mkChip("可领奖", "is-exp-ready", "探险已归来，切过去即可领取碎片奖励"));
+    } else if (item.expeditionStatus === "idle") {
+      metaRow.append(mkChip("空闲", "is-idle", "当前未外出探险"));
+    }
+
+    const row = document.createElement("div");
+    row.className = "dex-card-actions";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.dataset.command = "pet-display";
     btn.dataset.args = item.id;
     // 图鉴只管看与切显示：不钉住、不停生长。钉住是管理卡的专属能力。
     btn.textContent = item.current && !isEngine ? "切回当前伙伴" : "显示这只";
-    btn.title = "只把页面切换成这只看看，不改出战伙伴；要让这只吃经验请去「管理」点「设为出战」。";
-    // 一次点击就切：换视角不碰经验，不需要二次确认挡住；真正的"换人吃经验"
-    // 是管理区的「设为出战」。
+    btn.title = "切换到这只展示并同步它的照顾与探险状态（不改出战伙伴；要让这只吃经验请去「管理」点「设为出战」）。";
     btn.addEventListener("click", () => command("pet-display", item.id));
-    card.append(title, jp, status, btn);
+    const treeBtn = document.createElement("button");
+    treeBtn.type = "button";
+    treeBtn.className = "dex-tree-btn";
+    treeBtn.append(svgIcon("evo", "ui-ico"), "进化树");
+    treeBtn.title = "查看它的前置进化与后续分支";
+    treeBtn.addEventListener("click", () => focusEvoNode(item.id, { openTab: true, reRoot: true }));
+    row.append(btn, treeBtn);
+    card.append(head, metaRow, row);
     grid.append(card);
   }
 }
@@ -1020,6 +3264,7 @@ function paintLists(s) {
       what.className = "what";
       what.textContent =
         e.kind === "spawned" ? `孵出 ${e.node.nameEn}` :
+        e.kind === "redeemed" ? `蛋蛋召回 ${e.node.nameEn}` :
         e.kind === "usage_applied" ? `${e.node.nameEn} 进食` :
         e.kind;
       const tok = document.createElement("span");
@@ -1029,6 +3274,7 @@ function paintLists(s) {
       ev.append(li);
     }
   }
+  const dexById = new Map((s.ok && Array.isArray(s.dex) ? s.dex : []).map((d) => [d.id, d]));
   const gens = $("gens");
   gens.replaceChildren();
   if (!s.ok || !s.partners || !s.partners.length) {
@@ -1039,16 +3285,29 @@ function paintLists(s) {
   } else {
     for (const g of s.partners.slice().reverse()) {
       const li = document.createElement("li");
-      li.className = "gen";
+      li.className = `gen${g.retired ? "" : " is-active"}`;
+      const dexNode = dexById.get(g.node.id) ?? { ...g.node, viewable: true, spriteDir: null };
+      const thumb = makeSpriteImg(dexNode, "evo-sprite-xs");
       const gen = document.createElement("span");
       gen.className = "g";
       gen.textContent = `gen ${g.generation}`;
       const name = document.createElement("span");
-      name.textContent = `${g.node.nameEn}${g.retired ? "" : " · 现役"}`;
+      name.className = "gen-name";
+      name.textContent = g.node.stage === 0 ? "????（数码蛋）" : g.node.nameEn;
+      const stageTag = document.createElement("span");
+      stageTag.className = "gen-stage";
+      stageTag.textContent = STAGE_LABELS_ZH[g.node.stage] ?? `stage ${g.node.stage}`;
+      li.append(thumb, gen, name, stageTag);
+      if (!g.retired) {
+        const activeTag = document.createElement("span");
+        activeTag.className = "gen-active-tag";
+        activeTag.textContent = "现役";
+        li.append(activeTag);
+      }
       const when = document.createElement("span");
       when.className = "r";
       when.textContent = timeOf(g.createdAt);
-      li.append(gen, name, when);
+      li.append(when);
       gens.append(li);
     }
   }
@@ -1143,18 +3402,192 @@ function paint(s) {
   paintDaily(s);
   paintCollection(s);
   paintDex(s);
+  paintEvoTree(s);
   paintExpedition(s);
   paintLists(s);
+  paintFullscreenDock(s);
   updateButtons();
   renderScene();
 }
+
+let fsBtnEl = null;
+let fsDockEl = null;
+let visitorsBtnEl = null;
+
+function syncVisitorsBtn() {
+  if (!visitorsBtnEl) return;
+  visitorsBtnEl.classList.toggle("is-on", habitatVisitorsEnabled);
+  visitorsBtnEl.setAttribute("aria-pressed", String(habitatVisitorsEnabled));
+  const label = habitatVisitorsEnabled ? "多宠客串" : "仅当前宠";
+  visitorsBtnEl.replaceChildren(svgIcon("visitors", "ui-ico"), label);
+  visitorsBtnEl.dataset.tip = habitatVisitorsEnabled
+    ? "当前：多宠客串（点击切换为只显示当前宠物）"
+    : "当前：仅当前宠（点击开启多宠客串散步）";
+}
+
+function setHabitatVisitorsEnabled(on) {
+  habitatVisitorsEnabled = Boolean(on);
+  try {
+    localStorage.setItem("magpie_pet_visitors", habitatVisitorsEnabled ? "1" : "0");
+  } catch {}
+  if (!habitatVisitorsEnabled) {
+    visitors.length = 0;
+  } else {
+    nextVisitorAt = Date.now() + 400;
+  }
+  syncVisitorsBtn();
+  if (lastState) paintFullscreenDock(lastState);
+  renderScene();
+}
+
+function setHabitatFullscreen(on) {
+  const next = Boolean(on);
+  document.body.classList.toggle("is-habitat-fullscreen", next);
+  if (fsBtnEl) {
+    const icoName = next ? "compress" : "expand";
+    fsBtnEl.replaceChildren(svgIcon(icoName, "ui-ico"));
+    const label = next ? "退出全屏（Esc）" : "全屏互动模式";
+    fsBtnEl.setAttribute("aria-label", label);
+    fsBtnEl.dataset.tip = label;
+  }
+  if (fsDockEl) fsDockEl.hidden = !next;
+  const habitat = $("habitat");
+  if (next) {
+    if (habitat?.requestFullscreen && !document.fullscreenElement) {
+      habitat.requestFullscreen().catch(() => {});
+    }
+  } else if (document.fullscreenElement) {
+    document.exitFullscreen?.().catch(() => {});
+  }
+  if (lastState) paintFullscreenDock(lastState);
+  syncHabitatCanvasSize();
+  renderScene();
+}
+
+function paintFullscreenDock(s) {
+  if (!fsDockEl || !isHabitatFullscreen()) return;
+  const p = s?.ok ? s.partner : null;
+  const isEgg = (p?.node?.stage ?? 0) === 0;
+  const petTitle = !p ? "未孵化" : isEgg ? "数码蛋" : (s.petName || p.node?.nameEn || "搭档");
+  const variant = habitatVariant();
+  const sceneName = DECORATION_NAMES[variant] || "初始栖息地";
+
+  const makeBtn = (iconName, label, onClick, { tip = label, disabled = false } = {}) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    if (iconName) b.append(svgIcon(iconName, "ui-ico"));
+    if (label) {
+      const sp = document.createElement("span");
+      sp.textContent = label;
+      b.append(sp);
+    }
+    if (tip) b.dataset.tip = tip;
+    b.disabled = disabled;
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      onClick();
+    });
+    return b;
+  };
+
+  const sep = () => {
+    const d = document.createElement("span");
+    d.className = "habitat-fs-sep";
+    return d;
+  };
+
+  const tag = document.createElement("span");
+  tag.className = "habitat-fs-tag";
+  tag.textContent = `${petTitle} · ${sceneName}`;
+
+  const expRunning = s?.expedition?.status === "running";
+  const care = s?.care?.state;
+  const now = Date.now();
+  const careBusy = (k) => !s?.ok || !p || expRunning || (care?.cooldowns?.[k] ?? 0) > now;
+
+  const unlocked = (s?.collection?.unlocked || []).filter((id) => Object.hasOwn(DECORATION_PRICES, id));
+  const cycleScene = (dir) => {
+    if (unlocked.length < 2) return;
+    const idx = Math.max(0, unlocked.indexOf(variant));
+    const nextId = unlocked[(idx + dir + unlocked.length) % unlocked.length];
+    command("pet-decoration-equip", nextId);
+  };
+
+  fsDockEl.replaceChildren(
+    tag,
+    sep(),
+    makeBtn("snack", "点心", () => command("pet-feed-snack"), { disabled: careBusy("snack") }),
+    makeBtn("play", "玩耍", () => command("pet-play"), { disabled: careBusy("play") || (care && care.energy < 20) }),
+    makeBtn("clean", "清洁", () => command("pet-clean"), { disabled: careBusy("clean") }),
+    makeBtn("rest", "休息", () => command("pet-rest"), { disabled: careBusy("rest") }),
+    ...(unlocked.length > 1
+      ? [
+          sep(),
+          makeBtn("chevronLeft", "", () => cycleScene(-1), { tip: "上一张已解锁场景" }),
+          makeBtn("chevronRight", "", () => cycleScene(1), { tip: "下一张已解锁场景" }),
+        ]
+      : []),
+    sep(),
+    makeBtn(
+      "visitors",
+      habitatVisitorsEnabled ? "多宠" : "单宠",
+      () => setHabitatVisitorsEnabled(!habitatVisitorsEnabled),
+      { tip: habitatVisitorsEnabled ? "切换为只展示当前宠物" : "开启多宠客串散步" },
+    ),
+    makeBtn("compress", "退出", () => setHabitatFullscreen(false), { tip: "退出全屏（Esc）" }),
+  );
+}
+
+(function initHabitatFullscreen() {
+  const sky = document.querySelector("#habitat .sky");
+  if (!sky) return;
+  visitorsBtnEl = document.createElement("button");
+  visitorsBtnEl.type = "button";
+  visitorsBtnEl.className = "habitat-mode-btn";
+  visitorsBtnEl.id = "habitat-visitors-btn";
+  visitorsBtnEl.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setHabitatVisitorsEnabled(!habitatVisitorsEnabled);
+  });
+  syncVisitorsBtn();
+
+  fsBtnEl = document.createElement("button");
+  fsBtnEl.type = "button";
+  fsBtnEl.className = "habitat-fs-btn";
+  fsBtnEl.id = "habitat-fs-btn";
+  fsBtnEl.setAttribute("aria-label", "全屏互动模式");
+  fsBtnEl.dataset.tip = "全屏互动模式 · 放大整片栖息地与多只同伴一起散步";
+  fsBtnEl.append(svgIcon("expand", "ui-ico"));
+  fsBtnEl.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setHabitatFullscreen(!isHabitatFullscreen());
+  });
+
+  fsDockEl = document.createElement("div");
+  fsDockEl.className = "habitat-fs-dock";
+  fsDockEl.id = "habitat-fs-dock";
+  fsDockEl.hidden = true;
+
+  sky.append(visitorsBtnEl, fsBtnEl, fsDockEl);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isHabitatFullscreen()) setHabitatFullscreen(false);
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && isHabitatFullscreen()) {
+      setHabitatFullscreen(false);
+    } else if (isHabitatFullscreen()) {
+      syncHabitatCanvasSize();
+    }
+  });
+})();
 
 // ---------- buttons: cooldown / availability ----------
 
 const careButtons = () => [...document.querySelectorAll("#actions .btn-grid [data-command]")];
 const expeditionStartButtons = () => [...document.querySelectorAll('[data-command="pet-expedition-start"]')];
 
-function updateResetCareButton(s, partner, expRunning, now) {
+function updateResetCareButton(s, partner, expRunning, now, previewOnly = false) {
   const btn = $("btn-reset-care-uses");
   if (!btn) return;
   const care = s?.ok ? s.care?.state : null;
@@ -1162,29 +3595,71 @@ function updateResetCareButton(s, partner, expRunning, now) {
   const uses = care?.burstUses ?? {};
   const cooldowns = care?.cooldowns ?? {};
   const hasUses = (uses.snack ?? 0) > 0 || (uses.play ?? 0) > 0;
-  const hasCooldown = (cooldowns.snack ?? 0) > now || (cooldowns.play ?? 0) > now;
+  const hasCooldown =
+    (cooldowns.snack ?? 0) > now ||
+    (cooldowns.play ?? 0) > now ||
+    (cooldowns.clean ?? 0) > now ||
+    (cooldowns.rest ?? 0) > now;
   const hasNeed = hasUses || hasCooldown;
 
-  btn.disabled = !s?.ok || !partner || expRunning || !hasNeed || fragments < 2;
+  btn.disabled = !s?.ok || !partner || previewOnly || expRunning || !hasNeed || fragments < 2;
   if (!s?.ok) btn.title = "状态还没读到";
   else if (!partner) btn.title = "先孵一颗蛋，再来照顾它";
+  else if (previewOnly) btn.title = "仅预览历史形态，切回背包里的伙伴再操作";
   else if (expRunning) btn.title = "探险中，等它回来吧";
   else if (!hasNeed) btn.title = "当前没有可重置的照顾次数";
   else if (fragments < 2) btn.title = "数据碎片不足，需要 2 个";
-  else btn.title = "消耗 2 个数据碎片，恢复点心和玩耍的可用次数";
+  else btn.title = "消耗 2 个数据碎片，恢复点心、玩耍、清洁和休息的可用次数与冷却";
 
   const note = btn.querySelector(".muted");
   if (note && btn.dataset.armed !== "1") {
-    const label = !hasNeed ? "无需重置" : fragments < 2 ? "碎片不足" : "2 碎片";
+    const label = previewOnly ? "仅预览" : !hasNeed ? "无需重置" : fragments < 2 ? "碎片不足" : "2 碎片";
     note.textContent = label;
     btn.dataset.note = label;
   }
+}
+
+function paintCareIconBtn(btn, title, iconName, subText, statusKind) {
+  const head = document.createElement("span");
+  head.className = "btn-main-head";
+  if (iconName) head.append(svgIcon(iconName, "ui-ico care-key-ico"));
+  const nameEl = document.createElement("span");
+  nameEl.className = "btn-main-label";
+  nameEl.textContent = title;
+  head.append(nameEl);
+  if (!subText) {
+    btn.replaceChildren(head);
+    return;
+  }
+  const subEl = document.createElement("span");
+  subEl.className = `btn-sub-label${statusKind ? ` is-${statusKind}` : ""}`;
+  subEl.textContent = subText;
+  btn.replaceChildren(head, subEl);
+}
+
+function paintBtnLabel(btn, title, sub, iconName) {
+  const head = document.createElement("span");
+  head.className = "btn-main-head";
+  if (iconName) head.append(svgIcon(iconName, "ui-ico btn-ico"));
+  const nameEl = document.createElement("span");
+  nameEl.className = "btn-main-label";
+  nameEl.textContent = title;
+  head.append(nameEl);
+  if (!sub) {
+    btn.replaceChildren(head);
+    return;
+  }
+  const subEl = document.createElement("span");
+  subEl.className = "btn-sub-label";
+  subEl.textContent = sub;
+  btn.replaceChildren(head, subEl);
 }
 
 function updateButtons() {
   const s = lastState;
   const now = Date.now();
   const partner = s?.ok ? s.partner : null;
+  const previewOnly = Boolean(partner?.displayingOther && !partner?.viewPartnerId);
   const care = s?.ok ? s.care?.state : null;
   const exp = s?.ok ? s.expedition : null;
   const expRunning = !!(exp && exp.status === "running");
@@ -1194,69 +3669,106 @@ function updateButtons() {
   for (const btn of careButtons()) {
     const base = btn.dataset.label;
     const key = btn.dataset.cooldown;
-    const tip = btn.dataset.tip || "";
-    const withTip = (extra) => (tip ? (extra ? `${tip} · ${extra}` : tip) : extra || "");
+    const metaDef = CARE_BUTTON_HINTS[key] || {};
+    const withTip = (extra) => `${base}${extra ? `（${extra}）` : ""}${metaDef.tip ? ` · ${metaDef.tip}` : ""}`;
     if (btn.id === "btn-pet-egg") {
       const isEgg = (partner?.node?.stage ?? -1) === 0;
       btn.hidden = !!partner && !isEgg;
     }
     if (!s || !s.ok) {
       btn.disabled = true;
-      btn.textContent = base;
-      btn.title = withTip("状态还没读到");
+      paintCareIconBtn(btn, base, key, metaDef.cue || "", "");
+      btn.dataset.tip = withTip("状态还没读到");
       continue;
     }
     if (!partner) {
       btn.disabled = true;
-      btn.textContent = base;
-      btn.title = withTip("先孵一颗蛋");
+      paintCareIconBtn(btn, base, key, "需先孵蛋", "");
+      btn.dataset.tip = withTip("先孵一颗蛋");
+      continue;
+    }
+    if (previewOnly) {
+      btn.disabled = true;
+      paintCareIconBtn(btn, base, key, "仅预览", "");
+      btn.dataset.tip = withTip("仅预览历史形态");
       continue;
     }
     if (expRunning) {
       btn.disabled = true;
-      btn.textContent = base;
-      btn.title = withTip("探险中，等它回来吧");
+      paintCareIconBtn(btn, base, key, "探险中", "wait");
+      btn.dataset.tip = withTip("探险中，等它回来吧");
       continue;
     }
     const until = care?.cooldowns?.[key] ?? 0;
     if (until > now) {
+      const cd = fmtDuration(until - now);
       btn.disabled = true;
-      btn.textContent = `${base} · ${fmtDuration(until - now)}`;
-      btn.title = withTip("冷却中");
+      paintCareIconBtn(btn, base, key, `冷却 ${cd}`, "cd");
+      btn.dataset.tip = withTip(`冷却中 ${cd}`);
       continue;
     }
-    if (key === "play" && care && care.energy < 20) {
-      btn.disabled = true;
-      btn.textContent = base;
-      btn.title = withTip("它现在太困了，先休息一下");
-      continue;
+    if (key === "play") {
+      const blk = s.care?.summary?.blockPlay;
+      if (blk?.blocked) {
+        const shortMap = { weak: "羸弱", sick: "发蔫", hungry: "饿肚子", "low-energy": "精力不足" };
+        btn.disabled = true;
+        paintCareIconBtn(btn, base, key, shortMap[blk.reason] || "状态不佳", "warn");
+        btn.dataset.tip = withTip(blk.message || "当前状态无法玩耍");
+        continue;
+      }
+      if (care && care.energy < 20) {
+        btn.disabled = true;
+        paintCareIconBtn(btn, base, key, "精力不足", "warn");
+        btn.dataset.tip = withTip("它现在太困了，先休息一下");
+        continue;
+      }
     }
     btn.disabled = false;
-    btn.textContent = base;
-    btn.title = withTip();
+    let subText = metaDef.cue || "";
+    let statusKind = "";
+    let extraTip = "";
+    if (metaDef.burst) {
+      const used = care?.burstUses?.[key] ?? 0;
+      const left = Math.max(0, metaDef.burst - used);
+      subText = metaDef.cue ? `${metaDef.cue} · 余 ${left}/${metaDef.burst}` : `余 ${left}/${metaDef.burst}`;
+      statusKind = "ready";
+      extraTip = `余 ${left}/${metaDef.burst} 次`;
+    }
+    paintCareIconBtn(btn, base, key, subText, statusKind);
+    btn.dataset.tip = withTip(extraTip);
   }
-  updateResetCareButton(s, partner, expRunning, now);
+  updateResetCareButton(s, partner, expRunning, now, previewOnly);
   if (!s || !s.ok) hint.textContent = "";
   else if (!partner) hint.textContent = "先孵一颗蛋，再来照顾它。";
+  else if (previewOnly) hint.textContent = "当前仅预览历史形态；切回背包里的伙伴即可照顾或探险。";
   else if (expRunning) hint.textContent = "它出门探险了，回来再照顾吧。";
   else hint.textContent = "";
 
   for (const btn of expeditionStartButtons()) {
     const base = btn.dataset.label;
-    if (!s || !s.ok || !partner) {
+    const kind = btn.dataset.args;
+    const shortTitle = EXPEDITION_LABELS[kind] || base.split(" · ")[0];
+    const subMeta = EXPEDITION_META[kind] || base.split(" · ")[1] || "";
+    if (!s || !s.ok || !partner || previewOnly) {
       btn.disabled = true;
-      btn.textContent = base;
+      paintBtnLabel(btn, shortTitle, previewOnly ? "仅预览" : subMeta, kind);
     } else if (expRunning) {
       btn.disabled = true;
-      btn.textContent = base;
+      paintBtnLabel(btn, shortTitle, subMeta, kind);
       btn.title = "同一时刻只能有一场探险";
+    } else if (s.care?.summary?.blockExpedition?.blocked) {
+      const blk = s.care.summary.blockExpedition;
+      const shortMap = { weak: "羸弱", sick: "发蔫", hungry: "饿肚子", "low-energy": "精力不足" };
+      btn.disabled = true;
+      paintBtnLabel(btn, shortTitle, shortMap[blk.reason] || "状态不佳", kind);
+      btn.title = blk.message || "当前状态无法出发探险";
     } else if (care && care.energy < 15) {
       btn.disabled = true;
-      btn.textContent = base;
+      paintBtnLabel(btn, shortTitle, "精力不足", kind);
       btn.title = "它现在太困了，先休息一下";
     } else {
       btn.disabled = false;
-      btn.textContent = base;
+      paintBtnLabel(btn, shortTitle, subMeta, kind);
       btn.title = "";
     }
   }
@@ -1279,22 +3791,26 @@ function updateButtons() {
 
   const spawnBtn = document.querySelector('[data-command="digital-pet-spawn"]');
   if (spawnBtn) {
-    if (!spawnArmed && spawnBtn.dataset.label && spawnBtn.textContent !== spawnBtn.dataset.label) {
-      spawnBtn.textContent = spawnBtn.dataset.label;
+    const spawnLabelEl = spawnBtn.querySelector(".btn-label");
+    if (!spawnArmed) {
+      spawnBtn.classList.remove("is-armed");
+      if (spawnLabelEl) {
+        spawnLabelEl.textContent = !partner ? "孵出第一颗蛋" : (spawnBtn.dataset.label || "获取新的蛋");
+      }
     }
     if (!s || !s.ok) {
       spawnBtn.disabled = true;
-      spawnBtn.title = "";
+      spawnBtn.dataset.tip = "获取新的蛋";
     } else if (!partner) {
       spawnBtn.disabled = false;
-      spawnBtn.title = "孵出第一颗蛋";
+      spawnBtn.dataset.tip = "孵出第一颗蛋";
     } else {
       // 只有一道门：这期间要真的有过一次进化（内部叫孵化条件计数器，界面上不提）
       const ready = s.eggReady !== false;
       spawnBtn.disabled = !ready;
-      spawnBtn.title = ready
-        ? "当前伙伴会退役，需要二次确认"
-        : "当前伙伴达到 baby II（含以上阶段）后才能获取新的蛋";
+      spawnBtn.dataset.tip = ready
+        ? "获取新的蛋 · 当前伙伴会退役，点击后需二次确认"
+        : "获取新的蛋 · 当前伙伴达到 baby II（含以上阶段）后才能获取新的蛋";
     }
   }
 
@@ -1352,11 +3868,12 @@ if (cheatMoreEl) {
 let armedConfirm = null;
 function disarmConfirm() {
   if (!armedConfirm) return;
-  const { btn } = armedConfirm;
+  const { btn, prevText } = armedConfirm;
   armedConfirm = null;
   if (btn) delete btn.dataset.armed;
   const note = btn?.querySelector(".muted");
   if (note && btn?.dataset.note) note.textContent = btn.dataset.note;
+  else if (btn && prevText !== undefined) btn.textContent = prevText;
 }
 function armConfirm(btn, step, text) {
   armedConfirm = { btn, step };
@@ -1478,10 +3995,12 @@ async function command(name, args) {
 document.querySelectorAll("[data-command]").forEach((btn) => {
   // 记录静态基础文案，倒计时/装备状态刷新时还原；
   // 装饰按钮的初始文案带价格后缀，只保留名称部分
+  const labelSpan = btn.querySelector(".btn-label");
+  const rawLabel = (btn.dataset.label || (labelSpan ? labelSpan.textContent : btn.textContent) || btn.getAttribute("aria-label") || "").trim();
   btn.dataset.label =
     btn.dataset.command === "pet-decoration-equip"
-      ? btn.textContent.split(" · ")[0]
-      : btn.textContent;
+      ? rawLabel.split(" · ")[0]
+      : rawLabel;
   // 三级菜单那两项的说明文字会被「待确认 / 已在确认框」临时改写，留一份原文案
   const sub = btn.querySelector(".muted");
   if (sub) btn.dataset.note = sub.textContent;
@@ -1526,18 +4045,21 @@ document.querySelectorAll("[data-command]").forEach((btn) => {
       if (ACTION_EFFECTS[name]) {
         actionEffect = { kind: name, style: ACTION_EFFECTS[name], startedAt: Date.now() };
       }
-      say(`演示：${btn.textContent}`, true);
+      say(`演示：${btn.dataset.label || btn.getAttribute("aria-label") || btn.textContent}`, true);
       return;
     }
     if (name === "digital-pet-spawn") {
+      const labelSpan = btn.querySelector(".btn-label") || btn;
       if (!spawnArmed) {
         spawnArmed = true;
-        btn.textContent = "再点一次确认获取新的蛋";
+        btn.classList.add("is-armed");
+        labelSpan.textContent = "再点一次确认获取新的蛋";
         say("再点一次就获取新的蛋；当前伙伴会退役。点别的按钮则取消。");
         return;
       }
       spawnArmed = false;
-      btn.textContent = btn.dataset.label;
+      btn.classList.remove("is-armed");
+      labelSpan.textContent = btn.dataset.label;
       command(name, btn.dataset.args);
       return;
     }
@@ -1545,7 +4067,9 @@ document.querySelectorAll("[data-command]").forEach((btn) => {
       // 点了别的按钮，孵化确认作废
       spawnArmed = false;
       const spawnButton = document.querySelector('[data-command="digital-pet-spawn"]');
-      if (spawnButton?.dataset.label) spawnButton.textContent = spawnButton.dataset.label;
+      const spawnLabelSpan = spawnButton?.querySelector(".btn-label") || spawnButton;
+      if (spawnButton) spawnButton.classList.remove("is-armed");
+      if (spawnButton?.dataset.label && spawnLabelSpan) spawnLabelSpan.textContent = spawnButton.dataset.label;
     }
     // 三级菜单的待确认同理：点别的按钮就作废
     if (armedConfirm) disarmConfirm();
@@ -1610,15 +4134,7 @@ $("dex-filter")?.addEventListener("change", () => {
 
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const tab = btn.dataset.tab;
-    document.querySelectorAll(".tab-btn").forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    document.querySelectorAll(".tab-panel").forEach((panel) => {
-      panel.hidden = panel.id !== `panel-${tab}`;
-    });
+    activateTab(btn.dataset.tab);
   });
 });
 
@@ -1650,6 +4166,73 @@ async function load() {
     clearTimeout(watchdog);
   }
 }
+
+// ---------- floating instant RPG tooltip ----------
+
+(function bindUiTooltips() {
+  const tipEl = $("ui-tooltip");
+  if (!tipEl) return;
+  let activeHost = null;
+  let showTimer = null;
+
+  const place = (host) => {
+    const r = host.getBoundingClientRect();
+    const tw = tipEl.offsetWidth || 160;
+    const th = tipEl.offsetHeight || 28;
+    let left = Math.round(r.left + r.width / 2 - tw / 2);
+    left = Math.max(8, Math.min(window.innerWidth - tw - 8, left));
+    let top = Math.round(r.top - th - 8);
+    if (top < 8) top = Math.round(r.bottom + 8);
+    tipEl.style.left = `${left}px`;
+    tipEl.style.top = `${top}px`;
+  };
+
+  const hide = () => {
+    clearTimeout(showTimer);
+    showTimer = null;
+    activeHost = null;
+    tipEl.hidden = true;
+  };
+
+  const show = (host) => {
+    const text = host?.dataset?.tip;
+    if (!text) {
+      hide();
+      return;
+    }
+    activeHost = host;
+    tipEl.textContent = text;
+    tipEl.hidden = false;
+    place(host);
+  };
+
+  document.addEventListener("pointerover", (e) => {
+    const host = e.target?.closest?.("[data-tip]");
+    if (!host) return;
+    if (host === activeHost) {
+      show(host);
+      return;
+    }
+    clearTimeout(showTimer);
+    if (!tipEl.hidden) show(host);
+    else showTimer = setTimeout(() => show(host), 90);
+  });
+
+  document.addEventListener("pointerout", (e) => {
+    if (!activeHost) return;
+    const next = e.relatedTarget?.closest?.("[data-tip]");
+    if (next && next === activeHost) return;
+    if (!e.relatedTarget || !activeHost.contains(e.relatedTarget)) hide();
+  });
+
+  document.addEventListener("focusin", (e) => {
+    const host = e.target?.closest?.("[data-tip]");
+    if (host) show(host);
+  });
+  document.addEventListener("focusout", hide);
+  document.addEventListener("pointerdown", hide);
+  window.addEventListener("scroll", hide, true);
+})();
 
 load();
 setInterval(load, 5000);
