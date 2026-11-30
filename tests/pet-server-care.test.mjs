@@ -274,7 +274,7 @@ await test("care commands mutate state, return {text,toasts,state} and respect c
     body: { name: "pet-pet-egg" },
   });
   assert.equal(pet.status, 200);
-  assert.equal(pet.json.state.care.state.bond, 2);
+  assert.equal(pet.json.state.care.state.bond, 3);
 
   const unknown = await httpJson(serverA.port, "/api/command", {
     method: "POST",
@@ -1189,6 +1189,79 @@ await test("pet-display syncs care/expedition to displayed owned partner, enrich
   } finally {
     await withRawDb(dbD, (db) => {
       db.run("DELETE FROM magpie_pet_display_state");
+    });
+  }
+});
+
+await test("羁绊进化锁定: 亲密 ≥ 70 + 15 碎片锁分支，试炼必胜定向进化，耗 40 亲密", async () => {
+  try {
+    // 1. 出战蛋 (0-001) 无照顾记录 → low-bond / no-care-state 拒绝
+    const baseState = (await httpJson(serverD.port, "/api/state")).json;
+    const noCare = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-bond-lock", args: "1-001" },
+    });
+    assert.equal(noCare.status, 400);
+    assert.ok(["no-care-state", "low-bond", "insufficient-fragments", "bad-condition"].includes(noCare.json.reason));
+
+    // 2. 灌满亲密与碎片，锁定 0-001 的直接分支 1-001
+    const partnerId = baseState.partner.id;
+    await withRawDb(dbD, (db) => {
+      const nowMs = Date.now();
+      db.run(
+        "INSERT INTO magpie_pet_care_state (partner_id, satiety, mood, energy, hygiene, bond, last_decay_at, updated_at) VALUES (?, 80, 80, 80, 80, 90, ?, ?) ON CONFLICT(partner_id) DO UPDATE SET bond = 90, satiety = 80, mood = 80, energy = 80, hygiene = 80, last_decay_at = ?, updated_at = ?",
+        [partnerId, nowMs, nowMs, nowMs, nowMs],
+      );
+      db.run("INSERT INTO magpie_pet_inventory (item_id, kind, quantity, equipped) VALUES ('fragments', 'currency', 30, 0) ON CONFLICT(item_id) DO UPDATE SET quantity = 30");
+    });
+    const locked = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-bond-lock", args: "1-001" },
+    });
+    assert.equal(locked.status, 200);
+    assert.match(locked.json.text, /已锁定定向进化/);
+    assert.equal(locked.json.state.bondLock.targetNodeId, "1-001");
+    assert.equal(locked.json.state.care.state.bond, 90, "lock spends fragments now, deducts 40 bond on evolution");
+    assert.equal(locked.json.state.collection.fragments, 15, "lock must cost 15 fragments");
+
+    // 3. 锁定非直接分支 → not-direct-branch
+    const badBranch = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-bond-lock", args: "3-001" },
+    });
+    assert.equal(badBranch.status, 400);
+    assert.equal(badBranch.json.reason, "not-direct-branch");
+
+    // 4. 灌满经验触发试炼（面对有属性的 3-001 Agumon 故意选不克制的 vaccine 也必须必胜并定向进化）
+    await withRawDb(dbD, (db) => {
+      db.run(
+        "UPDATE partners SET gauge = 99999999, battle_opponent_node_id = '3-001' WHERE partner_id = ?",
+        [partnerId],
+      );
+    });
+    const battle = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-battle", args: "vaccine" },
+    });
+    assert.equal(battle.status, 200);
+    assert.match(battle.json.text, /羁绊试炼必胜/);
+    assert.equal(battle.json.state.partner.engineNode.id, "1-001", "must evolve along the locked branch");
+    assert.equal(battle.json.state.bondLock, null, "lock is consumed after evolution");
+    assert.equal(battle.json.state.care.state.bond, 50, "40 bond must be deducted after evolution");
+
+    // 5. 取消锁定（无锁定时也应 200）
+    const unlock = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-bond-unlock" },
+    });
+    assert.equal(unlock.status, 200);
+    assert.match(unlock.json.text, /没有羁绊锁定/);
+  } finally {
+    await withRawDb(dbD, (db) => {
+      db.run("CREATE TABLE IF NOT EXISTS magpie_pet_bond_lock (control_id INTEGER PRIMARY KEY, partner_id TEXT, target_node_id TEXT, locked_at INTEGER)");
+      db.run("DELETE FROM magpie_pet_bond_lock");
+      db.run("CREATE TABLE IF NOT EXISTS magpie_pet_battle_retries (partner_id TEXT PRIMARY KEY, losses INTEGER NOT NULL DEFAULT 0)");
+      db.run("DELETE FROM magpie_pet_battle_retries");
     });
   }
 });

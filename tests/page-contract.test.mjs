@@ -221,6 +221,8 @@ test("canvas pointer interactions are wired: petting, click, hover, drag, dblcli
   assert.ok(js.includes("care-status-strip") && js.includes("drawPetStatusAura") && js.includes("drawPixelMatrix"), "status strip & bespoke 16-bit VFX wiring missing");
   assert.ok(css.includes(".dex-card.is-engine") && css.includes(".dex-chip.is-frozen") && css.includes(".habitat-mode-btn"), "dex card & habitat toggle styles missing");
   assert.ok(css.includes(".care-status-strip") && css.includes(".status-pill.is-severe") && css.includes(".dex-chip.is-severe"), "status pill & severe debuff styles missing");
+  assert.ok(js.includes("evo-bond-guide") && js.includes("evo-bond-pill") && js.includes("羁绊必胜"), "bond-lock guidance & battle必胜 UI missing");
+  assert.ok(css.includes(".evo-bond-guide") && css.includes(".evo-bond-pill"), "bond-lock guidance CSS missing");
 });
 
 test("renderScene draws from a local frame set, never bare window.frames", () => {

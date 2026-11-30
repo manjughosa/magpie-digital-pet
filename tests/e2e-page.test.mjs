@@ -213,8 +213,8 @@ await test("snack and clean mutate care state and record events/achievements", a
   const clean = await post(server.port, "pet-clean");
   assert.equal(clean.status, 200);
   assert.ok(clean.json.state.care.state.hygiene > 99.9);
-  // hygiene was 40 < 50: clean grants the +1 bond bonus
-  assert.equal(clean.json.state.care.state.bond, 6);
+  // hygiene was 40 < 50: clean grants the +2 bond bonus
+  assert.equal(clean.json.state.care.state.bond, 7);
 
   // achievements unlock exactly through the public API
   assert.ok(clean.json.state.collection.achievements.includes("first-care"));
@@ -262,7 +262,7 @@ await test("patrol expedition starts and claims through /api/command, with histo
   const after = claim.json.state;
   assert.equal(after.expedition, null, "active expedition cleared after claim");
   assert.ok(after.collection.fragments >= fragmentsBefore + 4, "patrol pays 4 fragments");
-  assert.equal(after.care.state.bond, Math.min(100, bondBefore + 3));
+  assert.equal(after.care.state.bond, Math.min(100, bondBefore + 4));
   assert.ok(after.collection.achievements.includes("first-expedition"));
   const expeditionGoal = after.daily.goals.find((g) => g.id === "expedition");
   assert.equal(expeditionGoal.done, true);

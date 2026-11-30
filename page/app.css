@@ -2664,6 +2664,113 @@ html.theme-dark .status-pill.is-severe {
   font-size: 10px;
 }
 
+/* ---------------- 羁绊进化锁定 ---------------- */
+
+.evo-node.is-bond-locked {
+  border-color: rgba(250, 204, 21, 0.85);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22), 0 0 14px rgba(250, 204, 21, 0.3);
+}
+
+.evo-bond-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  background: rgba(250, 204, 21, 0.12);
+  color: var(--accent-fg);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.evo-bond-btn {
+  border-color: rgba(250, 204, 21, 0.5) !important;
+  color: var(--accent-fg) !important;
+}
+
+.evo-bond-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card-2);
+  color: var(--fg-secondary);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.evo-bond-pill .ui-ico {
+  width: 12px;
+  height: 12px;
+  color: #fb7185;
+}
+
+.evo-bond-pill.is-ready {
+  border-color: rgba(251, 113, 133, 0.55);
+  background: rgba(251, 113, 133, 0.12);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.evo-bond-pill.is-locked {
+  border-color: rgba(250, 204, 21, 0.65);
+  background: rgba(250, 204, 21, 0.16);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.evo-bond-guide {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px dashed rgba(233, 185, 99, 0.35);
+  background: rgba(24, 46, 66, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.evo-bond-guide.is-locked {
+  border-style: solid;
+  border-color: rgba(250, 204, 21, 0.65);
+  background: rgba(68, 52, 18, 0.52);
+}
+
+.evo-bond-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.evo-bond-guide-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffe2a8;
+}
+
+.evo-bond-guide-state {
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 10px;
+  color: #93ebff;
+}
+
+.evo-bond-guide.is-locked .evo-bond-guide-state {
+  color: #fde047;
+}
+
+.evo-bond-guide-desc {
+  font-size: 10.5px;
+  line-height: 15px;
+  color: rgba(214, 232, 244, 0.86);
+}
+
 .dex-chip.is-exp-run {
   border-color: rgba(66, 138, 206, 0.42);
   background: rgba(66, 138, 206, 0.12);

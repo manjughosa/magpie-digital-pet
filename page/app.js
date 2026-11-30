@@ -109,16 +109,16 @@ let override = null; // { names: string[], until: number }
 
 const EXPEDITION_LABELS = { patrol: "短巡逻", field: "数据原野", night: "深夜远征" };
 const EXPEDITION_META = {
-  patrol: "5 分钟 · +4 碎片 +3 亲密",
-  field: "15 分钟 · +10 碎片 +4 亲密",
-  night: "30 分钟 · +18 碎片 +5 亲密",
+  patrol: "5 分钟 · +4 碎片 +4 亲密",
+  field: "15 分钟 · +10 碎片 +5 亲密",
+  night: "30 分钟 · +18 碎片 +6 亲密",
 };
 const CARE_BUTTON_HINTS = {
   snack: { burst: 4, cue: "饱食+10", tip: "饱食 +10、心情 +2，连用 4 次后冷却 10 分钟" },
-  play: { burst: 3, cue: "心情+12", tip: "心情 +12、亲密 +2、精力 −10，需精力 ≥ 20，连用 3 次后冷却 8 分钟" },
-  clean: { cue: "清洁回满", tip: "清洁度回 100（低于 50 时额外 +1 亲密），冷却 10 分钟" },
+  play: { burst: 3, cue: "心情+12", tip: "心情 +12、亲密 +3、精力 −10，需精力 ≥ 20，连用 3 次后冷却 8 分钟" },
+  clean: { cue: "清洁回满", tip: "清洁度回 100（低于 50 时额外 +2 亲密），冷却 10 分钟" },
   rest: { cue: "精力+25", tip: "精力 +25、饱食 −2，冷却 15 分钟" },
-  petEgg: { cue: "亲密+2", tip: "亲密 +2，冷却 5 分钟，仅在蛋阶段可用" },
+  petEgg: { cue: "亲密+3", tip: "亲密 +3，冷却 5 分钟，仅在蛋阶段可用" },
 };
 const GOAL_REWARDS = { care: "◆4", expedition: "◆6", feed: "◆4" };
 const GOAL_ICONS = { care: "pet", expedition: "patrol", feed: "energy" };
@@ -2184,15 +2184,22 @@ function paintHero(s) {
     $("battle-attr").textContent = p.battle.attributeLabel ?? "无属性";
     paintBattleSprite("battle-me-sprite", grow, s, growName);
     paintBattleSprite("battle-foe-sprite", p.battle, s, p.battle.nameEn);
+    const growDex = (s.dex ?? []).find((d) => d.id === grow.id);
+    const bondWin = Boolean(s.bondLock?.targetNodeId && (growDex?.next ?? []).includes(s.bondLock.targetNodeId));
     const final = Boolean(p.battle.retry);
-    $("battle-rules").firstElementChild.textContent = final
-      ? "本回合必定成功，完成进化"
-      : "首次挑战：选错属性将退回 50% 进化进度";
-    $("battle-rules").lastElementChild.hidden = final;
+    if (bondWin) {
+      $("battle-rules").firstElementChild.textContent = `羁绊定向已激活：本回合必定获胜，100% 进化为 ${s.bondLock.targetNameEn}（进化后扣 40 亲密）`;
+      $("battle-rules").lastElementChild.hidden = true;
+    } else {
+      $("battle-rules").firstElementChild.textContent = final
+        ? "本回合必定成功，完成进化"
+        : "首次挑战：选错属性将退回 50% 进化进度";
+      $("battle-rules").lastElementChild.hidden = final;
+    }
     const stageEl = $("battle-stage");
     if (stageEl) {
-      stageEl.textContent = final ? "最终试炼" : "首次试炼";
-      stageEl.classList.toggle("is-final", final);
+      stageEl.textContent = bondWin ? "羁绊必胜" : final ? "最终试炼" : "首次试炼";
+      stageEl.classList.toggle("is-final", bondWin || final);
     }
   }
 }
@@ -2576,7 +2583,7 @@ function buildEvoTreeModel(byId, rootId, engineId) {
   };
 }
 
-function renderEvoHud(hudEl, focus, engineId, idleEggs) {
+function renderEvoHud(hudEl, focus, engineId, idleEggs, bondLock = null, s = null) {
   hudEl.replaceChildren();
   const card = document.createElement("div");
   card.className = `evo-focus-card${focus.viewable ? "" : " is-locked"}`;
@@ -2677,7 +2684,80 @@ function renderEvoHud(hudEl, focus, engineId, idleEggs) {
       actions.append(hint);
     }
   }
-  body.append(topRow, meta, actions);
+  // 定向进化（羁绊锁定）：读出战伙伴的真实亲密与状态，并给出清晰说明与操作入口
+  const engineDex = s ? (Array.isArray(s.dex) ? s.dex.find((d) => d.id === engineId) : null) : null;
+  const engineStats = s?.partner?.displayingOther ? engineDex?.careSummary?.stats : s?.care?.state;
+  const engineBond = Math.round((engineStats?.bond ?? engineDex?.careSummary?.stats?.bond) ?? 0);
+  const engineBadCond = Boolean(
+    engineStats &&
+      (engineStats.satiety < 25 || engineStats.mood < 25 || engineStats.energy < 25 || engineStats.hygiene < 25),
+  );
+  const isDirectBranch =
+    engineId && focus.id !== engineId && (engineDex?.next ?? []).includes(focus.id);
+  const lockedOnThis = bondLock?.targetNodeId === focus.id;
+  if (isDirectBranch || lockedOnThis) {
+    const fragments = s?.collection?.fragments ?? 0;
+    const lockBtn = document.createElement("button");
+    lockBtn.type = "button";
+    lockBtn.className = "evo-hud-btn evo-bond-btn";
+    if (lockedOnThis) {
+      lockBtn.append(svgIcon("pin", "ui-ico"), "取消定向锁定");
+      lockBtn.dataset.tip = "取消本次定向进化锁定（已消耗的 15 碎片不退还，亲密度未扣除）。";
+      lockBtn.addEventListener("click", () => command("pet-bond-unlock"));
+      actions.append(lockBtn);
+      const tag = document.createElement("span");
+      tag.className = "evo-bond-tag";
+      tag.textContent = "🔒 已锁定定向 · 试炼必胜";
+      tag.dataset.tip = "下一次进化试炼必定获胜（绝不失败），并 100% 沿着这条羁绊路线进化。";
+      actions.append(tag);
+    } else if (isDirectBranch) {
+      const ok = engineBond >= 70 && !engineBadCond && fragments >= 15;
+      lockBtn.disabled = !ok;
+      if (engineBond < 70) {
+        lockBtn.append(svgIcon("pin", "ui-ico"), `定向进化（亲密 ${engineBond}/70）`);
+        lockBtn.dataset.tip = `定向进化说明：出战宠亲密达到 70 且状态良好时，花 15 碎片即可锁定此分支；下一次试炼必定获胜且 100% 进化成 ${focus.nameEn}，进化成功后扣 40 亲密。`;
+      } else if (engineBadCond) {
+        lockBtn.append(svgIcon("pin", "ui-ico"), "定向进化（需先照顾好）");
+        lockBtn.dataset.tip = "出战宠当前有状态低于 25（饱食/心情/精力/清洁），先照顾恢复后再锁定定向进化。";
+      } else if (fragments < 15) {
+        lockBtn.append(svgIcon("pin", "ui-ico"), `定向进化（碎片 ${fragments}/15）`);
+        lockBtn.dataset.tip = `锁定定向进化需要 15 个数据碎片（当前 ${fragments} 个），去探险或完成每日目标可获取碎片。`;
+      } else {
+        lockBtn.append(svgIcon("pin", "ui-ico"), "🔒 锁定定向进化（15 碎片）");
+        lockBtn.dataset.tip = `消耗 15 碎片锁定此分支：下一次进化试炼必定获胜（绝不失败）并 100% 定向进化为 ${focus.nameEn}，进化成功后扣 40 亲密。`;
+        lockBtn.addEventListener("click", () => command("pet-bond-lock", focus.id));
+      }
+      actions.append(lockBtn);
+    }
+
+    const guide = document.createElement("div");
+    guide.className = `evo-bond-guide${lockedOnThis ? " is-locked" : ""}`;
+    const gHead = document.createElement("div");
+    gHead.className = "evo-bond-guide-head";
+    const gTitle = document.createElement("span");
+    gTitle.className = "evo-bond-guide-title";
+    gTitle.textContent = "✨ 羁绊定向进化";
+    const gState = document.createElement("span");
+    gState.className = "evo-bond-guide-state";
+    gState.textContent = lockedOnThis
+      ? "已激活 · 试炼必胜"
+      : engineBond < 70
+        ? `还差 ${70 - engineBond} 亲密`
+        : engineBadCond
+          ? "需先照顾状态"
+          : fragments < 15
+            ? `还差 ${15 - fragments} 碎片`
+            : "条件已满足 · 可锁定";
+    gHead.append(gTitle, gState);
+    const gDesc = document.createElement("div");
+    gDesc.className = "evo-bond-guide-desc";
+    gDesc.textContent =
+      "出战宠亲密 ≥ 70 且状态良好时，花 15 碎片锁定此分支 → 下次进化试炼必定获胜（绝不失败），100% 定向进化成此形态，进化成功后扣 40 亲密。";
+    guide.append(gHead, gDesc);
+    body.append(topRow, meta, actions, guide);
+  } else {
+    body.append(topRow, meta, actions);
+  }
   card.append(portrait, body);
   hudEl.append(card);
 }
@@ -2728,6 +2808,7 @@ function paintEvoTree(s) {
   bindEvoPanZoom();
   const dex = s.ok && Array.isArray(s.dex) ? s.dex : [];
   const idleEggs = s.ok ? s.idleEggs ?? 0 : 0;
+  const bondLock = s.ok ? s.bondLock ?? null : null;
   if (eggEl) {
     eggEl.replaceChildren(svgIcon("egg", "ui-ico"), `${idleEggs} 颗闲置蛋`);
     eggEl.classList.toggle("has-eggs", idleEggs > 0);
@@ -2743,6 +2824,39 @@ function paintEvoTree(s) {
     return;
   }
   const byId = new Map(dex.map((d) => [d.id, d]));
+  const engineId = s.partner?.engineNode?.id ?? null;
+  const engineDex = engineId ? byId.get(engineId) : null;
+  const engineStats = s.partner?.displayingOther ? engineDex?.careSummary?.stats : s.care?.state;
+  const engineBond = Math.round((engineStats?.bond ?? engineDex?.careSummary?.stats?.bond) ?? 0);
+
+  if (eggEl) {
+    let bondPill = $("evo-bond-pill");
+    if (!bondPill && eggEl.parentElement) {
+      bondPill = document.createElement("button");
+      bondPill.type = "button";
+      bondPill.id = "evo-bond-pill";
+      bondPill.className = "evo-bond-pill";
+      bondPill.addEventListener("click", () => {
+        const target = lastState?.bondLock?.targetNodeId;
+        if (target) focusEvoNode(target, { reRoot: false });
+        else if (engineId) focusEvoNode(engineId, { reRoot: true });
+      });
+      eggEl.before(bondPill);
+    }
+    if (bondPill) {
+      bondPill.classList.toggle("is-locked", Boolean(bondLock?.targetNodeId));
+      bondPill.classList.toggle("is-ready", !bondLock?.targetNodeId && engineBond >= 70);
+      if (bondLock?.targetNodeId) {
+        bondPill.replaceChildren(svgIcon("pet", "ui-ico"), `🔒 定向 → ${bondLock.targetNameEn}`);
+        bondPill.dataset.tip = `已锁定定向进化目标「${bondLock.targetNameEn}」：下次进化试炼必定获胜（绝不失败），进化成功后扣 40 亲密；点击定位目标。`;
+      } else {
+        bondPill.replaceChildren(svgIcon("pet", "ui-ico"), `♥ 羁绊 ${engineBond}/70`);
+        bondPill.dataset.tip =
+          "定向进化指南：出战宠亲密 ≥ 70 且状态良好时，点选它的下一阶进化分支并花 15 碎片即可锁定——下次试炼必定获胜且 100% 定向进化（进化后扣 40 亲密）。";
+      }
+    }
+  }
+
   const activeId = s.partner?.node?.id || s.partner?.engineNode?.id || "0-001";
   if (!evoRootId || !byId.has(evoRootId)) {
     evoRootId = byId.has(activeId) ? activeId : dex[0].id;
@@ -2754,7 +2868,6 @@ function paintEvoTree(s) {
   }
   const rootNode = byId.get(evoRootId);
   const focus = byId.get(evoFocusId);
-  const engineId = s.partner?.engineNode?.id ?? null;
   const redeemArmed = armedConfirm?.btn?.dataset?.command === "pet-redeem-egg" && armedConfirm?.btn?.dataset?.args === focus.id;
   const expandedSig = [...evoExpanded].sort().join(",");
   const key = JSON.stringify([
@@ -2769,6 +2882,9 @@ function paintEvoTree(s) {
     focus.viewable,
     focus.owned,
     redeemArmed ? 1 : 0,
+    bondLock?.targetNodeId ?? null,
+    engineBond,
+    s.collection?.fragments ?? 0,
   ]);
   if (key === evoPaintKey) return;
   evoPaintKey = key;
@@ -2893,6 +3009,7 @@ function paintEvoTree(s) {
   const renderSubtree = (tNode) => {
     const d = tNode.data;
     evoNodeBoxes.set(d.id, { cx: tNode.cx, y: tNode.y });
+    const bondLockedOn = bondLock?.targetNodeId === d.id;
     if (tNode.children.length) {
       const px = Math.round(tNode.cx);
       const y1 = Math.round(tNode.y + EVO_NODE_H);
@@ -2900,7 +3017,9 @@ function paintEvoTree(s) {
       const busY = Math.round(y1 + (y2 - y1) * 0.46);
       const hasLitChild = tNode.children.some((c) => d.viewable && c.data.viewable);
       const hasGoldChild = tNode.children.some(
-        (c) => d.viewable && c.data.viewable && (d.id === evoFocusId || c.data.id === evoFocusId),
+        (c) =>
+          (d.id === engineId && bondLock?.targetNodeId === c.data.id) ||
+          (d.viewable && c.data.viewable && (d.id === evoFocusId || c.data.id === evoFocusId)),
       );
       const stemCls = hasGoldChild ? "evo-edge--gold" : hasLitChild ? "evo-edge--lit" : "evo-edge--dim";
       if (hasGoldChild || hasLitChild) {
@@ -2934,10 +3053,11 @@ function paintEvoTree(s) {
           const cham = Math.min(10, Math.abs(dx) / 2, Math.max(4, cy - busY - 6));
           pathD = `M ${px} ${busY} L ${cx - dir * cham} ${busY} L ${cx} ${busY + cham} L ${cx} ${cy}`;
         }
+        const isBondEdge = d.id === engineId && bondLock?.targetNodeId === child.data.id;
         const bothViewable = d.viewable && child.data.viewable;
         const isFocusLink = d.id === evoFocusId || child.data.id === evoFocusId;
-        const tone = bothViewable && isFocusLink ? "evo-edge--gold" : bothViewable ? "evo-edge--lit" : "evo-edge--dim";
-        if (bothViewable) {
+        const tone = isBondEdge || (bothViewable && isFocusLink) ? "evo-edge--gold" : bothViewable ? "evo-edge--lit" : "evo-edge--dim";
+        if (bothViewable || isBondEdge) {
           const glow = document.createElementNS(SVG_NS, "path");
           glow.setAttribute("d", pathD);
           glow.setAttribute("class", `evo-edge-glow ${tone}`);
@@ -2945,13 +3065,13 @@ function paintEvoTree(s) {
         }
         const path = document.createElementNS(SVG_NS, "path");
         path.setAttribute("d", pathD);
-        path.setAttribute("class", `evo-edge ${tone}${bothViewable ? " evo-edge-pulse" : ""}`);
+        path.setAttribute("class", `evo-edge ${tone}${bothViewable || isBondEdge ? " evo-edge-pulse" : ""}`);
         svg.append(path);
 
         const port = document.createElementNS(SVG_NS, "circle");
         port.setAttribute("cx", String(cx));
         port.setAttribute("cy", String(cy - 1));
-        port.setAttribute("r", bothViewable ? "2.6" : "2");
+        port.setAttribute("r", bothViewable || isBondEdge ? "2.8" : "2");
         port.setAttribute("class", `evo-port ${tone}`);
         svg.append(port);
       }
@@ -2962,6 +3082,7 @@ function paintEvoTree(s) {
       "evo-node",
       d.id === engineId ? "is-engine" : d.unlocked ? "is-unlocked" : d.viewable ? "is-visited" : "is-locked",
       d.id === evoFocusId ? "is-selected" : "",
+      bondLock?.targetNodeId === d.id ? "is-bond-locked" : "",
     ]
       .filter(Boolean)
       .join(" ");
@@ -2987,13 +3108,15 @@ function paintEvoTree(s) {
     const sub = document.createElement("span");
     sub.className = "evo-node-sub";
     sub.textContent =
-      d.id === engineId
-        ? "出战中"
-        : d.unlocked
-          ? `背包×${Math.max(1, d.owned || 1)}`
-          : d.viewable
-            ? "曾持有"
-            : STAGE_LABELS_ZH[d.stage] ?? `S${d.stage}`;
+      bondLock?.targetNodeId === d.id
+        ? "🔒 羁绊锁定"
+        : d.id === engineId
+          ? "出战中"
+          : d.unlocked
+            ? `背包×${Math.max(1, d.owned || 1)}`
+            : d.viewable
+              ? "曾持有"
+              : STAGE_LABELS_ZH[d.stage] ?? `S${d.stage}`;
     hit.append(thumb, name, sub);
     card.append(hit);
 
@@ -3022,7 +3145,7 @@ function paintEvoTree(s) {
   renderSubtree(model.root);
   treeEl.append(world);
 
-  renderEvoHud(hudEl, focus, engineId, idleEggs);
+  renderEvoHud(hudEl, focus, engineId, idleEggs, bondLock, s);
 
   if (evoPendingCenterId) {
     const cid = evoPendingCenterId;
