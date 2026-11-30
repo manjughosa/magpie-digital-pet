@@ -72,7 +72,7 @@ test("every gameplay button is a data-command button; archive tabs are separate"
     assert.ok(/\bdata-command="[^"]+"/.test(btn), `button missing data-command: ${btn}`);
   }
   const tabs = [...html.matchAll(/data-tab="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(tabs, ["dex", "evo", "events", "gens", "collection", "actions"]);
+  assert.deepEqual(tabs, ["dex", "care", "evo", "events", "gens", "collection", "actions"]);
 });
 
 test("all pet-* and digital-pet-* commands have buttons", () => {
@@ -316,6 +316,33 @@ test("2D habitat dynamics: 20% smaller main pet, pacing, depth visitors, weather
   assert.ok(js.includes("isHabitatFullscreen") && js.includes("initHabitatFullscreen") && css.includes("is-habitat-fullscreen"), "fullscreen interactive habitat missing");
   assert.ok(js.includes("inter.dragX = Math.max(min - petActor.x"), "full-width pet drag range missing");
   assert.match(css, /#pet-canvas\s*\{[^}]*width:\s*100%/, "#pet-canvas must span 100% width of habitat sky");
+});
+
+test("phase-1 polish: live feed orbs, habitat camp/chest, visitor gift, focus streak, battle clash and achievement wall", () => {
+  assert.ok(!js.includes("s.receipts?.count"), "stale s.receipts?.count listener must be removed");
+  assert.ok(js.includes("s.fedRequests") && js.includes("spawnFeedOrbs"), "live token orb feeding must watch s.fedRequests");
+  assert.ok(js.includes("drawExpeditionCamp") && js.includes("drawExpeditionChest"), "expedition camp & chest rendering missing");
+  assert.ok(js.includes("hasGift") && js.includes("giftClaimed"), "visitor gift interaction missing");
+  assert.ok(js.includes("drawBattleClash") && js.includes("battleClash"), "canvas battle clash animation missing");
+  assert.ok(js.includes("is-focus") && css.includes(".status-pill.is-focus"), "focus streak status pill missing");
+  assert.ok(html.includes('id="achievement-wall"') && js.includes("pet-achievement-claim"), "achievement wall & claim command missing");
+  assert.ok(html.includes("亲密 +4") && html.includes("亲密 +6"), "actions tab tooltips must match updated bond values");
+});
+
+test("split-dock care layout, showcase polish, and tiered triangular expedition flags", () => {
+  assert.match(html, /<section class="tab-panel" id="panel-care"[^>]*aria-label="日常养成">/, "#panel-care must exist and default to visible");
+  assert.match(html, /<section class="tab-panel" id="panel-dex"[^>]*\bhidden\b/, "#panel-dex must start hidden while care tab is active");
+  assert.match(css, /\.btn-grid button\[hidden\]\s*\{\s*display:\s*none;/, "hidden care buttons (e.g. petEgg) must stay hidden in grid");
+  assert.ok(js.includes("drawTriangularPennant") && js.includes("drawCampTent") && js.includes("drawCampFire"), "tiered triangular expedition flags and camp props missing");
+  assert.ok(js.includes("jp !== p.node.nameEn ? jp : \"\""), "duplicate JP/EN species name guard missing");
+  assert.ok(js.includes('if (expStage !== "running") drawPetBubble'), "floating bubble must be suppressed while pet is away on expedition");
+  assert.match(css, /\.habitat\s*\{[^}]*min-height:\s*100%/, ".habitat must stretch full column height on desktop");
+  assert.match(css, /\.habitat \.sky\s*\{[^}]*flex:\s*1 1 auto/, ".habitat .sky must fill remaining showcase height");
+  assert.ok(js.includes('expeditionStatus === "running"') && js.includes("awayIds"), "visitors must exclude partners currently out on expedition");
+  assert.ok(html.includes('id="care-switcher"'), "care-switcher container missing");
+  assert.ok(js.includes("paintCareSwitcher") && js.includes("switchBagPartner"), "care switcher logic missing");
+  assert.ok(js.includes('"ArrowLeft"') && js.includes('"ArrowRight"'), "keyboard switcher shortcuts missing");
+  assert.ok(css.includes(".care-switcher") && css.includes(".care-sw-avatar"), "care switcher styles missing");
 });
 
 if (failures > 0) {

@@ -1326,6 +1326,21 @@ await test("按宠物独立冻结: 切到 A 冻结后切回 B，A 保持冻结�
   }
 });
 
+await test("focus streak & achievement claim API contract", async () => {
+  const res = await httpJson(serverD.port, "/api/state");
+  assert.equal(res.status, 200);
+  assert.equal(typeof res.json.focus?.recentRequests, "number");
+  assert.equal(typeof res.json.focus?.streakTier, "number");
+  assert.equal(res.json.collection.achievementList.length, 18);
+
+  const badClaim = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-achievement-claim", args: "unknown-badge" },
+  });
+  assert.equal(badClaim.status, 400);
+  assert.equal(badClaim.json.reason, "unknown-achievement");
+});
+
 await serverD.close();
 
 if (failures > 0) {

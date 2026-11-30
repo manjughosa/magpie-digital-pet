@@ -216,9 +216,29 @@ await test("snack and clean mutate care state and record events/achievements", a
   // hygiene was 40 < 50: clean grants the +3 bond bonus
   assert.equal(clean.json.state.care.state.bond, 8);
 
-  // achievements unlock exactly through the public API
+  // achievements unlock exactly through the public API (toast uses Chinese title)
   assert.ok(clean.json.state.collection.achievements.includes("first-care"));
   assert.ok(clean.json.state.collection.achievements.includes("first-clean"));
+  assert.ok(clean.json.toasts.some((t) => t.title === "勋章解锁" && t.message === "焕然一新"));
+  assert.equal(clean.json.state.collection.achievementList.length, 18);
+  assert.ok(clean.json.state.collection.unclaimedAchievements >= 2);
+
+  // claim achievement reward once via /api/command, reject duplicate
+  const notYet = await post(server.port, "pet-achievement-claim", "tokens-100m");
+  assert.equal(notYet.status, 400);
+  assert.equal(notYet.json.reason, "not-unlocked");
+
+  const claimed = await post(server.port, "pet-achievement-claim", "first-care");
+  assert.equal(claimed.status, 200);
+  assert.equal(claimed.json.claimed.id, "first-care");
+
+  const dupClaim = await post(server.port, "pet-achievement-claim", "first-care");
+  assert.equal(dupClaim.status, 400);
+  assert.equal(dupClaim.json.reason, "already-claimed");
+
+  // focus telemetry exists on /api/state
+  assert.equal(typeof claimed.json.state.focus?.recentRequests, "number");
+  assert.equal(typeof claimed.json.state.focus?.streakTier, "number");
 
   // the care daily goal (2 actions today) is done and paid its fragments
   const careGoal = clean.json.state.daily.goals.find((g) => g.id === "care");

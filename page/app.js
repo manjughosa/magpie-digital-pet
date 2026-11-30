@@ -219,8 +219,14 @@ const ACTION_EFFECTS = {
   "pet-pet-egg": { color: "#fb7185", shape: "heart" },
   "pet-battle": { color: "#f87171", shape: "star" },
   "pet-pet": { color: "#fb7185", shape: "heart" },
+  "pet-expedition-claim": { color: "#facc15", shape: "star" },
+  "pet-achievement-claim": { color: "#facc15", shape: "star" },
 };
 let actionEffect = null;
+const feedOrbs = [];
+const floatingTexts = [];
+let battleClash = null;
+let evoPulseTimer = null;
 
 function habitatVariant() {
   const theme = lastState?.collection?.equippedTheme;
@@ -247,6 +253,8 @@ const petActor = {
   walkPhase: 0,
   speciesId: "",
   lastFeedCount: null,
+  lastFedTokens: null,
+  lastEngineGauge: null,
   clickRing: null,
 };
 
@@ -374,6 +382,8 @@ function pickAutoBubble(s) {
   if (hasSt("sleepy") || (care && care.energy < 20)) return pick(["Zzz…好困呀", "眼皮在打架…", "想盖小被子睡一觉", "电量不足 20%…"]);
   const nearby = visitors.find((v) => v.state !== "exit" && Math.abs(v.x - petActor.x) < 95);
   if (nearby) return pick([`呀，是 ${nearby.name}！`, "一起散步吧 ♪", `欢迎 ${nearby.name} 来串门！`, "今天好热闹呀～"]);
+  if (s?.focus?.lateNight) return pick(["夜深了，注意休息哦 🌙", "深夜还在并肩写代码吗？", "给你泡杯热可可 ☕"]);
+  if ((s?.focus?.streakTier ?? 0) >= 2) return pick(["并肩作战中！灵感涌现 ⚡", "状态火热，继续冲！✨", "好快的手速！Token 能量满满 ⚡"]);
   if (hasSt("radiant")) return pick(["今天状态超棒！✨", "元气满满，冲呀！", "最喜欢你啦 ♪", "感觉浑身都在发光！", "写代码也交给我加油吧！"]);
   if (care && care.mood >= 80) return pick(["今天状态超棒！", "一起写代码吧 ♪", "最喜欢这里啦", "心情像晴天一样好 ☀"]);
   return pick([
@@ -410,7 +420,7 @@ function syncHabitatCanvasSize() {
   const rect = canvas.getBoundingClientRect();
   if (!(rect.width > 0 && rect.height > 0)) return;
   // 非全屏按容器实际 CSS 像素 1:1 对齐，画布拉高后宠物不会跟着等比放大；全屏保持 460 逻辑高
-  const nextH = isHabitatFullscreen() ? 460 : Math.max(260, Math.min(540, Math.round(rect.height)));
+  const nextH = isHabitatFullscreen() ? 460 : Math.max(260, Math.min(720, Math.round(rect.height)));
   const nextW = Math.max(360, Math.min(1600, Math.round((rect.width / rect.height) * nextH)));
   if (Math.abs(nextW - CW) < 2 && Math.abs(nextH - CH) < 2) return;
   const prevW = CW || 490;
@@ -631,6 +641,51 @@ function hasPetStatus(s, id) {
   return Boolean(s?.care?.summary?.statuses?.some((st) => st.id === id));
 }
 
+function expeditionStage(s, now = Date.now()) {
+  const exp = s?.expedition;
+  if (!exp || exp.status !== "running") return "none";
+  return exp.endsAt > now ? "running" : "ready";
+}
+
+function pulseEvoBar() {
+  const fill = $("evo-fill");
+  if (!fill) return;
+  fill.classList.remove("is-pulsing");
+  void fill.offsetWidth;
+  fill.classList.add("is-pulsing");
+  clearTimeout(evoPulseTimer);
+  evoPulseTimer = setTimeout(() => fill.classList.remove("is-pulsing"), 850);
+}
+
+function spawnFeedOrbs(deltaTok, deltaExp, now = Date.now()) {
+  if (!motionOK()) return;
+  const count = deltaTok >= 50000 ? 7 : deltaTok >= 5000 ? 5 : 3;
+  const metrics = activePetMetrics(lastState);
+  const footY = activePetFootY();
+  const tx = petActor.x;
+  const ty = footY - metrics.h * 0.5;
+  const cols = ["#fde047", "#38bdf8", "#fbbf24", "#7dd3fc"];
+  const label = deltaTok > 0 ? `+${fmt(deltaTok)} Token` : deltaExp > 0 ? `+${fmt(deltaExp)} XP` : "+能量";
+  for (let i = 0; i < count; i += 1) {
+    const fromSide = i % 3;
+    const x0 = fromSide === 0 ? 14 + Math.random() * 48 : fromSide === 1 ? CW - 14 - Math.random() * 48 : 40 + Math.random() * Math.max(40, CW - 80);
+    const y0 = fromSide === 2 ? 12 + Math.random() * 24 : 24 + Math.random() * 70;
+    feedOrbs.push({
+      x0,
+      y0,
+      cx: (x0 + tx) / 2 + (Math.random() - 0.5) * 60,
+      cy: Math.min(y0, ty) - 22 - Math.random() * 28,
+      tx,
+      ty,
+      born: now + i * 75,
+      dur: 680 + Math.random() * 220,
+      color: cols[i % cols.length],
+      label: i === count - 1 ? label : "",
+      done: false,
+    });
+  }
+}
+
 function updateVisitors(s, dt, now) {
   if (!motionOK() || !habitatVisitorsEnabled || s?.care?.summary?.blockVisitors) {
     visitors.length = 0;
@@ -647,14 +702,22 @@ function updateVisitors(s, dt, now) {
     (activeId && id === activeId) ||
     (activeDir && dir && dir === activeDir) ||
     (activeName && name && name === activeName);
+  const isOnExpedition = (d) =>
+    d?.expeditionStatus === "running" && (!d.expeditionEndsAt || d.expeditionEndsAt > now);
+  const awayIds = new Set(s.dex.filter(isOnExpedition).map((d) => d.id));
 
   for (let i = visitors.length - 1; i >= 0; i -= 1) {
     const v = visitors[i];
-    if (matchesMain(v.id, v.dir, v.name)) visitors.splice(i, 1);
+    if (matchesMain(v.id, v.dir, v.name) || awayIds.has(v.id)) visitors.splice(i, 1);
   }
 
   const pool = s.dex.filter(
-    (d) => d.unlocked && d.stage > 0 && d.spriteDir && !matchesMain(d.id, d.spriteDir, d.nameEn),
+    (d) =>
+      d.unlocked &&
+      d.stage > 0 &&
+      d.spriteDir &&
+      !matchesMain(d.id, d.spriteDir, d.nameEn) &&
+      !isOnExpedition(d),
   );
   const maxVisitors = Math.min(isHabitatFullscreen() ? 6 : 4, pool.length);
   if (visitors.length < maxVisitors && now >= nextVisitorAt) {
@@ -694,11 +757,21 @@ function updateVisitors(s, dt, now) {
         phase: Math.random() * 6,
         hopUntil: 0,
         labelUntil: 0,
+        hasGift: Math.random() < 0.32,
+        giftClaimed: false,
+        greetUntil: 0,
+        emote: "",
+        bubbleText: "",
+        bubbleUntil: 0,
       });
     }
     const radiantBoost = hasPetStatus(s, "radiant") ? 0.72 : 1;
     nextVisitorAt = now + ((isHabitatFullscreen() ? 2800 : 3800) + Math.random() * 4500) * radiantBoost;
   }
+  const expBusy = expeditionStage(s, now) === "running";
+  const mainSleeping = Boolean((s?.care?.state?.energy ?? 80) < 20 || hasPetStatus(s, "sleepy"));
+  const mainStage = s?.partner?.node?.stage ?? 0;
+  const someoneGreeting = visitors.some((v) => v.state === "greet");
   for (let i = visitors.length - 1; i >= 0; i -= 1) {
     const v = visitors[i];
     if (v.state === "enter" || v.state === "exit") {
@@ -717,6 +790,28 @@ function updateVisitors(s, dt, now) {
           v.strollAt = now + 2200 + Math.random() * 2500;
         }
       }
+    } else if (v.state === "greet") {
+      if (Math.abs(v.targetX - v.x) > 1.5) {
+        const dir = v.targetX > v.x ? 1 : -1;
+        v.facing = dir;
+        v.phase += dt * 5;
+        v.x += dir * (v.speed * 0.95) * dt;
+        if (Math.abs(v.targetX - v.x) <= 1.5) v.x = v.targetX;
+      } else if (!v.greetUntil) {
+        v.facing = petActor.x >= v.x ? 1 : -1;
+        v.greetUntil = now + 2600;
+        v.emote = Math.random() < 0.5 ? "heart" : "note";
+        v.bubbleText = Math.random() < 0.5 ? "来看你啦 ♪" : "一起加油！";
+        v.bubbleUntil = now + 2200;
+        v.hopUntil = now + 420;
+        inter.hopUntil = Math.max(inter.hopUntil, now + 380);
+        showPetBubble(Math.random() < 0.5 ? `呀，是 ${v.name}！♥` : "贴贴～ ♪", 2400);
+      } else if (now >= v.greetUntil) {
+        v.state = "dwell";
+        v.greetUntil = 0;
+        v.dwellUntil = now + 3500;
+        v.strollAt = now + 900;
+      }
     } else if (v.state === "dwell") {
       if (Math.abs(v.targetX - v.x) > 1.5) {
         const dir = v.targetX > v.x ? 1 : -1;
@@ -725,6 +820,12 @@ function updateVisitors(s, dt, now) {
         v.x += dir * (v.speed * 0.72) * dt;
         if (Math.abs(v.targetX - v.x) <= 1.5) v.x = v.targetX;
       } else if (now >= (v.strollAt || Infinity)) {
+        if (!someoneGreeting && mainStage > 0 && !expBusy && !mainSleeping && Math.random() < 0.35) {
+          v.state = "greet";
+          v.greetUntil = 0;
+          v.targetX = Math.max(44, Math.min(CW - 44, petActor.x + (v.x < petActor.x ? -46 : 46)));
+          continue;
+        }
         const shift = (Math.random() > 0.5 ? 1 : -1) * (35 + Math.random() * 55);
         v.targetX = Math.max(54, Math.min(CW - 54, v.x + shift));
         v.strollAt = now + 2600 + Math.random() * 2800;
@@ -770,6 +871,39 @@ function drawSingleVisitor(v, now) {
   if (v.facing > 0) ctx.scale(-1, 1);
   ctx.drawImage(img, -w / 2, -h / 2, w, h);
   ctx.restore();
+  if (v.hasGift && !v.giftClaimed && Math.sin(now / 220) > -0.25) {
+    drawPixelMatrix(
+      PIXEL_GIFT,
+      { g: "#fde047", h: "#ffffff", w: "#f59e0b" },
+      v.x + w * 0.34,
+      fy - h - 4 + Math.sin(now / 180) * 2,
+      2,
+      0.95,
+    );
+  }
+  if (v.state === "greet" && v.greetUntil > now) {
+    const emoteY = fy - h - 14 - Math.abs(Math.sin(now / 200)) * 4;
+    if (v.emote === "note") {
+      drawPixelMatrix(PIXEL_NOTE, { n: "#38bdf8" }, v.x, emoteY, 2, 0.95);
+    } else {
+      drawPixelMatrix(PIXEL_HEART, { r: "#fb7185", h: "#fda4af", w: "#ffffff" }, v.x, emoteY, 1.8, 0.95);
+    }
+  }
+  if (now < (v.bubbleUntil || 0) && v.bubbleText) {
+    ctx.save();
+    ctx.font = "600 10px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    const bx = Math.max(36, Math.min(CW - 36, v.x));
+    const by = Math.max(16, fy - h - 22);
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = "rgba(22, 16, 10, 0.8)";
+    ctx.strokeText(v.bubbleText, bx, by);
+    ctx.fillStyle = "#fff8e8";
+    ctx.fillText(v.bubbleText, bx, by);
+    ctx.restore();
+  }
   if (now < v.labelUntil) {
     ctx.save();
     ctx.font = "600 10px system-ui, sans-serif";
@@ -807,7 +941,9 @@ function updatePetActor(s, dt, now) {
   if (!s?.ok || !s.partner) return;
   const id = s.partner.node?.id || "";
   const stage = s.partner.node?.stage ?? 0;
-  const feedCount = s.receipts?.count ?? 0;
+  const feedCount = s.fedRequests ?? 0;
+  const fedTokens = s.fedTokens ?? 0;
+  const engineGauge = s.partner?.engineGauge ?? 0;
   const { min, max } = walkBounds(s);
   if (id !== petActor.speciesId) {
     petActor.speciesId = id;
@@ -818,12 +954,27 @@ function updatePetActor(s, dt, now) {
     petActor.mode = "idle";
     petActor.modeUntil = now + 1800;
     petActor.lastFeedCount = feedCount;
+    petActor.lastFedTokens = fedTokens;
+    petActor.lastEngineGauge = engineGauge;
     petBubble.text = "";
-  } else if (petActor.lastFeedCount !== null && feedCount > petActor.lastFeedCount) {
+  } else if (
+    petActor.lastFeedCount !== null &&
+    (feedCount > petActor.lastFeedCount || fedTokens > (petActor.lastFedTokens ?? fedTokens))
+  ) {
+    const deltaTok = Math.max(0, fedTokens - (petActor.lastFedTokens ?? fedTokens));
+    const deltaExp = Math.max(0, engineGauge - (petActor.lastEngineGauge ?? engineGauge));
     petActor.lastFeedCount = feedCount;
-    showPetBubble("收到能量啦！经验 +1 ✨", 3400);
+    petActor.lastFedTokens = fedTokens;
+    petActor.lastEngineGauge = engineGauge;
+    if (!s.engineFrozen && s.partner?.growing) {
+      spawnFeedOrbs(deltaTok, deltaExp, now);
+      pulseEvoBar();
+      showPetBubble(deltaTok > 0 ? `吸收 +${fmt(deltaTok)} Token！✨` : "收到能量啦！✨", 3400);
+    }
   } else {
     petActor.lastFeedCount = feedCount;
+    petActor.lastFedTokens = fedTokens;
+    petActor.lastEngineGauge = engineGauge;
   }
 
   const care = s.care?.state;
@@ -1022,6 +1173,24 @@ const PIXEL_NOTE = [
   ".nn..",
 ];
 
+const PIXEL_CHEST = [
+  ".ooooooo.",
+  "oWWWWWWWo",
+  "oWWgYgWWo",
+  "ooooooooo",
+  "oBBBgBBBo",
+  "oBBBBBBBo",
+  ".ooooooo.",
+];
+
+const PIXEL_GIFT = [
+  "..h..",
+  ".hgh.",
+  "hgwgh",
+  ".hgh.",
+  "..h..",
+];
+
 function drawPixelMatrix(matrix, palette, cx, cy, px = 2, alpha = 1) {
   if (!matrix?.length) return;
   const rows = matrix.length;
@@ -1064,12 +1233,29 @@ function drawPetStatusAura(s, petX, footY, petW, petH, nowMs) {
   if (!s?.ok || !s.partner || !motionOK()) return;
   const stage = s.partner.node?.stage ?? 0;
   if (stage === 0) return;
-  const statuses = s.care?.summary?.statuses;
-  if (!Array.isArray(statuses) || statuses.length === 0) return;
+  const statuses = s.care?.summary?.statuses || [];
   const has = (id) => statuses.some((st) => st.id === id);
+  const focusTier = s.focus?.streakTier ?? 0;
+  if (statuses.length === 0 && focusTier < 2) return;
   const t = nowMs / 1000;
 
   ctx.save();
+  // 0. 编码专注连击光环（tier >= 2 且未处于睡眠/探险）
+  if (focusTier >= 2 && !has("sleepy") && expeditionStage(s, nowMs) !== "running") {
+    const cnt = focusTier >= 3 ? 4 : 2;
+    for (let i = 0; i < cnt; i += 1) {
+      const fp = (t * (focusTier >= 3 ? 1.45 : 1.0) + i / cnt) % 1;
+      const fx = petX + Math.sin(fp * Math.PI * 2 + i * 1.7) * (petW * 0.48 + 8);
+      const fy = footY - 8 - fp * (petH + 10);
+      const r = Math.sin(fp * Math.PI) * (focusTier >= 3 ? 5.4 : 4.0);
+      if (r > 0.5) {
+        ctx.globalAlpha = Math.sin(fp * Math.PI) * 0.9;
+        const col = focusTier >= 3 ? (i % 2 === 0 ? "#fbbf24" : "#f97316") : (i % 2 === 0 ? "#38bdf8" : "#fde047");
+        drawDiamondGlint(fx, fy, r, col, "#ffffff");
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
   // 1. 脏兮兮：地面经典像素便便 + 细微飘动臭气波纹（点清洁后立刻冲走）
   if (has("dirty")) {
     const side = petX > CW * 0.55 ? -1 : 1;
@@ -1541,6 +1727,514 @@ function drawActionEffect(nowMs = Date.now()) {
     return;
   }
 
+  // 8. 开宝箱 / 领取勋章奖励：金色像素碎片喷涌 + 星芒扩散
+  if (kind === "pet-expedition-claim" || kind === "pet-achievement-claim") {
+    const grad = ctx.createRadialGradient(anchorX, anchorY, 6, anchorX, anchorY, 64);
+    grad.addColorStop(0, `rgba(250, 204, 21, ${Math.sin(p * Math.PI) * 0.34})`);
+    grad.addColorStop(1, "rgba(250, 204, 21, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(anchorX, anchorY, 64, 0, Math.PI * 2);
+    ctx.fill();
+    const shardCols = ["#fde047", "#38bdf8", "#f59e0b", "#a78bfa", "#ffffff"];
+    for (let i = 0; i < 14; i += 1) {
+      const ang = -Math.PI * 0.9 + rnd() * Math.PI * 0.8;
+      const spd = 46 + rnd() * 68;
+      const sx = anchorX + Math.cos(ang) * spd * p;
+      const sy = anchorY - 6 + Math.sin(ang) * spd * p + 85 * p * p;
+      ctx.globalAlpha = Math.max(0, 1 - p * 1.05);
+      drawDiamondGlint(sx, sy, 3.8 + (i % 3), shardCols[i % shardCols.length], "#ffffff");
+    }
+    ctx.restore();
+    return;
+  }
+
+  ctx.restore();
+}
+
+function drawFeedOrbs(nowMs) {
+  if (!feedOrbs.length) return;
+  ctx.save();
+  for (let i = feedOrbs.length - 1; i >= 0; i -= 1) {
+    const o = feedOrbs[i];
+    if (nowMs < o.born) continue;
+    const p = (nowMs - o.born) / o.dur;
+    if (p >= 1) {
+      spawnFx(o.tx, o.ty, o.color, "star", 2);
+      if (o.label) {
+        inter.hopUntil = Math.max(inter.hopUntil, nowMs + 420);
+        floatingTexts.push({
+          x: o.tx,
+          y: o.ty - 24,
+          text: o.label,
+          born: nowMs,
+          dur: 1200,
+          color: "#fde047",
+        });
+      }
+      feedOrbs.splice(i, 1);
+      continue;
+    }
+    const mt = 1 - p;
+    const x = mt * mt * o.x0 + 2 * mt * p * o.cx + p * p * o.tx;
+    const y = mt * mt * o.y0 + 2 * mt * p * o.cy + p * p * o.ty;
+    // 尾迹像素
+    const tp = Math.max(0, p - 0.08);
+    const tmt = 1 - tp;
+    const tx = tmt * tmt * o.x0 + 2 * tmt * tp * o.cx + tp * tp * o.tx;
+    const ty = tmt * tmt * o.y0 + 2 * tmt * tp * o.cy + tp * tp * o.ty;
+    ctx.globalAlpha = 0.45;
+    ctx.fillStyle = o.color;
+    ctx.fillRect(Math.round(tx - 2), Math.round(ty - 2), 4, 4);
+    ctx.globalAlpha = 0.96;
+    drawDiamondGlint(x, y, 5.5, o.color, "#ffffff");
+  }
+  ctx.restore();
+}
+
+function drawFloatingTexts(nowMs) {
+  if (!floatingTexts.length) return;
+  ctx.save();
+  ctx.font = "700 11px ui-monospace, Consolas, monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "bottom";
+  ctx.lineJoin = "round";
+  for (let i = floatingTexts.length - 1; i >= 0; i -= 1) {
+    const ft = floatingTexts[i];
+    const p = (nowMs - ft.born) / ft.dur;
+    if (p >= 1) {
+      floatingTexts.splice(i, 1);
+      continue;
+    }
+    const alpha = p < 0.15 ? p / 0.15 : Math.max(0, 1 - (p - 0.15) / 0.85);
+    const y = ft.y - p * 26;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = "rgba(18, 12, 8, 0.88)";
+    ctx.strokeText(ft.text, ft.x, y);
+    ctx.fillStyle = ft.color || "#fde047";
+    ctx.fillText(ft.text, ft.x, y);
+  }
+  ctx.restore();
+}
+
+function expeditionCampPos() {
+  return { x: Math.round(CW * 0.44), y: GROUND_Y - 6 };
+}
+
+function expeditionChestPos() {
+  const side = petActor.x > CW * 0.55 ? -1 : 1;
+  const x = Math.max(44, Math.min(CW - 44, Math.round(petActor.x + side * 56)));
+  return { x, y: activePetFootY() };
+}
+
+function inExpeditionCamp(p) {
+  const c = expeditionCampPos();
+  return p.x >= c.x - 56 && p.x <= c.x + 84 && p.y >= c.y - 104 && p.y <= c.y + 14;
+}
+
+function inExpeditionChest(p) {
+  const c = expeditionChestPos();
+  return Math.abs(p.x - c.x) <= 26 && p.y >= c.y - 40 && p.y <= c.y + 10;
+}
+
+function drawTriangularPennant(anchorX, topY, width, height, t, style) {
+  const px = 2;
+  const cols = Math.floor(width / px);
+  for (let c = 0; c < cols; c += 1) {
+    const u = c / Math.max(1, cols - 1);
+    const wave = motionOK() ? Math.sin(t * 5.2 - u * 4.4) * (1.5 + u * 4.2) : 0;
+    const colH = Math.max(px, Math.round((height * (1 - u * 0.9)) / px) * px);
+    const centerY = topY + height * 0.42 + wave + u * (height * 0.14);
+    const y0 = Math.round((centerY - colH / 2) / px) * px;
+    const x = anchorX + c * px;
+    const rows = Math.max(1, Math.round(colH / px));
+    for (let r = 0; r < rows; r += 1) {
+      const isEdge = r === 0 || r === rows - 1 || c === 0 || c === cols - 1;
+      const isInner = !isEdge && style.innerTrim && (r === 1 || r === rows - 2) && rows >= 5;
+      ctx.fillStyle = isEdge ? style.trim : isInner ? style.innerTrim : r > rows * 0.58 ? style.shade : style.fill;
+      ctx.fillRect(x, y0 + r * px, px, px);
+    }
+  }
+  // 旗尾随风飘带
+  if (style.tail) {
+    const tailLen = style.emblem === "star" ? 18 : 12;
+    const endX = anchorX + cols * px;
+    const endWave = motionOK() ? Math.sin(t * 5.2 - 4.4) * 5.5 : 0;
+    const baseY = topY + height * 0.56 + endWave;
+    for (let s = 0; s < tailLen; s += 2) {
+      const sy = baseY + (motionOK() ? Math.sin(t * 7 - s * 0.45) * 2.5 : 0);
+      ctx.fillStyle = style.trim;
+      ctx.fillRect(endX + s, Math.round(sy - 1), 2, 2);
+      if (style.emblem === "star") {
+        ctx.fillStyle = style.innerTrim || "#fde047";
+        ctx.fillRect(endX + s, Math.round(sy + 4), 2, 2);
+      }
+    }
+  }
+  // 旗面徽章
+  const ex = Math.round(anchorX + width * 0.28);
+  const ey = Math.round(topY + height * 0.44 + (motionOK() ? Math.sin(t * 5.2 - 1.2) * 2.2 : 0));
+  if (style.emblem === "star") {
+    drawDiamondGlint(ex, ey, 6.5, "#fef08a", "#ffffff");
+  } else if (style.emblem === "bolt") {
+    ctx.fillStyle = "#fef08a";
+    ctx.fillRect(ex, ey - 5, 4, 2);
+    ctx.fillRect(ex - 2, ey - 3, 4, 2);
+    ctx.fillRect(ex - 2, ey - 1, 6, 2);
+    ctx.fillRect(ex, ey + 1, 4, 2);
+    ctx.fillRect(ex - 2, ey + 3, 4, 2);
+  } else {
+    drawDiamondGlint(ex, ey, 4.2, "#fef08a", "#ffffff");
+  }
+}
+
+function drawCampTent(cx, footY) {
+  const px = 2;
+  const rows = 9;
+  const ox = Math.round(cx);
+  const oy = Math.round(footY);
+  for (let r = 0; r < rows; r += 1) {
+    const halfW = r + 3;
+    for (let c = -halfW; c <= halfW; c += 1) {
+      const isDoor = r >= 4 && Math.abs(c) <= Math.floor((r - 3) * 0.65);
+      const isTrim = Math.abs(c) === halfW || r === 0;
+      ctx.fillStyle = isDoor ? "#1e293b" : isTrim ? "#fbbf24" : c > 0 ? "#0369a1" : "#0ea5e9";
+      ctx.fillRect(ox + c * px, oy - (rows - r) * px, px, px);
+    }
+  }
+  // 帐篷内暖光灯影
+  ctx.fillStyle = "#fde047";
+  ctx.fillRect(ox - 2, oy - 6, 4, 4);
+}
+
+function drawCampFire(cx, footY, t) {
+  const ox = Math.round(cx);
+  const oy = Math.round(footY);
+  // 暖光晕
+  const glow = ctx.createRadialGradient(ox, oy - 8, 2, ox, oy - 8, 26);
+  glow.addColorStop(0, `rgba(251, 146, 60, ${0.32 + 0.1 * Math.sin(t * 9)})`);
+  glow.addColorStop(1, "rgba(251, 146, 60, 0)");
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(ox, oy - 8, 26, 0, Math.PI * 2);
+  ctx.fill();
+  // 交叉木柴
+  ctx.fillStyle = "#78350f";
+  ctx.fillRect(ox - 9, oy - 3, 18, 3);
+  ctx.fillStyle = "#451a03";
+  ctx.fillRect(ox - 7, oy - 5, 14, 2);
+  // 跳动像素火舌
+  const f1 = motionOK() ? Math.round(Math.sin(t * 11) * 2) : 0;
+  const f2 = motionOK() ? Math.round(Math.cos(t * 14) * 2) : 0;
+  ctx.fillStyle = "#ea580c";
+  ctx.fillRect(ox - 6, oy - 11 + f1, 12, 7);
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(ox - 4, oy - 14 + f2, 8, 9);
+  ctx.fillStyle = "#fef9c3";
+  ctx.fillRect(ox - 2, oy - 10, 4, 5);
+  // 火星
+  if (motionOK()) {
+    for (let i = 0; i < 3; i += 1) {
+      const ep = (t * 1.3 + i * 0.33) % 1;
+      const ex = ox + Math.sin(ep * 6 + i * 2) * 5;
+      const ey = oy - 12 - ep * 20;
+      ctx.globalAlpha = 1 - ep;
+      ctx.fillStyle = i % 2 === 0 ? "#fde047" : "#fb923c";
+      ctx.fillRect(Math.round(ex), Math.round(ey), 2, 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
+function drawExpeditionCamp(s, nowMs) {
+  const { x, y } = expeditionCampPos();
+  const t = nowMs / 1000;
+  const kind = s?.expedition?.kind || "patrol";
+  const left = Math.max(0, (s?.expedition?.endsAt ?? nowMs) - nowMs);
+  const tier =
+    kind === "night"
+      ? {
+          poleH: 92,
+          poleW: 4,
+          flagW: 72,
+          flagH: 38,
+          ringCol: "#c084fc",
+          ringFill: "rgba(124, 58, 237, 0.16)",
+          poleCol: "#b45309",
+          poleHi: "#fde68a",
+          pillFill: "rgba(30, 16, 48, 0.88)",
+          pillStroke: "#f59e0b",
+          pillText: "#fde68a",
+          pennant: { fill: "#7c3aed", shade: "#4c1d95", trim: "#f59e0b", innerTrim: "#fde047", tail: true, emblem: "star" },
+        }
+      : kind === "field"
+        ? {
+            poleH: 74,
+            poleW: 3,
+            flagW: 54,
+            flagH: 28,
+            ringCol: "#38bdf8",
+            ringFill: "rgba(14, 165, 233, 0.14)",
+            poleCol: "#94a3b8",
+            poleHi: "#f8fafc",
+            pillFill: "rgba(12, 28, 46, 0.86)",
+            pillStroke: "#38bdf8",
+            pillText: "#bae6fd",
+            pennant: { fill: "#0284c7", shade: "#0369a1", trim: "#fbbf24", tail: true, emblem: "bolt" },
+          }
+        : {
+            poleH: 56,
+            poleW: 2,
+            flagW: 40,
+            flagH: 22,
+            ringCol: "#34d399",
+            ringFill: "rgba(16, 185, 129, 0.12)",
+            poleCol: "#78350f",
+            poleHi: "#d97706",
+            pillFill: "rgba(14, 28, 24, 0.84)",
+            pillStroke: "#34d399",
+            pillText: "#a7f3d0",
+            pennant: { fill: "#10b981", shade: "#047857", trim: "#fde047", tail: false, emblem: "diamond" },
+          };
+
+  ctx.save();
+  // 地面远征结界 / 雷达扩散波
+  ctx.fillStyle = "rgba(18, 12, 6, 0.34)";
+  ctx.beginPath();
+  ctx.ellipse(x + 6, y + 3, kind === "night" ? 44 : kind === "field" ? 34 : 24, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const ringCount = kind === "patrol" ? 1 : 2;
+  for (let r = 0; r < ringCount; r += 1) {
+    const rp = (t * 0.65 + r * 0.5) % 1;
+    ctx.globalAlpha = (1 - rp) * 0.68;
+    ctx.strokeStyle = tier.ringCol;
+    ctx.lineWidth = kind === "night" ? 1.8 : 1.4;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 1, 16 + rp * (kind === "night" ? 56 : 42), 5 + rp * 12, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // 营地伴生道具：patrol 小营灯 / field 像素帐篷 / night 像素篝火
+  if (kind === "night") {
+    drawCampFire(x - 36, y + 1, t);
+  } else if (kind === "field") {
+    drawCampTent(x - 34, y + 1);
+  } else {
+    ctx.fillStyle = "#475569";
+    ctx.fillRect(x - 20, y - 12, 2, 12);
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(x - 22, y - 15, 6, 4);
+  }
+
+  // 重型底座 / 石堆基座
+  const baseW = kind === "night" ? 22 : kind === "field" ? 16 : 12;
+  ctx.fillStyle = kind === "night" ? "#334155" : "#475569";
+  ctx.fillRect(x - Math.floor(baseW / 2), y - 4, baseW, 5);
+  ctx.fillStyle = tier.poleCol;
+  ctx.fillRect(x - Math.floor(baseW / 2) + 2, y - 7, baseW - 4, 3);
+
+  // 旗杆 + 高光边
+  const topY = y - tier.poleH;
+  ctx.fillStyle = tier.poleCol;
+  ctx.fillRect(x - Math.floor(tier.poleW / 2), topY, tier.poleW, tier.poleH - 4);
+  ctx.fillStyle = tier.poleHi;
+  ctx.fillRect(x - Math.floor(tier.poleW / 2), topY, 1, tier.poleH - 4);
+
+  // 杆顶矛尖 / 龙戟星冠
+  if (kind === "night") {
+    ctx.fillStyle = "#fbbf24";
+    ctx.fillRect(x - 5, topY - 4, 10, 4);
+    drawDiamondGlint(x, topY - 10, 7 + Math.sin(t * 4) * 1.2, "#fde047", "#ffffff");
+  } else if (kind === "field") {
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(x - 3, topY - 6, 6, 6);
+    ctx.fillRect(x - 1, topY - 10, 2, 4);
+  } else {
+    ctx.fillStyle = "#fbbf24";
+    ctx.fillRect(x - 2, topY - 4, 4, 4);
+  }
+
+  // 猎猎作响的三角战旗
+  drawTriangularPennant(x + Math.ceil(tier.poleW / 2), topY + 4, tier.flagW, tier.flagH, t, tier.pennant);
+
+  // 顶部醒目铭牌胶囊
+  const label = `${EXPEDITION_LABELS[kind] || "探险"}中 · ${fmtDuration(left)}`;
+  ctx.font = "600 10.5px ui-monospace, Consolas, monospace";
+  const tw = ctx.measureText(label).width;
+  const pw = Math.round(tw + 14);
+  const px = Math.max(8, Math.min(CW - pw - 8, Math.round(x + tier.flagW * 0.2 - pw / 2)));
+  const py = Math.max(10, topY - (kind === "night" ? 34 : 28));
+  ctx.fillStyle = tier.pillFill;
+  ctx.fillRect(px, py, pw, 18);
+  ctx.strokeStyle = tier.pillStroke;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, 17);
+  ctx.fillStyle = tier.pillText;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(label, px + pw / 2, py + 9.5);
+  ctx.restore();
+}
+
+function drawExpeditionChest(nowMs) {
+  const { x, y } = expeditionChestPos();
+  const t = nowMs / 1000;
+  const hop = motionOK() ? Math.abs(Math.sin(t * 3.4)) * 4 : 0;
+  ctx.save();
+  ctx.fillStyle = "rgba(18, 12, 6, 0.3)";
+  ctx.beginPath();
+  ctx.ellipse(x, y + 2, 16, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const grad = ctx.createRadialGradient(x, y - 10, 4, x, y - 10, 32);
+  grad.addColorStop(0, `rgba(250, 204, 21, ${0.22 + 0.1 * Math.sin(t * 4)})`);
+  grad.addColorStop(1, "rgba(250, 204, 21, 0)");
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(x, y - 10, 32, 0, Math.PI * 2);
+  ctx.fill();
+  drawPixelMatrix(
+    PIXEL_CHEST,
+    { o: "#451a03", W: "#d97706", B: "#b45309", g: "#fef08a", Y: "#facc15" },
+    x,
+    y - 11 - hop,
+    3,
+    1,
+  );
+  if (motionOK()) {
+    const gp = (t * 1.1) % 1;
+    drawDiamondGlint(x + 14, y - 22 - gp * 8, Math.sin(gp * Math.PI) * 5, "#fde047", "#ffffff");
+  }
+  ctx.font = "600 10px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "bottom";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(22, 16, 10, 0.85)";
+  ctx.strokeText("点我领奖", x, y - 27 - hop);
+  ctx.fillStyle = "#fde047";
+  ctx.fillText("点我领奖", x, y - 27 - hop);
+  ctx.restore();
+}
+
+function drawBattleClash(nowMs) {
+  if (!battleClash) return;
+  const elapsed = nowMs - battleClash.startedAt;
+  if (elapsed >= battleClash.dur) {
+    battleClash = null;
+    return;
+  }
+  const p = elapsed / battleClash.dur;
+  const attrColors = { vaccine: "#60a5fa", data: "#4cc38a", virus: "#f87171", none: "#e2b166" };
+  const myCol = attrColors[battleClash.pick] || "#fbbf24";
+  const foeCol = attrColors[battleClash.foeAttr] || "#f87171";
+
+  ctx.save();
+  // 舞台暗幕
+  const veil = p < 0.12 ? p / 0.12 : p > 0.88 ? (1 - p) / 0.12 : 1;
+  ctx.fillStyle = `rgba(10, 12, 18, ${0.56 * veil})`;
+  ctx.fillRect(0, 0, CW, CH);
+
+  // 冲击瞬间镜头微震
+  if (p >= 0.42 && p <= 0.66) {
+    const amp = (1 - (p - 0.42) / 0.24) * 5;
+    ctx.translate((Math.random() - 0.5) * amp * 2, (Math.random() - 0.5) * amp * 2);
+  }
+
+  // 动态速度线
+  ctx.strokeStyle = battleClash.bondWin ? "rgba(250, 204, 21, 0.24)" : "rgba(255, 255, 255, 0.14)";
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 6; i += 1) {
+    const ly = CH * (0.22 + i * 0.11);
+    const lx = ((nowMs * 0.55 + i * 87) % (CW + 120)) - 120;
+    ctx.beginPath();
+    ctx.moveTo(lx, ly);
+    ctx.lineTo(lx + 75, ly);
+    ctx.stroke();
+  }
+
+  const cy = GROUND_Y - 12;
+  const charge = p < 0.44 ? Math.pow(p / 0.44, 1.5) : 1;
+  const recoil = p > 0.52 ? Math.min(1, (p - 0.52) / 0.34) : 0;
+  const myX = CW * 0.22 + charge * (CW * 0.21) - (!battleClash.won ? recoil * 52 : 0);
+  const foeX = CW * 0.78 - charge * (CW * 0.21) + (battleClash.won ? recoil * 68 : 0);
+  const foeAlpha = battleClash.won ? Math.max(0.25, 1 - recoil * 0.75) : 1;
+
+  const drawFighter = (dir, x, facingRight, frameIdx, tint, alpha = 1) => {
+    const img = dir ? pngImage(`/sprites/${encodeURIComponent(dir)}/${frameIdx}.png`) || pngImage(`/sprites/${encodeURIComponent(dir)}/0.png`) : null;
+    ctx.save();
+    ctx.globalAlpha = alpha * veil;
+    const grad = ctx.createRadialGradient(x, cy - 34, 6, x, cy - 34, 46);
+    grad.addColorStop(0, `${tint}55`);
+    grad.addColorStop(1, `${tint}00`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, cy - 34, 46, 0, Math.PI * 2);
+    ctx.fill();
+    if (img) {
+      const w = img.naturalWidth * 4;
+      const h = img.naturalHeight * 4;
+      ctx.imageSmoothingEnabled = false;
+      ctx.translate(x, cy - h / 2);
+      if (facingRight) ctx.scale(-1, 1);
+      ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    } else {
+      ctx.fillStyle = tint;
+      ctx.fillRect(x - 18, cy - 42, 36, 36);
+    }
+    ctx.restore();
+  };
+
+  drawFighter(battleClash.myDir, myX, true, p >= 0.32 && p <= 0.68 ? 6 : 0, battleClash.bondWin ? "#fde047" : myCol, 1);
+  drawFighter(battleClash.foeDir, foeX, false, p >= 0.32 && p <= 0.68 ? 6 : 0, foeCol, foeAlpha);
+
+  // 中线交叉斩击 + 冲击波
+  if (p >= 0.42 && p <= 0.82) {
+    const cp = (p - 0.42) / 0.4;
+    const mx = CW * 0.5;
+    const my = cy - 36;
+    ctx.save();
+    ctx.globalAlpha = (1 - cp) * 0.95;
+    ctx.strokeStyle = battleClash.bondWin ? "#fde047" : "#f87171";
+    ctx.lineWidth = 4.5 * (1 - cp * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(mx - 42, my - 32);
+    ctx.lineTo(mx + 42, my + 32);
+    ctx.moveTo(mx + 42, my - 32);
+    ctx.lineTo(mx - 42, my + 32);
+    ctx.stroke();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(mx, my, 14 + cp * 66, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 胜负横幅
+  if (p >= 0.56) {
+    const bp = Math.min(1, (p - 0.56) / 0.2);
+    const title = battleClash.preview
+      ? "相克试炼 · 攻击演示"
+      : battleClash.bondWin
+        ? "羁绊必胜 · 定向进化！"
+        : battleClash.won
+          ? "相克克制 · 进化成功！"
+          : "试炼受挫 · 下次必胜";
+    ctx.save();
+    ctx.globalAlpha = bp * veil;
+    ctx.font = "700 14px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "rgba(14, 10, 8, 0.92)";
+    ctx.strokeText(title, CW / 2, Math.max(32, CH * 0.22));
+    ctx.fillStyle = battleClash.won || battleClash.preview ? "#fde047" : "#fca5a5";
+    ctx.fillText(title, CW / 2, Math.max(32, CH * 0.22));
+    ctx.restore();
+  }
   ctx.restore();
 }
 
@@ -1723,21 +2417,33 @@ function renderScene(nowMs = Date.now()) {
     }
   };
 
-  // 按脚底 Y 坐标从后往前（小 Y 先画、大 Y 后画）混排主宠与多道纵深客串宠
-  const renderOrder = [
-    ...visitors.map((v) => ({ kind: "visitor", y: visitorFootY(v), v })),
-    { kind: "main", y: footY },
-  ].sort((a, b) => a.y - b.y);
-  for (const entry of renderOrder) {
-    if (entry.kind === "visitor") drawSingleVisitor(entry.v, nowMs);
-    else {
-      drawMainPet();
-      drawPetStatusAura(s, petX + dx, footY, petW, petH, nowMs);
+  const expStage = expeditionStage(s, nowMs);
+  if (expStage === "running") {
+    for (const v of [...visitors].sort((a, b) => visitorFootY(a) - visitorFootY(b))) {
+      drawSingleVisitor(v, nowMs);
     }
+    drawExpeditionCamp(s, nowMs);
+  } else {
+    // 按脚底 Y 坐标从后往前（小 Y 先画、大 Y 后画）混排主宠与多道纵深客串宠
+    const renderOrder = [
+      ...visitors.map((v) => ({ kind: "visitor", y: visitorFootY(v), v })),
+      { kind: "main", y: footY },
+    ].sort((a, b) => a.y - b.y);
+    for (const entry of renderOrder) {
+      if (entry.kind === "visitor") drawSingleVisitor(entry.v, nowMs);
+      else {
+        drawMainPet();
+        drawPetStatusAura(s, petX + dx, footY, petW, petH, nowMs);
+      }
+    }
+    if (expStage === "ready") drawExpeditionChest(nowMs);
   }
+  drawFeedOrbs(nowMs);
   renderFx();
   drawActionEffect(nowMs);
-  drawPetBubble(petX + dx, petH - dy, nowMs, footY);
+  drawFloatingTexts(nowMs);
+  if (expStage !== "running") drawPetBubble(petX + dx, petH - dy, nowMs, footY);
+  drawBattleClash(nowMs);
 }
 
 // 丝滑 2D 栖息地循环（rAF 推进连续坐标与粒子，复古精灵帧步进 360ms）；减少动态偏好时停在静止帧。
@@ -1920,13 +2626,34 @@ function renderFx() {
 
 canvas.addEventListener("pointerdown", (e) => {
   const p = canvasPoint(e);
+  const now = Date.now();
+  const expSt = expeditionStage(lastState, now);
+  if (expSt === "ready" && inExpeditionChest(p)) {
+    const expId = lastState?.expedition?.expeditionId;
+    if (expId) command("pet-expedition-claim", expId);
+    return;
+  }
+  if (expSt === "running" && inExpeditionCamp(p)) {
+    const left = Math.max(0, (lastState?.expedition?.endsAt ?? now) - now);
+    say(`探险进行中：${EXPEDITION_LABELS[lastState?.expedition?.kind] || "探险"}，剩余 ${fmtDuration(left)}。`, true);
+    return;
+  }
   if (!inPet(p)) {
     const v = findVisitorAt(p);
-    const now = Date.now();
     if (v) {
       v.hopUntil = now + 450;
       v.labelUntil = now + 2600;
-      spawnFx(v.x, visitorFootY(v) - 24, "#facc15", "star", 3);
+      if (v.hasGift && !v.giftClaimed) {
+        v.giftClaimed = true;
+        v.bubbleText = "送你一颗幸运星 ✨";
+        v.bubbleUntil = now + 2600;
+        spawnFx(v.x, visitorFootY(v) - 24, "#fde047", "star", 6);
+        spawnFx(v.x, visitorFootY(v) - 20, "#fb7185", "heart", 3);
+        inter.hopUntil = Math.max(inter.hopUntil, now + 420);
+        showPetBubble("谢谢伙伴的伴手礼！♥", 2600);
+      } else {
+        spawnFx(v.x, visitorFootY(v) - 24, "#facc15", "star", 3);
+      }
       return;
     }
     const stage = lastState?.partner?.node?.stage ?? 0;
@@ -1954,11 +2681,14 @@ canvas.addEventListener("pointerdown", (e) => {
 });
 canvas.addEventListener("pointermove", (e) => {
   const p = canvasPoint(e);
-  const over = inPet(p);
+  const now = Date.now();
+  const expSt = expeditionStage(lastState, now);
+  const overChest = expSt === "ready" && inExpeditionChest(p);
+  const overCamp = expSt === "running" && inExpeditionCamp(p);
+  const over = expSt !== "running" && inPet(p);
   const overVisitor = !over && !!findVisitorAt(p);
   inter.hover = over;
-  canvas.style.cursor = inter.dragging ? "grabbing" : over || overVisitor ? "pointer" : "";
-  const now = Date.now();
+  canvas.style.cursor = inter.dragging ? "grabbing" : overChest || overCamp || over || overVisitor ? "pointer" : "";
   if (inter.downAt) {
     // 拖拽：支持全屏横向与纵深拖拽，松手后落在新位置
     const dx = p.x - inter.downX;
@@ -2111,7 +2841,7 @@ function paintHero(s) {
     ? "编号 ???? · 未知的蛋"
     : hasOwnRecord && s.petName
       ? (jp && jp !== p.node.nameEn ? `${p.node.nameEn} · ${jp}` : p.node.nameEn)
-      : jp;
+      : (jp && jp !== p.node.nameEn ? jp : "");
   // 命名只对背包里有档案的这只有效：历史预览或蛋阶段清空并禁用
   const renameInput = $("pet-rename-input");
   const renameBtn = document.querySelector('[data-command="pet-rename"]');
@@ -2267,6 +2997,21 @@ function paintCareBars(s) {
       : "状态欠佳：当前吸收 token 经验效率下降，照顾好即可恢复。";
     strip.append(xp);
   }
+  const focus = s.ok ? s.focus : null;
+  if (focus && focus.streakTier >= 1) {
+    const fPill = document.createElement("span");
+    fPill.className = `status-pill ${focus.streakTier >= 3 ? "is-focus-hot" : "is-focus"}`;
+    fPill.textContent = `⚡ ${focus.label} · ${focus.recentRequests}次`;
+    fPill.dataset.tip = `近 15 分钟在 Magpie 触发 ${focus.recentRequests} 次请求（+${fmt(focus.recentTokens)} tokens）`;
+    strip.append(fPill);
+  }
+  if (focus?.lateNight) {
+    const nPill = document.createElement("span");
+    nPill.className = "status-pill is-night";
+    nPill.textContent = "🌙 深夜陪伴";
+    nPill.dataset.tip = "夜深了，电子伙伴正在陪你一起熬夜写代码。";
+    strip.append(nPill);
+  }
 }
 
 function paintDaily(s) {
@@ -2311,6 +3056,15 @@ function paintDaily(s) {
   }
 }
 
+let collectionSubTab = "scenes";
+let achPaintKey = "";
+
+function setCollectionSubTab(nextTab) {
+  collectionSubTab = nextTab === "achievements" ? "achievements" : "scenes";
+  achPaintKey = "";
+  if (lastState) paintCollection(lastState);
+}
+
 function paintCollection(s) {
   const c = s.ok ? s.collection : null;
   $("fragments").textContent = String(c?.fragments ?? 0);
@@ -2319,9 +3073,63 @@ function paintCollection(s) {
     todayEl.textContent =
       c && typeof c.earnedToday === "number" ? `（今日 ${c.earnedToday} / ${c.dailyCap ?? 240}）` : "";
   }
-  const total = 6;
+  const achList = Array.isArray(c?.achievementList) ? c.achievementList : [];
+  const total = c?.achievementTotal ?? (achList.length || 18);
   const got = c?.achievements?.length ?? 0;
-  $("achievements").textContent = `成就 ${got}/${total}`;
+  const unclaimed = c?.unclaimedAchievements ?? achList.filter((a) => a.unlocked && !a.claimed).length;
+
+  const achEl = $("achievements");
+  if (achEl) {
+    achEl.textContent = `勋章 ${got}/${total}`;
+    const chip = $("summary-ach-chip");
+    if (chip) {
+      let badge = chip.querySelector(".summary-chip-badge");
+      if (unclaimed > 0) {
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "summary-chip-badge";
+          chip.append(badge);
+        }
+        badge.textContent = `+${unclaimed} 待领`;
+      } else if (badge) {
+        badge.remove();
+      }
+      if (chip.dataset.bound !== "1") {
+        chip.dataset.bound = "1";
+        chip.addEventListener("click", () => setCollectionSubTab("achievements"));
+      }
+    }
+  }
+
+  const colTabBtn = document.querySelector('.tab-btn[data-tab="collection"]');
+  if (colTabBtn) colTabBtn.classList.toggle("has-dot", unclaimed > 0);
+
+  const subtabsEl = $("collection-subtabs");
+  if (subtabsEl) {
+    const mkSub = (id, label, dot) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `collection-subtab${collectionSubTab === id ? " is-on" : ""}`;
+      b.textContent = label;
+      if (dot) {
+        const d = document.createElement("span");
+        d.className = "collection-subtab-dot";
+        b.append(d);
+      }
+      b.addEventListener("click", () => setCollectionSubTab(id));
+      return b;
+    };
+    subtabsEl.replaceChildren(
+      mkSub("scenes", "场景 · 15", false),
+      mkSub("achievements", `勋章墙 · ${got}/${total}`, unclaimed > 0),
+    );
+  }
+
+  const decoGrid = $("deco-grid");
+  const achWall = $("achievement-wall");
+  if (decoGrid) decoGrid.hidden = collectionSubTab !== "scenes";
+  if (achWall) achWall.hidden = collectionSubTab !== "achievements";
+
   const equipped = c?.equippedTheme || "";
   const unlocked = new Set(c?.unlocked || []);
   document.querySelectorAll('[data-command="pet-decoration-equip"]').forEach((btn) => {
@@ -2343,6 +3151,79 @@ function paintCollection(s) {
 
     btn.replaceChildren(pill, caption);
   });
+
+  if (achWall && collectionSubTab === "achievements") {
+    const nextKey = JSON.stringify(achList.map((a) => [a.id, a.current, a.unlocked, a.claimed]));
+    if (nextKey !== achPaintKey) {
+      achPaintKey = nextKey;
+      achWall.replaceChildren();
+      if (!achList.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "等待读取勋章数据…";
+        achWall.append(empty);
+        return;
+      }
+      const rank = (a) => (a.unlocked && !a.claimed ? 0 : !a.unlocked ? 1 : 2);
+      const sorted = [...achList].sort((a, b) => rank(a) - rank(b));
+      for (const item of sorted) {
+        const card = document.createElement("div");
+        const stateCls = item.claimed ? "is-claimed" : item.unlocked ? "is-claimable" : "is-locked";
+        card.className = `ach-card ${stateCls}`;
+
+        const head = document.createElement("div");
+        head.className = "ach-card-head";
+        const icoBox = document.createElement("span");
+        icoBox.className = "ach-ico-box";
+        icoBox.append(svgIcon(item.icon || "pet", "ui-ico"));
+        const meta = document.createElement("div");
+        meta.className = "ach-card-meta";
+        const title = document.createElement("div");
+        title.className = "ach-card-title";
+        title.textContent = item.title;
+        const desc = document.createElement("div");
+        desc.className = "ach-card-desc";
+        desc.textContent = item.desc;
+        meta.append(title, desc);
+        head.append(icoBox, meta);
+
+        const foot = document.createElement("div");
+        foot.className = "ach-card-foot";
+        const progWrap = document.createElement("div");
+        progWrap.className = "ach-prog-wrap";
+        const progText = document.createElement("span");
+        progText.className = "ach-prog-text";
+        progText.textContent = `${fmt(item.current)} / ${fmt(item.target)}`;
+        const progBar = document.createElement("div");
+        progBar.className = "ach-progress";
+        const progFill = document.createElement("i");
+        const pct = item.target > 0 ? Math.min(100, Math.round((item.current / item.target) * 100)) : 0;
+        progFill.style.width = `${pct}%`;
+        progBar.append(progFill);
+        progWrap.append(progText, progBar);
+        foot.append(progWrap);
+
+        if (item.unlocked && !item.claimed) {
+          const claimBtn = document.createElement("button");
+          claimBtn.type = "button";
+          claimBtn.className = "ach-claim-btn";
+          claimBtn.dataset.command = "pet-achievement-claim";
+          claimBtn.dataset.args = item.id;
+          claimBtn.textContent = `领 +${item.reward} ◆`;
+          claimBtn.addEventListener("click", () => command("pet-achievement-claim", item.id));
+          foot.append(claimBtn);
+        } else {
+          const stTag = document.createElement("span");
+          stTag.className = `ach-state-tag${item.claimed ? "" : " is-pending"}`;
+          stTag.textContent = item.claimed ? `✓ 已领 +${item.reward}` : `奖励 +${item.reward} ◆`;
+          foot.append(stTag);
+        }
+
+        card.append(head, foot);
+        achWall.append(card);
+      }
+    }
+  }
 }
 
 let dexPaintKey = "";
@@ -3508,6 +4389,129 @@ function paintDifficulty(s) {
   }
 }
 
+let careSwitcherKey = "";
+let careSwitcherLastId = "";
+
+function bagPartners(s) {
+  return (s?.ok && Array.isArray(s.dex) ? s.dex : []).filter((d) => d.unlocked);
+}
+
+function switchBagPartner(delta) {
+  if (busy || !lastState?.ok) return;
+  const bag = bagPartners(lastState);
+  if (bag.length <= 1) return;
+  const curId = lastState.partner?.node?.id || "";
+  const idx = bag.findIndex((d) => d.id === curId);
+  const nextIdx =
+    idx < 0
+      ? delta > 0
+        ? 0
+        : bag.length - 1
+      : (idx + delta + bag.length) % bag.length;
+  const target = bag[nextIdx];
+  if (target && target.id !== curId) {
+    command("pet-display", target.id);
+  }
+}
+
+function paintCareSwitcher(s) {
+  const host = $("care-switcher");
+  if (!host) return;
+  const bag = bagPartners(s);
+  const curId = s?.ok ? s.partner?.node?.id || "" : "";
+  const engineId = s?.ok ? s.partner?.engineNode?.id || "" : "";
+  const allDex = s?.ok && Array.isArray(s.dex) ? s.dex : [];
+  const curItem = allDex.find((d) => d.id === curId) ?? null;
+  const idx = curId ? bag.findIndex((d) => d.id === curId) : -1;
+  const canSwitch = bag.length > 1;
+
+  const key = JSON.stringify([
+    Boolean(s?.ok),
+    curId,
+    engineId,
+    bag.length,
+    s?.petName || "",
+    Boolean(curItem?.frozen),
+    curItem?.expeditionStatus || "",
+    curItem?.careSummary?.lowStats?.join(",") || "",
+    curItem?.careSummary?.statuses?.map((st) => st.id).join(",") || "",
+  ]);
+  if (key === careSwitcherKey) return;
+  careSwitcherKey = key;
+
+  const didSwitch = Boolean(curId && careSwitcherLastId && curId !== careSwitcherLastId);
+  if (curId) careSwitcherLastId = curId;
+
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "care-sw-btn";
+  prevBtn.disabled = !canSwitch;
+  prevBtn.setAttribute("aria-label", "上一只背包伙伴");
+  prevBtn.dataset.tip = canSwitch ? "上一只背包伙伴（快捷键 ←）" : "背包里只有一只伙伴";
+  prevBtn.append(svgIcon("chevronLeft", "ui-ico"));
+  prevBtn.addEventListener("click", () => switchBagPartner(-1));
+
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "care-sw-btn";
+  nextBtn.disabled = !canSwitch;
+  nextBtn.setAttribute("aria-label", "下一只背包伙伴");
+  nextBtn.dataset.tip = canSwitch ? "下一只背包伙伴（快捷键 →）" : "背包里只有一只伙伴";
+  nextBtn.append(svgIcon("chevronRight", "ui-ico"));
+  nextBtn.addEventListener("click", () => switchBagPartner(1));
+
+  const center = document.createElement("div");
+  center.className = "care-sw-center";
+
+  if (!s?.ok || !s.partner || !curItem) {
+    const empty = document.createElement("span");
+    empty.className = "care-sw-name muted";
+    empty.textContent = s?.ok ? "还没有搭档" : "读取中…";
+    center.append(empty);
+    host.replaceChildren(prevBtn, center, nextBtn);
+    return;
+  }
+
+  const isEngine = Boolean(engineId && curItem.id === engineId);
+  const avatar = makeSpriteImg(
+    curItem,
+    `care-sw-avatar${isEngine ? " is-engine" : ""}${didSwitch && motionOK() ? " is-pop" : ""}`,
+  );
+  const info = document.createElement("div");
+  info.className = "care-sw-info";
+  const name = document.createElement("span");
+  name.className = "care-sw-name";
+  name.textContent =
+    curItem.stage === 0
+      ? "????（数码蛋）"
+      : idx >= 0 && s.petName
+        ? s.petName
+        : curItem.nameEn;
+
+  const chips = document.createElement("span");
+  chips.className = "care-sw-chips";
+  const addChip = (text, cls) => {
+    const sp = document.createElement("span");
+    sp.className = `dex-chip ${cls}`;
+    sp.textContent = text;
+    chips.append(sp);
+  };
+  if (isEngine) addChip("出战", "is-engine-tag");
+  if (curItem.frozen) addChip("❄ 冻结", "is-frozen");
+  else if (curItem.expeditionStatus === "ready") addChip("可领奖", "is-exp-ready");
+  else if (curItem.expeditionStatus === "running") addChip("探险中", "is-exp-run");
+  else if (curItem.careSummary?.lowStats?.length > 0) addChip(`需照顾·${curItem.careSummary.lowStats.join("/")}`, "is-warn");
+  else if (!isEngine && curItem.careSummary) addChip("状态佳", "is-ok");
+
+  const idxBadge = document.createElement("span");
+  idxBadge.className = "care-sw-idx";
+  idxBadge.textContent = idx >= 0 ? `${idx + 1}/${bag.length}` : "预览";
+
+  info.append(name, chips);
+  center.append(avatar, info, idxBadge);
+  host.replaceChildren(prevBtn, center, nextBtn);
+}
+
 function paint(s) {
   lastState = s;
   if (s.ok) {
@@ -3521,6 +4525,7 @@ function paint(s) {
   if (variant) habitat.classList.add(`habitat--${variant}`);
   $("status-line").textContent = statusText(s);
   paintHero(s);
+  paintCareSwitcher(s);
   paintDifficulty(s);
   paintCareBars(s);
   paintDaily(s);
@@ -3696,6 +4701,20 @@ function paintFullscreenDock(s) {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isHabitatFullscreen()) setHabitatFullscreen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (isHabitatFullscreen()) return;
+    if ($("panel-care")?.hidden) return;
+    const gate = $("confirm-gate");
+    if (gate && !gate.hidden) return;
+    const pop = $("difficulty-pop");
+    if (pop && !pop.hidden) return;
+    const tag = e.target?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) return;
+    e.preventDefault();
+    switchBagPartner(e.key === "ArrowLeft" ? -1 : 1);
   });
   document.addEventListener("fullscreenchange", () => {
     if (!document.fullscreenElement && isHabitatFullscreen()) {
@@ -4072,6 +5091,17 @@ const commandButtons = () => document.querySelectorAll("[data-command]");
 async function command(name, args) {
   if (busy) return;
   busy = true;
+  let battleSnap = null;
+  if (name === "pet-battle" && lastState?.partner?.battle) {
+    const grow = lastState.partner.engineNode ?? lastState.partner.node;
+    const foe = lastState.partner.battle;
+    battleSnap = {
+      myDir: grow?.id ? lastState.spriteDirs?.[grow.id] ?? null : null,
+      foeDir: foe?.id ? lastState.spriteDirs?.[foe.id] ?? null : null,
+      foeAttr: foe?.attribute ?? "none",
+      pick: String(args ?? "").toLowerCase(),
+    };
+  }
   commandButtons().forEach((b) => (b.disabled = true));
   // 服务端写库被锁时会整进程卡住；fetch 必须有时限，否则按钮永远
   // 停在禁用态，整个页面表现为“点一下全卡死”。
@@ -4097,7 +5127,22 @@ async function command(name, args) {
       .filter(Boolean)
       .join("；");
     say(toast || j?.text || "完成", true);
-    if (ACTION_FRAMES[name]) {
+    if (name === "pet-battle" && battleSnap && motionOK()) {
+      const msg = String(j?.text || "");
+      const won = !msg.includes("试炼失败");
+      const bondWin = msg.includes("羁绊试炼必胜");
+      battleClash = {
+        startedAt: Date.now(),
+        dur: 1900,
+        myDir: battleSnap.myDir,
+        foeDir: battleSnap.foeDir,
+        pick: battleSnap.pick,
+        foeAttr: battleSnap.foeAttr,
+        won,
+        bondWin,
+        preview: false,
+      };
+    } else if (ACTION_FRAMES[name]) {
       override = { name, names: ACTION_FRAMES[name], until: Date.now() + 2400 };
     }
     if (ACTION_EFFECTS[name]) {
@@ -4165,6 +5210,24 @@ document.querySelectorAll("[data-command]").forEach((btn) => {
     }
     // 动作展示：纯本地演示，不查冷却、不改数值、不进对决
     if (btn.dataset.preview === "1") {
+      if (name === "pet-battle" && motionOK()) {
+        const curId = lastState?.partner?.node?.id;
+        const curDex = (lastState?.dex || []).find((d) => d.id === curId);
+        const foeDex =
+          (lastState?.dex || []).find((d) => d.id === "3-001" && d.id !== curId && d.spriteDir) ||
+          (lastState?.dex || []).find((d) => d.stage >= 3 && d.id !== curId && d.spriteDir);
+        battleClash = {
+          startedAt: Date.now(),
+          dur: 1900,
+          myDir: curDex?.spriteDir ?? null,
+          foeDir: foeDex?.spriteDir ?? curDex?.spriteDir ?? null,
+          pick: curDex?.attribute || "vaccine",
+          foeAttr: foeDex?.attribute || "virus",
+          won: true,
+          bondWin: false,
+          preview: true,
+        };
+      }
       override = { name, names: ACTION_FRAMES[name] ?? ["walk_1"], until: Date.now() + 2400 };
       if (ACTION_EFFECTS[name]) {
         actionEffect = { kind: name, style: ACTION_EFFECTS[name], startedAt: Date.now() };

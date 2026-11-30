@@ -478,6 +478,42 @@ test("eggRedeemCost scales linearly with stage 1..7 and rejects eggs or invalid 
   assert.equal(eggRedeemCost(-1), null);
 });
 
+test("claimAchievementReward validates unlock status, bypasses daily cap, and prevents double claims", () => {
+  const dbPath = freshDbPath();
+  const store = createCareStore({ databasePath: dbPath });
+  const t0 = 1_000_000;
+
+  assert.equal(store.claimAchievementReward("nope", t0).reason, "unknown-achievement");
+  assert.equal(store.claimAchievementReward("first-care", t0).reason, "not-unlocked");
+
+  store.performAction("p1", "snack", t0, {});
+  const before = store.getCollection();
+  assert.equal(before.achievementList.length, 18);
+  assert.ok(before.unclaimedAchievements >= 1);
+
+  // 即使今日碎片已达每日上限，勋章领奖依然全额发放
+  const raw = new Database(dbPath);
+  const today = new Date();
+  const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  raw.run("INSERT INTO magpie_pet_fragment_daily (date, earned) VALUES (?, 240) ON CONFLICT(date) DO UPDATE SET earned = 240", [dateStr]);
+  raw.close();
+
+  const claimed = store.claimAchievementReward("first-care", t0 + 10);
+  assert.equal(claimed.ok, true);
+  assert.equal(claimed.reward, 4);
+  assert.equal(claimed.fragments, before.fragments + 4);
+
+  const dup = store.claimAchievementReward("first-care", t0 + 20);
+  assert.equal(dup.ok, false);
+  assert.equal(dup.reason, "already-claimed");
+
+  const after = store.getCollection();
+  const row = after.achievementList.find((a) => a.id === "first-care");
+  assert.equal(row.unlocked, true);
+  assert.equal(row.claimed, true);
+  store.close();
+});
+
 if (failures > 0) {
   console.error(`${failures} test(s) failed`);
   process.exit(1);

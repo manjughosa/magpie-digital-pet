@@ -4,9 +4,12 @@
 import assert from "node:assert/strict";
 
 import {
+  ACHIEVEMENT_CATALOG,
   EXPEDITIONS,
+  achievementById,
   claimExpedition,
   createDefaultCareState,
+  evaluateAchievementProgress,
   evaluateAchievements,
   evaluateDailyGoals,
   startExpedition,
@@ -246,6 +249,37 @@ test("evaluateAchievements respects each individual threshold", () => {
     evolutionCount: 1,
   });
   assert.deepEqual(evolved, ["first-evolution"]);
+});
+
+test("ACHIEVEMENT_CATALOG exposes 18 unique badges and evaluateAchievementProgress tracks long-term metrics", () => {
+  assert.equal(ACHIEVEMENT_CATALOG.length, 18);
+  const ids = new Set(ACHIEVEMENT_CATALOG.map((a) => a.id));
+  assert.equal(ids.size, 18);
+  for (const item of ACHIEVEMENT_CATALOG) {
+    assert.ok(item.title && item.desc && item.reward > 0 && item.target >= 1);
+    assert.equal(achievementById(item.id)?.id, item.id);
+  }
+  const prog = evaluateAchievementProgress({
+    careEventCount: { total: 50, clean: 2, expedition: 10 },
+    fragments: 150,
+    evolutionCount: 3,
+    totalTokens: 120_000_000,
+    dexVisited: 60,
+    maxStage: 6,
+    maxBond: 100,
+    decorationsUnlocked: 5,
+    bondLocks: 1,
+  });
+  const byId = Object.fromEntries(prog.map((p) => [p.id, p]));
+  assert.equal(byId["tokens-100m"].unlocked, true);
+  assert.equal(byId["tokens-100m"].current, 100_000_000);
+  assert.equal(byId["dex-50"].unlocked, true);
+  assert.equal(byId["dex-100"].unlocked, false);
+  assert.equal(byId["dex-100"].current, 60);
+  assert.equal(byId["stage-ultimate"].unlocked, true);
+  assert.equal(byId["bond-max"].unlocked, true);
+  assert.equal(byId["scenes-5"].unlocked, true);
+  assert.equal(byId["bond-lock-1"].unlocked, true);
 });
 
 if (failures > 0) {
