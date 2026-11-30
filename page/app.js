@@ -115,10 +115,10 @@ const EXPEDITION_META = {
 };
 const CARE_BUTTON_HINTS = {
   snack: { burst: 4, cue: "饱食+10", tip: "饱食 +10、心情 +2，连用 4 次后冷却 10 分钟" },
-  play: { burst: 3, cue: "心情+12", tip: "心情 +12、亲密 +3、精力 −10，需精力 ≥ 20，连用 3 次后冷却 8 分钟" },
-  clean: { cue: "清洁回满", tip: "清洁度回 100（低于 50 时额外 +2 亲密），冷却 10 分钟" },
+  play: { burst: 3, cue: "心情+12", tip: "心情 +12、亲密 +4、精力 −10，需精力 ≥ 20，连用 3 次后冷却 8 分钟" },
+  clean: { cue: "清洁回满", tip: "清洁度回 100（低于 50 时额外 +3 亲密），冷却 10 分钟" },
   rest: { cue: "精力+25", tip: "精力 +25、饱食 −2，冷却 15 分钟" },
-  petEgg: { cue: "亲密+3", tip: "亲密 +3，冷却 5 分钟，仅在蛋阶段可用" },
+  petEgg: { cue: "亲密+6", tip: "亲密 +6，冷却 5 分钟，仅在蛋阶段可用" },
 };
 const GOAL_REWARDS = { care: "◆4", expedition: "◆6", feed: "◆4" };
 const GOAL_ICONS = { care: "pet", expedition: "patrol", feed: "energy" };
@@ -2188,7 +2188,7 @@ function paintHero(s) {
     const bondWin = Boolean(s.bondLock?.targetNodeId && (growDex?.next ?? []).includes(s.bondLock.targetNodeId));
     const final = Boolean(p.battle.retry);
     if (bondWin) {
-      $("battle-rules").firstElementChild.textContent = `羁绊定向已激活：本回合必定获胜，100% 进化为 ${s.bondLock.targetNameEn}（进化后扣 40 亲密）`;
+      $("battle-rules").firstElementChild.textContent = `羁绊定向已激活：本回合必定获胜，100% 进化为 ${s.bondLock.targetNameEn}（进化后扣 25 亲密）`;
       $("battle-rules").lastElementChild.hidden = true;
     } else {
       $("battle-rules").firstElementChild.textContent = final
@@ -2702,7 +2702,7 @@ function renderEvoHud(hudEl, focus, engineId, idleEggs, bondLock = null, s = nul
     lockBtn.className = "evo-hud-btn evo-bond-btn";
     if (lockedOnThis) {
       lockBtn.append(svgIcon("pin", "ui-ico"), "取消定向锁定");
-      lockBtn.dataset.tip = "取消本次定向进化锁定（已消耗的 15 碎片不退还，亲密度未扣除）。";
+      lockBtn.dataset.tip = "取消本次定向进化锁定（已消耗的 25 碎片不退还，亲密度未扣除）。";
       lockBtn.addEventListener("click", () => command("pet-bond-unlock"));
       actions.append(lockBtn);
       const tag = document.createElement("span");
@@ -2711,20 +2711,20 @@ function renderEvoHud(hudEl, focus, engineId, idleEggs, bondLock = null, s = nul
       tag.dataset.tip = "下一次进化试炼必定获胜（绝不失败），并 100% 沿着这条羁绊路线进化。";
       actions.append(tag);
     } else if (isDirectBranch) {
-      const ok = engineBond >= 70 && !engineBadCond && fragments >= 15;
+      const ok = engineBond >= 50 && !engineBadCond && fragments >= 25;
       lockBtn.disabled = !ok;
-      if (engineBond < 70) {
-        lockBtn.append(svgIcon("pin", "ui-ico"), `定向进化（亲密 ${engineBond}/70）`);
-        lockBtn.dataset.tip = `定向进化说明：出战宠亲密达到 70 且状态良好时，花 15 碎片即可锁定此分支；下一次试炼必定获胜且 100% 进化成 ${focus.nameEn}，进化成功后扣 40 亲密。`;
+      if (engineBond < 50) {
+        lockBtn.append(svgIcon("pin", "ui-ico"), `定向进化（亲密 ${engineBond}/50）`);
+        lockBtn.dataset.tip = `定向进化说明：出战宠亲密达到 50 且状态良好时，花 25 碎片即可锁定此分支；下一次试炼必定获胜且 100% 进化成 ${focus.nameEn}，进化成功后扣 25 亲密。`;
       } else if (engineBadCond) {
         lockBtn.append(svgIcon("pin", "ui-ico"), "定向进化（需先照顾好）");
         lockBtn.dataset.tip = "出战宠当前有状态低于 25（饱食/心情/精力/清洁），先照顾恢复后再锁定定向进化。";
-      } else if (fragments < 15) {
-        lockBtn.append(svgIcon("pin", "ui-ico"), `定向进化（碎片 ${fragments}/15）`);
-        lockBtn.dataset.tip = `锁定定向进化需要 15 个数据碎片（当前 ${fragments} 个），去探险或完成每日目标可获取碎片。`;
+      } else if (fragments < 25) {
+        lockBtn.append(svgIcon("pin", "ui-ico"), `定向进化（碎片 ${fragments}/25）`);
+        lockBtn.dataset.tip = `锁定定向进化需要 25 个数据碎片（当前 ${fragments} 个），去探险或完成每日目标可获取碎片。`;
       } else {
-        lockBtn.append(svgIcon("pin", "ui-ico"), "🔒 锁定定向进化（15 碎片）");
-        lockBtn.dataset.tip = `消耗 15 碎片锁定此分支：下一次进化试炼必定获胜（绝不失败）并 100% 定向进化为 ${focus.nameEn}，进化成功后扣 40 亲密。`;
+        lockBtn.append(svgIcon("pin", "ui-ico"), "🔒 锁定定向进化（25 碎片）");
+        lockBtn.dataset.tip = `消耗 25 碎片锁定此分支：下一次进化试炼必定获胜（绝不失败）并 100% 定向进化为 ${focus.nameEn}，进化成功后扣 25 亲密。`;
         lockBtn.addEventListener("click", () => command("pet-bond-lock", focus.id));
       }
       actions.append(lockBtn);
@@ -2741,18 +2741,18 @@ function renderEvoHud(hudEl, focus, engineId, idleEggs, bondLock = null, s = nul
     gState.className = "evo-bond-guide-state";
     gState.textContent = lockedOnThis
       ? "已激活 · 试炼必胜"
-      : engineBond < 70
-        ? `还差 ${70 - engineBond} 亲密`
+      : engineBond < 50
+        ? `还差 ${50 - engineBond} 亲密`
         : engineBadCond
           ? "需先照顾状态"
-          : fragments < 15
-            ? `还差 ${15 - fragments} 碎片`
+          : fragments < 25
+            ? `还差 ${25 - fragments} 碎片`
             : "条件已满足 · 可锁定";
     gHead.append(gTitle, gState);
     const gDesc = document.createElement("div");
     gDesc.className = "evo-bond-guide-desc";
     gDesc.textContent =
-      "出战宠亲密 ≥ 70 且状态良好时，花 15 碎片锁定此分支 → 下次进化试炼必定获胜（绝不失败），100% 定向进化成此形态，进化成功后扣 40 亲密。";
+      "出战宠亲密 ≥ 50 且状态良好时，花 25 碎片锁定此分支 → 下次进化试炼必定获胜（绝不失败），100% 定向进化成此形态，进化成功后扣 25 亲密。";
     guide.append(gHead, gDesc);
     body.append(topRow, meta, actions, guide);
   } else {
@@ -2845,14 +2845,14 @@ function paintEvoTree(s) {
     }
     if (bondPill) {
       bondPill.classList.toggle("is-locked", Boolean(bondLock?.targetNodeId));
-      bondPill.classList.toggle("is-ready", !bondLock?.targetNodeId && engineBond >= 70);
+      bondPill.classList.toggle("is-ready", !bondLock?.targetNodeId && engineBond >= 50);
       if (bondLock?.targetNodeId) {
         bondPill.replaceChildren(svgIcon("pet", "ui-ico"), `🔒 定向 → ${bondLock.targetNameEn}`);
-        bondPill.dataset.tip = `已锁定定向进化目标「${bondLock.targetNameEn}」：下次进化试炼必定获胜（绝不失败），进化成功后扣 40 亲密；点击定位目标。`;
+        bondPill.dataset.tip = `已锁定定向进化目标「${bondLock.targetNameEn}」：下次进化试炼必定获胜（绝不失败），进化成功后扣 25 亲密；点击定位目标。`;
       } else {
-        bondPill.replaceChildren(svgIcon("pet", "ui-ico"), `♥ 羁绊 ${engineBond}/70`);
+        bondPill.replaceChildren(svgIcon("pet", "ui-ico"), `♥ 羁绊 ${engineBond}/50`);
         bondPill.dataset.tip =
-          "定向进化指南：出战宠亲密 ≥ 70 且状态良好时，点选它的下一阶进化分支并花 15 碎片即可锁定——下次试炼必定获胜且 100% 定向进化（进化后扣 40 亲密）。";
+          "定向进化指南：出战宠亲密 ≥ 50 且状态良好时，点选它的下一阶进化分支并花 25 碎片即可锁定——下次试炼必定获胜且 100% 定向进化（进化后扣 25 亲密）。";
       }
     }
   }

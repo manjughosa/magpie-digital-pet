@@ -213,8 +213,8 @@ await test("snack and clean mutate care state and record events/achievements", a
   const clean = await post(server.port, "pet-clean");
   assert.equal(clean.status, 200);
   assert.ok(clean.json.state.care.state.hygiene > 99.9);
-  // hygiene was 40 < 50: clean grants the +2 bond bonus
-  assert.equal(clean.json.state.care.state.bond, 7);
+  // hygiene was 40 < 50: clean grants the +3 bond bonus
+  assert.equal(clean.json.state.care.state.bond, 8);
 
   // achievements unlock exactly through the public API
   assert.ok(clean.json.state.collection.achievements.includes("first-care"));

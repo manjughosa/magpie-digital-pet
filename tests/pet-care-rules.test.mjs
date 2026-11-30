@@ -130,7 +130,7 @@ test("play requires at least 20 energy", () => {
   const okState = { ...state, energy: 20 };
   const played = applyCareAction(okState, "play", 0);
   assert.equal(played.ok, true);
-  assert.deepEqual(pick(played.state, ["mood", "bond", "energy"]), [82, 3, 10]);
+  assert.deepEqual(pick(played.state, ["mood", "bond", "energy"]), [82, 4, 10]);
   assert.equal(played.state.cooldowns.play, 0);
   assert.equal(played.state.burstUses.play, 1);
 
@@ -145,11 +145,11 @@ test("play requires at least 20 energy", () => {
   assert.equal(current.burstUses.play, 0);
 });
 
-test("clean restores hygiene to 100 and grants +2 bond only when hygiene was below 50", () => {
+test("clean restores hygiene to 100 and grants +3 bond only when hygiene was below 50", () => {
   const dirty = { ...createDefaultCareState("p1", 0), hygiene: 40, bond: 3 };
   const dirtyResult = applyCareAction(dirty, "clean", 0);
   assert.equal(dirtyResult.ok, true);
-  assert.deepEqual(pick(dirtyResult.state, ["hygiene", "bond"]), [100, 5]);
+  assert.deepEqual(pick(dirtyResult.state, ["hygiene", "bond"]), [100, 6]);
   assert.equal(dirtyResult.state.cooldowns.clean, 10 * 60 * 1000);
 
   const tidy = { ...createDefaultCareState("p1", 0), hygiene: 50, bond: 3 };
@@ -170,7 +170,7 @@ test("petEgg only works while context.stage is 0", () => {
   const state = createDefaultCareState("p1", 0);
   const egg = applyCareAction(state, "petEgg", 0, { stage: 0 });
   assert.equal(egg.ok, true);
-  assert.equal(egg.state.bond, 3);
+  assert.equal(egg.state.bond, 6);
   assert.equal(egg.state.cooldowns.petEgg, 5 * 60 * 1000);
 
   const hatched = applyCareAction(state, "petEgg", 0, { stage: 1 });
@@ -187,7 +187,7 @@ test("pet works at any stage, grants bond and mood, and uses a 3 minute cooldown
   const state = { ...createDefaultCareState("p1", 0), bond: 1, mood: 40 };
   const first = applyCareAction(state, "pet", 0);
   assert.equal(first.ok, true);
-  assert.deepEqual(pick(first.state, ["bond", "mood"]), [4, 41]);
+  assert.deepEqual(pick(first.state, ["bond", "mood"]), [5, 41]);
   assert.equal(first.state.cooldowns.pet, 3 * 60 * 1000);
 
   const again = applyCareAction(first.state, "pet", 60 * 1000);
