@@ -4144,10 +4144,19 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
 // 防护成纯内存标记即可；token 过期时无条件刷新一次，最坏是循环由
 // server 换 token + 页面带新 token 打开后自然终止。
 let tokenReloaded = false;
+let loadingState = false;
+let failStreak = 0;
+let reconnectTimer = null;
 
 async function load() {
+  if (loadingState) return;
+  loadingState = true;
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
   const ctrl = new AbortController();
-  const watchdog = setTimeout(() => ctrl.abort(), 8_000);
+  const watchdog = setTimeout(() => ctrl.abort(), 5_000);
   try {
     const r = await fetch(`/api/state?token=${encodeURIComponent(apiToken())}`, { cache: "no-store", signal: ctrl.signal });
     if (r.status === 403) {
@@ -4159,11 +4168,22 @@ async function load() {
       return;
     }
     tokenReloaded = false;
+    const wasDown = failStreak > 0;
+    failStreak = 0;
     paint(await r.json());
+    if (wasDown) say("已重新连上宠物服务。", true);
   } catch (e) {
-    say(e?.name === "AbortError" ? "刷新超时：宠物服务没响应，下一轮再试。" : `刷新失败：${e?.message ?? e}`);
+    failStreak += 1;
+    say(
+      e?.name === "AbortError"
+        ? `连接超时，正在重连宠物服务（第 ${failStreak} 次）…`
+        : `正在重连宠物服务（第 ${failStreak} 次）…`,
+    );
+    const delay = Math.min(5_000, 1_200 + failStreak * 600);
+    reconnectTimer = setTimeout(load, delay);
   } finally {
     clearTimeout(watchdog);
+    loadingState = false;
   }
 }
 
@@ -4236,5 +4256,8 @@ async function load() {
 
 load();
 setInterval(load, 5000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) load();
+});
 // 秒针：只刷新冷却/探险倒计时文案与禁用状态，不触碰布局
 setInterval(updateButtons, 1000);
