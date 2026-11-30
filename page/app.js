@@ -3190,6 +3190,7 @@ function paintDex(s) {
       i.viewable,
       i.current,
       i.owned,
+      Boolean(i.frozen),
       i.careSummary?.lowStats?.join(",") ?? "",
       i.careSummary?.statuses?.map((st) => st.id).join(",") ?? "",
       i.careSummary?.moodLabel ?? "",
@@ -3301,7 +3302,7 @@ function paintDex(s) {
       metaRow.append(mkChip("背包中", "is-role"));
     }
 
-    if (s.frozen && isEngine) {
+    if (item.frozen) {
       metaRow.append(mkChip("❄ 冻结", "is-frozen", "已冻结生长 · 暂停吸收 token 经验"));
     }
 

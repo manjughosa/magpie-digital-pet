@@ -102,7 +102,7 @@ test("reopening the database runs migrations once and keeps data", () => {
     .all()
     .map((row) => row.name);
   raw.close();
-  assert.equal(version, 8);
+  assert.equal(version, 9);
   assert.ok(columns.includes("cooldown_pet"), "v3 migration must add cooldown_pet");
   assert.ok(columns.includes("snack_burst_used"), "v7 migration must add snack_burst_used");
   assert.ok(columns.includes("play_burst_used"), "v7 migration must add play_burst_used");
@@ -115,6 +115,7 @@ test("reopening the database runs migrations once and keeps data", () => {
     "magpie_pet_egg_gate",
     "magpie_pet_expeditions",
     "magpie_pet_fragment_daily",
+    "magpie_pet_frozen",
     "magpie_pet_inventory",
     "magpie_pet_names",
     "magpie_pet_settings",

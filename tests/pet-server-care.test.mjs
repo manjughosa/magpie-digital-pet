@@ -1266,6 +1266,66 @@ await test("羁绊进化锁定: 亲密 ≥ 50 + 25 碎片锁分支，试炼必�
   }
 });
 
+await test("按宠物独立冻结: 切到 A 冻结后切回 B，A 保持冻结且 B 正常生长", async () => {
+  try {
+    // 1. 出战切换为 2-001 (A)，点击冻结
+    const pinA = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-pin", args: "2-001" },
+    });
+    assert.equal(pinA.status, 200);
+    const freezeA = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "digital-pet-freeze" },
+    });
+    assert.equal(freezeA.status, 200);
+    assert.equal(freezeA.json.state.frozen, true);
+    assert.equal(freezeA.json.state.dex.find((d) => d.id === "2-001")?.frozen, true);
+    assert.equal(freezeA.json.state.dex.find((d) => d.id === "1-001")?.frozen, false);
+
+    // 2. 切回 1-001 (B)：B 不应继承冻结标志，A 的冻结标志必须保留在 A 身上
+    const pinB = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-pin", args: "1-001" },
+    });
+    assert.equal(pinB.status, 200);
+    assert.equal(pinB.json.state.frozen, false, "switching to unfrozen B must not show frozen");
+    assert.equal(pinB.json.state.dex.find((d) => d.id === "2-001")?.frozen, true, "A must keep its frozen flag");
+    assert.equal(pinB.json.state.dex.find((d) => d.id === "1-001")?.frozen, false, "B must stay unfrozen");
+
+    // 3. 喂养验证：B 正常吃经验，切回 A 时被冻结不吃经验
+    const feedB = await adapterD.feedUsage({
+      id: "per-pet-freeze-b-1",
+      tokens: { input: 500, output: 500 },
+    });
+    assert.equal(feedB.kind, "fed");
+
+    await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-pin", args: "2-001" },
+    });
+    const feedA = await adapterD.feedUsage({
+      id: "per-pet-freeze-a-1",
+      tokens: { input: 500, output: 500 },
+    });
+    assert.equal(feedA.kind, "frozen");
+
+    // 4. 解冻 A：只解冻 A
+    const unfreezeA = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "digital-pet-unfreeze" },
+    });
+    assert.equal(unfreezeA.status, 200);
+    assert.equal(unfreezeA.json.state.frozen, false);
+    assert.equal(unfreezeA.json.state.dex.find((d) => d.id === "2-001")?.frozen, false);
+  } finally {
+    await withRawDb(dbD, (db) => {
+      db.run("CREATE TABLE IF NOT EXISTS magpie_pet_frozen (partner_id TEXT PRIMARY KEY, frozen_at INTEGER NOT NULL)");
+      db.run("DELETE FROM magpie_pet_frozen");
+    });
+  }
+});
+
 await serverD.close();
 
 if (failures > 0) {
