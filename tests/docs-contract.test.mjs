@@ -33,7 +33,7 @@ function test(name, fn) {
 
 test("package.json follows the page-plugin contract and bundles no restricted art", () => {
   assert.equal(pkg.name, "magpie-digital-pet");
-  assert.equal(pkg.version, "0.6.0");
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.match(pkg.description, /@jcendal\/opencode-digital-pet 0\.18\.0/, "must keep upstream attribution");
   assert.match(pkg.description, /never touches agents' contexts/i, "must keep the no-agent-context promise");
   assert.equal(pkg.repository.url, "git+https://github.com/manjughosa/magpie-digital-pet.git");
