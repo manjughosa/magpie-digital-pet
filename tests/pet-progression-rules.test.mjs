@@ -50,9 +50,9 @@ function runningExpedition(overrides = {}) {
 
 test("EXPEDITIONS lists the three tiers with exact durations and rewards", () => {
   assert.deepEqual(EXPEDITIONS, {
-    patrol: { durationMs: 300_000, fragments: 4, bond: 4 },
-    field: { durationMs: 900_000, fragments: 10, bond: 5 },
-    night: { durationMs: 1_800_000, fragments: 18, bond: 6 },
+    patrol: { durationMs: 300_000, fragments: 5, bond: 4 },
+    field: { durationMs: 900_000, fragments: 11, bond: 5 },
+    night: { durationMs: 1_800_000, fragments: 19, bond: 6 },
   });
 });
 

@@ -109,9 +109,9 @@ let override = null; // { names: string[], until: number }
 
 const EXPEDITION_LABELS = { patrol: "创始村外围", field: "齿轮草原", night: "黑暗区域边缘" };
 const EXPEDITION_META = {
-  patrol: "5 分钟 · +4 碎片 +4 亲密",
-  field: "15 分钟 · +10 碎片 +5 亲密",
-  night: "30 分钟 · +18 碎片 +6 亲密",
+  patrol: "5 分钟 · +5 碎片 +4 亲密",
+  field: "15 分钟 · +11 碎片 +5 亲密",
+  night: "30 分钟 · +19 碎片 +6 亲密",
 };
 const CARE_BUTTON_HINTS = {
   snack: { burst: 4, cue: "饱食+10", tip: "饱食 +10、心情 +2，连用 4 次后冷却 10 分钟" },
@@ -120,7 +120,7 @@ const CARE_BUTTON_HINTS = {
   rest: { cue: "精力+25", tip: "精力 +25、饱食 −2，冷却 15 分钟" },
   petEgg: { cue: "亲密+6", tip: "亲密 +6，冷却 5 分钟，仅在蛋阶段可用" },
 };
-const GOAL_REWARDS = { care: "◆4", expedition: "◆6", feed: "◆4" };
+const GOAL_REWARDS = { care: "◆5", expedition: "◆7", feed: "◆5" };
 const GOAL_ICONS = { care: "pet", expedition: "patrol", feed: "energy" };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -3293,7 +3293,7 @@ function paintCollection(s) {
   const todayEl = $("fragment-today");
   if (todayEl) {
     todayEl.textContent =
-      c && typeof c.earnedToday === "number" ? `（今日 ${c.earnedToday} / ${c.dailyCap ?? 240}）` : "";
+      c && typeof c.earnedToday === "number" ? `（今日 ${c.earnedToday} / ${c.dailyCap ?? 260}）` : "";
   }
   const achList = Array.isArray(c?.achievementList) ? c.achievementList : [];
   const total = c?.achievementTotal ?? (achList.length || 18);

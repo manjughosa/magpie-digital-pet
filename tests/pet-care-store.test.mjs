@@ -399,12 +399,12 @@ test("fragments stop at the daily cap, spending is not limited", () => {
   // 先正常领一次，让当日计数行落库
   const first = store.startExpedition("p1", "night", t0);
   store.claimExpedition(first.expedition.expeditionId, t0 + night);
-  // 探险 18 + 顺手完成的「探险 1 次」每日目标 6
+  // 探险 19 + 顺手完成的「探险 1 次」每日目标 7
   assert.equal(store.getCollection().earnedToday, EXPEDITIONS.night.fragments + DAILY_GOAL_REWARDS.expedition);
 
-  // 把「今日已得」直接顶到 230，再领 18：只能拿到 10
+  // 把「今日已得」直接顶到 250，再领 19：只能拿到 10
   const raw = new Database(dbPath);
-  raw.run("UPDATE magpie_pet_fragment_daily SET earned = 230");
+  raw.run("UPDATE magpie_pet_fragment_daily SET earned = 250");
   raw.close();
 
   const before = store.getCollection().fragments;
@@ -497,13 +497,13 @@ test("claimAchievementReward validates unlock status, bypasses daily cap, and pr
   const raw = new Database(dbPath);
   const today = new Date();
   const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-  raw.run("INSERT INTO magpie_pet_fragment_daily (date, earned) VALUES (?, 240) ON CONFLICT(date) DO UPDATE SET earned = 240", [dateStr]);
+  raw.run("INSERT INTO magpie_pet_fragment_daily (date, earned) VALUES (?, 260) ON CONFLICT(date) DO UPDATE SET earned = 260", [dateStr]);
   raw.close();
 
   const claimed = store.claimAchievementReward("first-care", t0 + 10);
   assert.equal(claimed.ok, true);
-  assert.equal(claimed.reward, 4);
-  assert.equal(claimed.fragments, before.fragments + 4);
+  assert.equal(claimed.reward, 5);
+  assert.equal(claimed.fragments, before.fragments + 5);
 
   const dup = store.claimAchievementReward("first-care", t0 + 20);
   assert.equal(dup.ok, false);

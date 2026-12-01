@@ -592,10 +592,10 @@ await test("decoration equip validates the id and the fragment balance", async (
   assert.equal(badId.status, 400);
   assert.equal(badId.json.reason, "unknown-decoration");
 
-  // patrol claim paid 3 (+5 daily-goal rewards) — not enough for meadow (10)
+  // patrol claim + daily goal rewards are still below night (50)
   const poor = await httpJson(serverA.port, "/api/command", {
     method: "POST",
-    body: { name: "pet-decoration-equip", args: "meadow" },
+    body: { name: "pet-decoration-equip", args: "night" },
   });
   assert.equal(poor.status, 400);
   assert.equal(poor.json.reason, "insufficient-fragments");
