@@ -102,17 +102,19 @@ test("reopening the database runs migrations once and keeps data", () => {
     .all()
     .map((row) => row.name);
   raw.close();
-  assert.equal(version, 9);
+  assert.equal(version, 10);
   assert.ok(columns.includes("cooldown_pet"), "v3 migration must add cooldown_pet");
   assert.ok(columns.includes("snack_burst_used"), "v7 migration must add snack_burst_used");
   assert.ok(columns.includes("play_burst_used"), "v7 migration must add play_burst_used");
   assert.deepEqual(tables, [
     "magpie_pet_achievements",
+    "magpie_pet_buffs",
     "magpie_pet_care_events",
     "magpie_pet_care_state",
     "magpie_pet_consumed_eggs",
     "magpie_pet_daily",
     "magpie_pet_egg_gate",
+    "magpie_pet_expedition_logs",
     "magpie_pet_expeditions",
     "magpie_pet_fragment_daily",
     "magpie_pet_frozen",
@@ -511,6 +513,116 @@ test("claimAchievementReward validates unlock status, bypasses daily cap, and pr
   const row = after.achievementList.find((a) => a.id === "first-care");
   assert.equal(row.unlocked, true);
   assert.equal(row.claimed, true);
+  store.close();
+});
+
+test("v10 buffs and expedition encounter logs persist and aggregate cleanly", () => {
+  const dbPath = freshDbPath();
+  const store = createCareStore({ databasePath: dbPath });
+  const t0 = 1_796_100_000_000;
+
+  store.grantBuff("p1", {
+    id: "data-resonance",
+    label: "数据共振",
+    xpMultiplier: 1.1,
+    expeditionBonus: 0,
+    tip: "测试增益",
+    grantedAt: t0,
+    expiresAt: t0 + 60_000,
+  }, t0);
+
+  const snapActive = store.getCareSnapshot("p1", t0 + 10_000);
+  assert.equal(snapActive.activeBuffs.length, 1);
+  assert.equal(snapActive.summary.xpMultiplier, 1.1);
+  assert.ok(snapActive.summary.statuses.some((s) => s.id === "buff:data-resonance"));
+
+  const statusMap = store.getPartnerStatuses(["p1", "p2"], t0 + 10_000);
+  assert.equal(statusMap.get("p1").summary.xpMultiplier, 1.1);
+  assert.equal(statusMap.get("p2").summary.xpMultiplier, 1);
+
+  const snapExpired = store.getCareSnapshot("p1", t0 + 65_000);
+  assert.equal(snapExpired.activeBuffs.length, 0);
+  assert.equal(snapExpired.summary.xpMultiplier, 1);
+
+  const start = store.startExpedition("p1", "patrol", t0);
+  assert.equal(start.ok, true);
+  const claim = store.claimExpedition(start.expedition.expeditionId, t0 + 400_000, {
+    attribute: "vaccine",
+    stage: 3,
+    dateStr: "2026-12-01",
+    wildCandidates: [
+      { id: "4-001", nameEn: "Greymon", attribute: "vaccine", attributeLabel: "疫苗", spriteDir: "Greymon" },
+    ],
+  });
+  assert.equal(claim.ok, true);
+  assert.ok(claim.reward.zone?.name);
+  assert.ok(claim.reward.affinity?.kind);
+
+  const afterClaim = store.getCareSnapshot("p1", t0 + 400_000);
+  assert.equal(afterClaim.recentExpeditions.length, 1);
+  assert.equal(afterClaim.recentExpeditions[0].expeditionId, start.expedition.expeditionId);
+  assert.equal(afterClaim.recentExpeditions[0].zoneName, claim.reward.zone.name);
+  store.close();
+});
+
+test("all 5 digivice gears toggle/interact and persist passive bonuses cleanly", () => {
+  const dbPath = freshDbPath();
+  const store = createCareStore({ databasePath: dbPath });
+  const t0 = 1_796_100_000_000;
+
+  assert.equal(store.toggleGear("brick-stand", t0).reason, "insufficient-fragments");
+  assert.equal(store.interactGear("p1", "brick-stand", t0, { stage: 3 }).reason, "gear-not-placed");
+
+  const raw = new Database(dbPath);
+  raw.run("INSERT INTO magpie_pet_inventory (item_id, kind, quantity, equipped) VALUES ('fragments', 'currency', 900, 0) ON CONFLICT(item_id) DO UPDATE SET quantity = 900");
+  raw.close();
+
+  const boughtBrick = store.toggleGear("brick-stand", t0);
+  assert.equal(boughtBrick.ok, true);
+  assert.equal(boughtBrick.purchased, true);
+  assert.equal(boughtBrick.placed, true);
+  assert.equal(boughtBrick.fragments, 790);
+
+  // Toggling again stows it without charging again, then re-places it
+  const stowed = store.toggleGear("brick-stand", t0 + 100);
+  assert.equal(stowed.placed, false);
+  assert.equal(stowed.fragments, 790);
+  const replaced = store.toggleGear("brick-stand", t0 + 200);
+  assert.equal(replaced.placed, true);
+
+  // Passive expedition discount (-3 => spends 7 energy instead of 10)
+  const exp = store.startExpedition("p1", "patrol", t0 + 300);
+  assert.equal(exp.ok, true);
+  assert.equal(exp.state.energy, 73);
+
+  // Cannot interact while expedition is running
+  assert.equal(store.interactGear("p1", "brick-stand", t0 + 400, { stage: 3 }).reason, "expedition-active");
+
+  // Unlock gravity-chamber and verify passive playBondBonus (+1 => 4+1 = 5 bond)
+  assert.equal(store.toggleGear("gravity-chamber", t0 + 450).ok, true);
+  const played = store.performAction("p2", "play", t0 + 460, {});
+  assert.equal(played.ok, true);
+  assert.equal(played.state.bond, 5);
+
+  const interactedBrick = store.interactGear("p2", "brick-stand", t0 + 500, { stage: 3 });
+  assert.equal(interactedBrick.ok, true);
+  assert.equal(interactedBrick.buff?.id, "training-warmth");
+
+  const interactedGrav = store.interactGear("p2", "gravity-chamber", t0 + 550, { stage: 3 });
+  assert.equal(interactedGrav.ok, true);
+  assert.equal(interactedGrav.buff?.id, "power-training");
+
+  const snapP2 = store.getCareSnapshot("p2", t0 + 600);
+  assert.equal(snapP2.summary.xpMultiplier, Math.round(1.05 * 1.1 * 100) / 100);
+  assert.ok(snapP2.gearCooldowns["brick-stand"] > t0 + 600);
+  assert.ok(snapP2.gearCooldowns["gravity-chamber"] > t0 + 600);
+
+  const col = store.getCollection();
+  assert.equal(col.gear.length, 5);
+  assert.equal(col.chips, undefined);
+  for (const g of col.gear) {
+    assert.ok(g.sprite && g.sprite.startsWith("/props/"));
+  }
   store.close();
 });
 

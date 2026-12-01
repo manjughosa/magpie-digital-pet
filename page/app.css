@@ -1805,6 +1805,170 @@ ul {
   grid-column: 1 / -1;
 }
 
+#expedition .btn-row [data-command="pet-expedition-start"].is-counter-match:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ok) 60%, var(--line));
+  background: color-mix(in srgb, var(--ok) 11%, var(--card-2));
+}
+
+.exp-forecast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 8px;
+}
+
+.exp-forecast-title {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.exp-zone-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg-secondary);
+}
+
+.exp-zone-chip.is-matched {
+  border-color: color-mix(in srgb, var(--ok) 58%, transparent);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.exp-zone-chip.is-baby {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.exp-log {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exp-log-head {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--fg-secondary);
+}
+
+.exp-log-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+}
+
+.exp-log-card.is-wild {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+
+.exp-log-card.is-rare {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: color-mix(in srgb, #f59e0b 7%, var(--card-2));
+}
+
+.exp-wild-avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 2px;
+}
+
+.exp-log-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.exp-log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.exp-log-zone {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.exp-rarity-pill,
+.exp-aff-pill,
+.exp-reward-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg-secondary);
+}
+
+.exp-rarity-pill.is-rare {
+  border-color: rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  font-weight: 600;
+}
+
+html.theme-dark .exp-rarity-pill.is-rare {
+  color: #fcd34d;
+}
+
+.exp-rarity-pill.is-wild {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.exp-aff-pill.is-counter {
+  border-color: color-mix(in srgb, var(--ok) 50%, transparent);
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.exp-log-note {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--fg-secondary);
+}
+
+.exp-log-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.exp-reward-chip.is-buff {
+  border-color: color-mix(in srgb, var(--ok) 52%, transparent);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  color: var(--ok);
+  font-weight: 600;
+}
+
 .goal-list {
   display: grid;
   grid-template-columns: 1fr;
@@ -2168,6 +2332,8 @@ li.gen .r {
 #events,
 #gens,
 .deco-grid,
+.gear-panel,
+.ach-wall,
 #panel-actions .action-grid {
   flex: 1;
   min-height: 0;
@@ -3466,6 +3632,129 @@ html.theme-dark .dex-chip.is-exp-run {
 .deco-grid button.is-owned .deco-pill {
   background: rgba(34, 96, 62, 0.85);
   border-color: rgba(154, 232, 188, 0.45);
+}
+
+.gear-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 8px;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.gear-panel[hidden] {
+  display: none;
+}
+
+.gear-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg-secondary);
+  margin-top: 2px;
+}
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.gear-card {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px;
+  background: var(--card-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gear-card.is-placed {
+  border-color: color-mix(in srgb, var(--ok) 62%, var(--line));
+  background: color-mix(in srgb, var(--ok) 8%, var(--card-2));
+}
+
+.gear-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.gear-thumb {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 4px;
+}
+
+.gear-card-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gear-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gear-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gear-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+
+.gear-badge.is-placed {
+  border-color: color-mix(in srgb, var(--ok) 54%, transparent);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.gear-badge.is-owned {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+
+.gear-desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--fg-secondary);
+}
+
+.gear-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.gear-actions button {
+  padding: 5px 9px;
+  font-size: 11.5px;
+  border-radius: 7px;
 }
 
 .deco-caption {

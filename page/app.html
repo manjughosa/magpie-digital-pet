@@ -215,14 +215,16 @@
           </div>
 
           <section id="expedition" aria-label="探险">
-            <h2>探险</h2>
+            <h2>数码世界探险</h2>
             <p class="small" id="expedition-status">还没有进行中的探险。</p>
+            <div class="exp-forecast" id="expedition-forecast"></div>
             <div class="btn-row">
-              <button type="button" data-command="pet-expedition-start" data-args="patrol">短巡逻 · 5 分钟</button>
-              <button type="button" data-command="pet-expedition-start" data-args="field">数据原野 · 15 分钟</button>
-              <button type="button" data-command="pet-expedition-start" data-args="night">深夜远征 · 30 分钟</button>
+              <button type="button" data-command="pet-expedition-start" data-args="patrol">创始村外围 · 5 分钟</button>
+              <button type="button" data-command="pet-expedition-start" data-args="field">齿轮草原 · 15 分钟</button>
+              <button type="button" data-command="pet-expedition-start" data-args="night">黑暗区域边缘 · 30 分钟</button>
               <button type="button" data-command="pet-expedition-claim" class="primary" id="btn-claim" hidden>领取探险奖励</button>
             </div>
+            <div class="exp-log" id="expedition-log" hidden></div>
           </section>
 
           <section id="daily-goals" aria-label="每日目标">
@@ -289,6 +291,7 @@
           <button type="button" data-command="pet-decoration-equip" data-args="void">星海尽头 · 400 碎片</button>
           <button type="button" data-command="pet-decoration-equip" data-args="castle">丑皇暗堡 · 520 碎片</button>
         </div>
+        <div id="gear-panel" class="gear-panel" hidden></div>
         <div id="achievement-wall" class="ach-wall" hidden></div>
       </section>
       <section class="tab-panel" id="panel-actions" role="tabpanel" hidden aria-label="动作展示">

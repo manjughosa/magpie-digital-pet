@@ -572,6 +572,9 @@ await test("expedition commands validate kind, single active expedition and doub
   assert.equal(claim.status, 200);
   assert.equal(claim.json.state.expedition, null);
   assert.ok(claim.json.state.collection.fragments >= 3);
+  assert.ok(claim.json.reward?.zone?.name, "claim must return Digital World zone info");
+  assert.ok(claim.json.state.expeditionForecast?.zones?.patrol?.threatAttribute, "state must include daily expeditionForecast");
+  assert.equal(claim.json.state.expeditionLogs.length >= 1, true, "state must record expeditionLogs");
 
   const duplicate = await httpJson(serverA.port, "/api/command", {
     method: "POST",
@@ -1339,6 +1342,55 @@ await test("focus streak & achievement claim API contract", async () => {
   });
   assert.equal(badClaim.status, 400);
   assert.equal(badClaim.json.reason, "unknown-achievement");
+});
+
+await test("digivice gear commands validate 5 facilities, reject removed chip commands, and mutate state", async () => {
+  await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-pin", args: "1-001" },
+  });
+  await withRawDb(dbD, (db) => {
+    db.run(
+      "INSERT INTO magpie_pet_inventory (item_id, kind, quantity, equipped) VALUES ('fragments', 'currency', 600, 0) ON CONFLICT(item_id) DO UPDATE SET quantity = 600",
+    );
+  });
+
+  const before = await httpJson(serverD.port, "/api/state");
+  assert.equal(before.json.collection.gear.length, 5);
+  assert.equal(before.json.collection.chips, undefined);
+
+  const buyGear = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-gear-toggle", args: "training-bag" },
+  });
+  assert.equal(buyGear.status, 200);
+  assert.equal(buyGear.json.state.collection.gear.find((g) => g.id === "training-bag")?.placed, true);
+
+  const interact = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-gear-interact", args: "training-bag" },
+  });
+  assert.equal(interact.status, 200);
+  assert.ok(interact.json.state.care.gearCooldowns["training-bag"] > Date.now());
+
+  const buyMonument = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-gear-toggle", args: "digi-monument" },
+  });
+  assert.equal(buyMonument.status, 200);
+  const useMonument = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-gear-interact", args: "digi-monument" },
+  });
+  assert.equal(useMonument.status, 200);
+  assert.ok(useMonument.json.state.care.activeBuffs.some((b) => b.id === "ancient-resonance"));
+
+  const removedChip = await httpJson(serverD.port, "/api/command", {
+    method: "POST",
+    body: { name: "pet-chip-buy", args: "overclock-chip" },
+  });
+  assert.equal(removedChip.status, 400);
+  assert.equal(removedChip.json.reason, "unknown-command");
 });
 
 await serverD.close();

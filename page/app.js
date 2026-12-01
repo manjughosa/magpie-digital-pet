@@ -107,7 +107,7 @@ let tick = 0;
 let lastState = null;
 let override = null; // { names: string[], until: number }
 
-const EXPEDITION_LABELS = { patrol: "短巡逻", field: "数据原野", night: "深夜远征" };
+const EXPEDITION_LABELS = { patrol: "创始村外围", field: "齿轮草原", night: "黑暗区域边缘" };
 const EXPEDITION_META = {
   patrol: "5 分钟 · +4 碎片 +4 亲密",
   field: "15 分钟 · +10 碎片 +5 亲密",
@@ -210,6 +210,7 @@ const ACTION_FRAMES = {
   "pet-pet-egg": ["walk_2", "walk_1"],
   "pet-battle": ["attack", "happy", "walk_1"],
   "pet-pet": ["happy", "walk_1"],
+  "pet-gear-interact": ["train", "attack", "happy"],
 };
 const ACTION_EFFECTS = {
   "pet-feed-snack": { color: "#f59e0b", shape: "crumb" },
@@ -219,6 +220,7 @@ const ACTION_EFFECTS = {
   "pet-pet-egg": { color: "#fb7185", shape: "heart" },
   "pet-battle": { color: "#f87171", shape: "star" },
   "pet-pet": { color: "#fb7185", shape: "heart" },
+  "pet-gear-interact": { color: "#f97316", shape: "star" },
   "pet-expedition-claim": { color: "#facc15", shape: "star" },
   "pet-achievement-claim": { color: "#facc15", shape: "star" },
 };
@@ -256,7 +258,129 @@ const petActor = {
   lastFedTokens: null,
   lastEngineGauge: null,
   clickRing: null,
+  targetGearId: null,
+  gearAction: null,
 };
+
+const HABITAT_GEAR_LAYOUT = {
+  "training-bag": { xFrac: 0.14, yFrac: 0.42, heightFactor: 1.12 },
+  "brick-stand": { xFrac: 0.86, yFrac: 0.40, heightFactor: 1.08 },
+  "charge-dock": { xFrac: 0.26, yFrac: 0.10, heightFactor: 1.15 },
+  "gravity-chamber": { xFrac: 0.74, yFrac: 0.12, heightFactor: 1.16 },
+  "digi-monument": { xFrac: 0.50, yFrac: 0.46, heightFactor: 1.26 },
+};
+
+function gearRenderBox(g) {
+  const basePetH = Math.max(192, activePetMetrics(lastState).h);
+  const depthScale = 1 - Math.max(0, g.yFrac) * 0.14;
+  const fsZoom = isHabitatFullscreen() ? 1.25 : 1;
+  const rawH = Math.round(basePetH * (g.heightFactor || 1.12) * depthScale * fsZoom);
+  const maxFitH = g.y > 0 ? Math.max(Math.round(basePetH * depthScale * fsZoom), g.y - 6) : rawH;
+  const drawH = Math.min(rawH, maxFitH);
+  const spriteUrl = g.sprite || `/props/${g.id}.png`;
+  const img = pngImage(spriteUrl);
+  const ratio = img && img.naturalHeight > 0 ? img.naturalWidth / img.naturalHeight : 0.92;
+  const drawW = Math.round(drawH * ratio);
+  return { img, drawW, drawH };
+}
+
+function placedHabitatGears(s) {
+  const gears = Array.isArray(s?.collection?.gear) ? s.collection.gear : [];
+  const span = depthFloorSpan();
+  const list = [];
+  for (const g of gears) {
+    if (!g?.placed) continue;
+    const slot = HABITAT_GEAR_LAYOUT[g.id];
+    if (!slot) continue;
+    const sprite = g.sprite || `/props/${g.id}.png`;
+    const y = GROUND_Y - Math.round(slot.yFrac * span);
+    const { drawW } = gearRenderBox({ ...g, sprite, yFrac: slot.yFrac, heightFactor: slot.heightFactor, y });
+    const padX = Math.min(Math.round(CW * 0.25), Math.round(drawW * 0.44));
+    const x = Math.max(padX, Math.min(CW - padX, Math.round(CW * slot.xFrac)));
+    list.push({
+      ...g,
+      sprite,
+      x,
+      y,
+      yFrac: slot.yFrac,
+      heightFactor: slot.heightFactor,
+    });
+  }
+  return list;
+}
+
+function findPlacedGearAt(p, s) {
+  const gears = placedHabitatGears(s).sort((a, b) => b.y - a.y);
+  for (const g of gears) {
+    const { drawW, drawH } = gearRenderBox(g);
+    if (Math.abs(p.x - g.x) <= drawW * 0.55 && p.y >= g.y - drawH - 8 && p.y <= g.y + 10) {
+      return g;
+    }
+  }
+  return null;
+}
+
+function drawHabitatGear(g, nowMs) {
+  const active = petActor.gearAction && petActor.gearAction.id === g.id && nowMs < petActor.gearAction.until;
+  const { img, drawW, drawH } = gearRenderBox(g);
+  const x = Math.round(g.x);
+  const y = Math.round(g.y);
+  ctx.save();
+  // Ground contact shadow
+  ctx.fillStyle = "rgba(18, 12, 8, 0.28)";
+  ctx.beginPath();
+  ctx.ellipse(x, y + 3, drawW * 0.44, Math.max(8, Math.round(drawH * 0.045)), 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Subtle ambient/active aura glow for energy & monument props
+  if (active || g.id === "charge-dock" || g.id === "digi-monument") {
+    const glowRgb =
+      g.id === "charge-dock"
+        ? "56, 189, 248"
+        : g.id === "digi-monument"
+          ? "250, 204, 21"
+          : "249, 115, 22";
+    const alpha = active ? 0.28 + 0.12 * Math.sin(nowMs * 0.015) : 0.1 + 0.05 * Math.sin(nowMs * 0.004);
+    const grad = ctx.createRadialGradient(x, y - drawH * 0.48, 8, x, y - drawH * 0.48, drawW * 0.72);
+    grad.addColorStop(0, `rgba(${glowRgb}, ${alpha})`);
+    grad.addColorStop(1, `rgba(${glowRgb}, 0)`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y - drawH * 0.48, drawW * 0.72, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  let dx = 0;
+  let dy = 0;
+  if (active) {
+    if (g.id === "training-bag" || g.id === "brick-stand" || g.id === "gravity-chamber") {
+      dx = Math.round(Math.sin(nowMs * 0.032) * 3);
+    } else {
+      dy = Math.round(Math.sin(nowMs * 0.008) * 2);
+    }
+  } else if (g.id === "digi-monument" || g.id === "charge-dock") {
+    dy = Math.round(Math.sin(nowMs * 0.003) * 1.2);
+  }
+
+  if (img) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, x - Math.round(drawW / 2) + dx, y - drawH + dy, drawW, drawH);
+  } else {
+    ctx.fillStyle = "rgba(100, 116, 139, 0.32)";
+    ctx.fillRect(x - Math.round(drawW / 2), y - drawH, drawW, drawH);
+  }
+
+  if (active) {
+    drawDiamondGlint(
+      x + Math.round(Math.cos(nowMs * 0.009) * drawW * 0.35),
+      y - drawH + Math.round(drawH * 0.14),
+      5,
+      g.id === "charge-dock" ? "#7dd3fc" : "#fde047",
+      "#ffffff",
+    );
+  }
+  ctx.restore();
+}
 
 const petFootY = () => GROUND_Y - Math.round(petActor.yFrac * depthFloorSpan());
 const petDepthScale = () => 1 - Math.max(0, petActor.yFrac) * 0.16;
@@ -953,6 +1077,8 @@ function updatePetActor(s, dt, now) {
     petActor.targetYFrac = 0.14;
     petActor.mode = "idle";
     petActor.modeUntil = now + 1800;
+    petActor.targetGearId = null;
+    petActor.gearAction = null;
     petActor.lastFeedCount = feedCount;
     petActor.lastFedTokens = fedTokens;
     petActor.lastEngineGauge = engineGauge;
@@ -995,24 +1121,67 @@ function updatePetActor(s, dt, now) {
     now >= inter.spinUntil &&
     now >= inter.dizzyUntil;
 
+  if (petActor.gearAction) {
+    if (now >= petActor.gearAction.until || !canRoam) {
+      petActor.gearAction = null;
+    } else if (now - (petActor.gearAction.lastFxAt ?? 0) >= 580) {
+      petActor.gearAction.lastFxAt = now;
+      const g = placedHabitatGears(s).find((item) => item.id === petActor.gearAction.id);
+      if (g) {
+        const { drawH } = gearRenderBox(g);
+        if (g.id === "charge-dock") {
+          spawnFx(g.x, g.y - Math.round(drawH * 0.50), "#38bdf8", "star", 4);
+        } else if (g.id === "digi-monument") {
+          spawnFx(g.x, g.y - Math.round(drawH * 0.64), "#facc15", "star", 4);
+        } else {
+          spawnFx(g.x, g.y - Math.round(drawH * 0.56), "#f97316", "star", 5);
+        }
+      }
+    }
+  }
+
   if (stage === 0) {
     petActor.mode = "idle";
+    petActor.targetGearId = null;
     petActor.x += (CW / 2 - petActor.x) * Math.min(1, dt * 4);
     petActor.yFrac += (0.08 - petActor.yFrac) * Math.min(1, dt * 4);
   } else if (!canRoam) {
     petActor.mode = "idle";
+    petActor.targetGearId = null;
+  } else if (petActor.gearAction && now < petActor.gearAction.until) {
+    petActor.mode = "idle";
   } else if (petActor.mode === "idle") {
     if (now >= petActor.modeUntil) {
-      const minDist = Math.min(70, (max - min) * 0.35);
-      let nextX = min + Math.random() * (max - min);
-      if (Math.abs(nextX - petActor.x) < minDist) {
-        nextX = petActor.x > CW / 2 ? min + Math.random() * 40 : max - Math.random() * 40;
+      const gears = placedHabitatGears(s);
+      const lowEnergy = care && care.energy < 50;
+      const dock = gears.find((g) => g.id === "charge-dock");
+      const wantGear = gears.length > 0 && Math.random() < (lowEnergy && dock ? 0.55 : 0.32);
+      if (wantGear) {
+        const picked = lowEnergy && dock && Math.random() < 0.7
+          ? dock
+          : gears[Math.floor(Math.random() * gears.length)];
+        const { drawW } = gearRenderBox(picked);
+        const offsetMag = Math.min(92, Math.round(drawW * 0.42 + 24));
+        const sideOffset = picked.x < CW / 2 ? offsetMag : -offsetMag;
+        petActor.targetX = Math.max(min, Math.min(max, picked.x + sideOffset));
+        petActor.targetYFrac = picked.yFrac;
+        petActor.targetGearId = picked.id;
+        petActor.speed = (34 + Math.random() * 12) * (isSlow ? 0.55 : 1);
+        petActor.facing = petActor.targetX > petActor.x ? 1 : -1;
+        petActor.mode = "walk";
+      } else {
+        petActor.targetGearId = null;
+        const minDist = Math.min(70, (max - min) * 0.35);
+        let nextX = min + Math.random() * (max - min);
+        if (Math.abs(nextX - petActor.x) < minDist) {
+          nextX = petActor.x > CW / 2 ? min + Math.random() * 40 : max - Math.random() * 40;
+        }
+        petActor.targetX = Math.max(min, Math.min(max, nextX));
+        petActor.targetYFrac = Math.random() * 0.52;
+        petActor.speed = (32 + Math.random() * 14) * (isSlow ? 0.55 : 1);
+        petActor.facing = petActor.targetX > petActor.x ? 1 : -1;
+        petActor.mode = "walk";
       }
-      petActor.targetX = Math.max(min, Math.min(max, nextX));
-      petActor.targetYFrac = Math.random() * 0.52;
-      petActor.speed = (32 + Math.random() * 14) * (isSlow ? 0.55 : 1);
-      petActor.facing = petActor.targetX > petActor.x ? 1 : -1;
-      petActor.mode = "walk";
     }
   } else if (petActor.mode === "walk") {
     const diff = petActor.targetX - petActor.x;
@@ -1022,8 +1191,29 @@ function updatePetActor(s, dt, now) {
       petActor.x = petActor.targetX;
       petActor.yFrac = petActor.targetYFrac;
       petActor.mode = "idle";
-      petActor.modeUntil = now + 2200 + Math.random() * 3400;
-      if (Math.random() < 0.35) petActor.facing = -petActor.facing;
+      if (petActor.targetGearId) {
+        const gId = petActor.targetGearId;
+        petActor.targetGearId = null;
+        const gObj = placedHabitatGears(s).find((g) => g.id === gId);
+        if (gObj) {
+          petActor.facing = gObj.x > petActor.x ? 1 : -1;
+          petActor.gearAction = { id: gId, until: now + 2400, lastFxAt: 0 };
+          petActor.modeUntil = now + 2600;
+          const gearMsgMap = {
+            "training-bag": "看招！重型沙袋连续特训！",
+            "brick-stand": "喝！一记手刀极限劈砖！",
+            "charge-dock": "接入数码充能塔补充能量…",
+            "gravity-chamber": "顶着高倍重力咬牙加练！",
+            "digi-monument": "与古代进化石碑共鸣中…✨",
+          };
+          showPetBubble(gearMsgMap[gId] || "特训中！", 2200);
+        } else {
+          petActor.modeUntil = now + 2200 + Math.random() * 3400;
+        }
+      } else {
+        petActor.modeUntil = now + 2200 + Math.random() * 3400;
+        if (Math.random() < 0.35) petActor.facing = -petActor.facing;
+      }
     } else {
       petActor.facing = diff > 0 ? 1 : -1;
       petActor.x += Math.sign(diff) * step;
@@ -2424,13 +2614,15 @@ function renderScene(nowMs = Date.now()) {
     }
     drawExpeditionCamp(s, nowMs);
   } else {
-    // 按脚底 Y 坐标从后往前（小 Y 先画、大 Y 后画）混排主宠与多道纵深客串宠
+    // 按脚底 Y 坐标从后往前（小 Y 先画、大 Y 后画）混排主宠、放置的暴龙机设施与多道纵深客串宠
     const renderOrder = [
       ...visitors.map((v) => ({ kind: "visitor", y: visitorFootY(v), v })),
+      ...placedHabitatGears(s).map((g) => ({ kind: "gear", y: g.y, g })),
       { kind: "main", y: footY },
     ].sort((a, b) => a.y - b.y);
     for (const entry of renderOrder) {
       if (entry.kind === "visitor") drawSingleVisitor(entry.v, nowMs);
+      else if (entry.kind === "gear") drawHabitatGear(entry.g, nowMs);
       else {
         drawMainPet();
         drawPetStatusAura(s, petX + dx, footY, petW, petH, nowMs);
@@ -2516,12 +2708,25 @@ const PNG_ACTION_FRAMES = {
   "pet-pet": [2, 0],          // 开心
   "pet-pet-egg": [1, 0],      // 蛋只有 IDLE/HATCH，轻轻晃一下
   "pet-battle": [6, 7],       // 攻击
+  "pet-gear-interact": [4, 5, 6, 7],
   "digital-pet-spawn": [2, 0],
 };
 
 function pickPngFrame(state, tick, count) {
   if (override && Date.now() < override.until) {
     const frames = PNG_ACTION_FRAMES[override.name] ?? [0, 1];
+    return frames[tick % frames.length] % count;
+  }
+  if (petActor.gearAction && Date.now() < petActor.gearAction.until) {
+    const gId = petActor.gearAction.id;
+    const frames =
+      gId === "charge-dock"
+        ? [11, 12]
+        : gId === "digi-monument"
+          ? [2, 0]
+          : gId === "brick-stand"
+            ? [6, 7]
+            : [4, 5, 6, 7];
     return frames[tick % frames.length] % count;
   }
   // 鼠标交互帧：拖拽 / 点击跳跃 / 悬停都是开心
@@ -2656,6 +2861,12 @@ canvas.addEventListener("pointerdown", (e) => {
       }
       return;
     }
+    const gearHit = expSt !== "running" ? findPlacedGearAt(p, lastState) : null;
+    if (gearHit) {
+      petActor.gearAction = { id: gearHit.id, until: now + 2400, lastFxAt: 0 };
+      command("pet-gear-interact", gearHit.id);
+      return;
+    }
     const stage = lastState?.partner?.node?.stage ?? 0;
     const span = depthFloorSpan();
     if (p.y >= GROUND_Y - span - 90 && stage > 0 && motionOK()) {
@@ -2687,8 +2898,9 @@ canvas.addEventListener("pointermove", (e) => {
   const overCamp = expSt === "running" && inExpeditionCamp(p);
   const over = expSt !== "running" && inPet(p);
   const overVisitor = !over && !!findVisitorAt(p);
+  const overGear = !over && !overVisitor && expSt !== "running" && !!findPlacedGearAt(p, lastState);
   inter.hover = over;
-  canvas.style.cursor = inter.dragging ? "grabbing" : overChest || overCamp || over || overVisitor ? "pointer" : "";
+  canvas.style.cursor = inter.dragging ? "grabbing" : overChest || overCamp || over || overVisitor || overGear ? "pointer" : "";
   if (inter.downAt) {
     // 拖拽：支持全屏横向与纵深拖拽，松手后落在新位置
     const dx = p.x - inter.downX;
@@ -2992,8 +3204,9 @@ function paintCareBars(s) {
     const xp = document.createElement("span");
     xp.className = `status-pill is-xp${xpMult > 1 ? " is-buff" : " is-debuff"}`;
     xp.textContent = `经验 ×${xpMult.toFixed(2).replace(/0$/, "")}`;
+    const buffNames = (s.care?.activeBuffs || []).map((b) => b.label).filter(Boolean);
     xp.dataset.tip = xpMult > 1
-      ? "元气满满：当前吸收 token 经验效率提升！"
+      ? (buffNames.length ? `增益生效中（${buffNames.join(" / ")}）：吸收 token 经验效率提升！` : "元气满满：当前吸收 token 经验效率提升！")
       : "状态欠佳：当前吸收 token 经验效率下降，照顾好即可恢复。";
     strip.append(xp);
   }
@@ -3058,10 +3271,19 @@ function paintDaily(s) {
 
 let collectionSubTab = "scenes";
 let achPaintKey = "";
+let gearPaintKey = "";
 
 function setCollectionSubTab(nextTab) {
-  collectionSubTab = nextTab === "achievements" ? "achievements" : "scenes";
+  collectionSubTab =
+    nextTab === "achievements" ? "achievements" : nextTab === "gear" ? "gear" : "scenes";
   achPaintKey = "";
+  gearPaintKey = "";
+  const decoGrid = $("deco-grid");
+  const gearPanel = $("gear-panel");
+  const achWall = $("achievement-wall");
+  if (decoGrid) decoGrid.hidden = collectionSubTab !== "scenes";
+  if (gearPanel) gearPanel.hidden = collectionSubTab !== "gear";
+  if (achWall) achWall.hidden = collectionSubTab !== "achievements";
   if (lastState) paintCollection(lastState);
 }
 
@@ -3106,28 +3328,51 @@ function paintCollection(s) {
 
   const subtabsEl = $("collection-subtabs");
   if (subtabsEl) {
-    const mkSub = (id, label, dot) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `collection-subtab${collectionSubTab === id ? " is-on" : ""}`;
-      b.textContent = label;
+    const specs = [
+      ["scenes", "场景 · 15", false],
+      ["gear", "暴龙机特训 · 5", false],
+      ["achievements", `勋章墙 · ${got}/${total}`, unclaimed > 0],
+    ];
+    if (subtabsEl.dataset.ready !== "1") {
+      const nodes = specs.map(([id, label]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "collection-subtab";
+        b.dataset.subtab = id;
+        const lbl = document.createElement("span");
+        lbl.className = "collection-subtab-label";
+        lbl.textContent = label;
+        b.append(lbl);
+        b.addEventListener("click", () => setCollectionSubTab(id));
+        return b;
+      });
+      subtabsEl.replaceChildren(...nodes);
+      subtabsEl.dataset.ready = "1";
+    }
+    for (const [id, label, dot] of specs) {
+      const btn = subtabsEl.querySelector(`[data-subtab="${id}"]`);
+      if (!btn) continue;
+      btn.classList.toggle("is-on", collectionSubTab === id);
+      const lbl = btn.querySelector(".collection-subtab-label");
+      if (lbl) lbl.textContent = label;
+      let dotEl = btn.querySelector(".collection-subtab-dot");
       if (dot) {
-        const d = document.createElement("span");
-        d.className = "collection-subtab-dot";
-        b.append(d);
+        if (!dotEl) {
+          dotEl = document.createElement("span");
+          dotEl.className = "collection-subtab-dot";
+          btn.append(dotEl);
+        }
+      } else if (dotEl) {
+        dotEl.remove();
       }
-      b.addEventListener("click", () => setCollectionSubTab(id));
-      return b;
-    };
-    subtabsEl.replaceChildren(
-      mkSub("scenes", "场景 · 15", false),
-      mkSub("achievements", `勋章墙 · ${got}/${total}`, unclaimed > 0),
-    );
+    }
   }
 
   const decoGrid = $("deco-grid");
+  const gearPanel = $("gear-panel");
   const achWall = $("achievement-wall");
   if (decoGrid) decoGrid.hidden = collectionSubTab !== "scenes";
+  if (gearPanel) gearPanel.hidden = collectionSubTab !== "gear";
   if (achWall) achWall.hidden = collectionSubTab !== "achievements";
 
   const equipped = c?.equippedTheme || "";
@@ -3151,6 +3396,109 @@ function paintCollection(s) {
 
     btn.replaceChildren(pill, caption);
   });
+
+  if (gearPanel && collectionSubTab === "gear") {
+    const gears = Array.isArray(c?.gear) ? c.gear : [];
+    const partner = s.ok ? s.partner : null;
+    const previewOnly = Boolean(partner?.displayingOther && !partner?.viewPartnerId);
+    const expRunning = s.ok && s.expedition?.status === "running";
+    const fragments = c?.fragments ?? 0;
+    const gearCooldowns = s.ok ? s.care?.gearCooldowns || {} : {};
+    const now = Date.now();
+    const nextGearKey = JSON.stringify([
+      fragments,
+      previewOnly,
+      expRunning,
+      Boolean(partner),
+      gears.map((g) => [g.id, g.owned, g.placed, (gearCooldowns[g.id] ?? 0) > now]),
+    ]);
+    if (nextGearKey !== gearPaintKey) {
+      gearPaintKey = nextGearKey;
+      gearPanel.replaceChildren();
+
+      const sec1Title = document.createElement("div");
+      sec1Title.className = "gear-section-title";
+      sec1Title.textContent = "暴龙机特训设施（永久解锁 · 可摆入 2.5D 栖息地并点击特训）";
+      gearPanel.append(sec1Title);
+
+      const gearGrid = document.createElement("div");
+      gearGrid.className = "gear-grid";
+      for (const g of gears) {
+        const card = document.createElement("div");
+        card.className = `gear-card${g.placed ? " is-placed" : g.owned ? " is-owned" : ""}`;
+
+        const top = document.createElement("div");
+        top.className = "gear-card-top";
+
+        const thumb = document.createElement("img");
+        thumb.className = "gear-thumb";
+        thumb.src = g.sprite || `/props/${g.id}.png`;
+        thumb.alt = g.name;
+
+        const info = document.createElement("div");
+        info.className = "gear-card-info";
+
+        const head = document.createElement("div");
+        head.className = "gear-card-head";
+        const nameEl = document.createElement("span");
+        nameEl.className = "gear-name";
+        nameEl.textContent = g.name;
+        const badge = document.createElement("span");
+        badge.className = `gear-badge${g.placed ? " is-placed" : g.owned ? " is-owned" : ""}`;
+        badge.textContent = g.placed ? "已摆放" : g.owned ? "已拥有" : `${g.price} 碎片`;
+        head.append(nameEl, badge);
+
+        const desc = document.createElement("div");
+        desc.className = "gear-desc";
+        desc.textContent = g.desc;
+
+        info.append(head, desc);
+        top.append(thumb, info);
+
+        const actions = document.createElement("div");
+        actions.className = "gear-actions";
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.textContent = g.owned ? (g.placed ? "收起" : "摆入栖息地") : `解锁并摆放 · ${g.price} 碎片`;
+        toggleBtn.disabled = !g.owned && fragments < g.price;
+        toggleBtn.addEventListener("click", () => command("pet-gear-toggle", g.id));
+        actions.append(toggleBtn);
+
+        if (g.placed) {
+          const interactBtn = document.createElement("button");
+          interactBtn.type = "button";
+          interactBtn.className = "gear-use-btn";
+          interactBtn.dataset.gearId = g.id;
+          const cdUntil = gearCooldowns[g.id] ?? 0;
+          if (!partner || previewOnly || expRunning || cdUntil > now) {
+            interactBtn.disabled = true;
+          }
+          interactBtn.textContent =
+            cdUntil > now
+              ? `冷却 ${fmtDuration(cdUntil - now)}`
+              : expRunning
+                ? "探险中"
+                : previewOnly
+                  ? "仅预览"
+                  : g.id === "charge-dock"
+                    ? "立即充能"
+                    : g.id === "digi-monument"
+                      ? "参悟石碑"
+                      : "手动特训";
+          interactBtn.addEventListener("click", () => {
+            petActor.gearAction = { id: g.id, until: Date.now() + 2400, lastFxAt: 0 };
+            command("pet-gear-interact", g.id);
+          });
+          actions.append(interactBtn);
+        }
+
+        card.append(top, actions);
+        gearGrid.append(card);
+      }
+      gearPanel.append(gearGrid);
+    }
+  }
 
   if (achWall && collectionSubTab === "achievements") {
     const nextKey = JSON.stringify(achList.map((a) => [a.id, a.current, a.unlocked, a.claimed]));
@@ -4240,14 +4588,118 @@ function paintExpedition(s) {
   const el = $("expedition-status");
   const exp = s.ok ? s.expedition : null;
   if (!exp) {
-    el.textContent = "还没有进行中的探险。派它出去巡逻能带回数据碎片。";
-    return;
-  }
-  const left = exp.endsAt - Date.now();
-  if (left > 0) {
-    el.textContent = `「${EXPEDITION_LABELS[exp.kind] || exp.kind}」进行中，剩余 ${fmtDuration(left)}。`;
+    el.textContent = "还没有进行中的探险。按今日区域属性派兵，可触发克制加成与野生遭遇！";
   } else {
-    el.textContent = `「${EXPEDITION_LABELS[exp.kind] || exp.kind}」已完成，快领取奖励！`;
+    const left = exp.endsAt - Date.now();
+    const zName = s.expeditionForecast?.zones?.[exp.kind]?.name || EXPEDITION_LABELS[exp.kind] || exp.kind;
+    if (left > 0) {
+      el.textContent = `「${zName}」探险中，剩余 ${fmtDuration(left)}。`;
+    } else {
+      el.textContent = `「${zName}」探险完成，快查看战报并领取奖励！`;
+    }
+  }
+
+  const forecastHost = $("expedition-forecast");
+  if (forecastHost) {
+    forecastHost.replaceChildren();
+    const zones = s.ok ? s.expeditionForecast?.zones : null;
+    if (zones) {
+      const head = document.createElement("span");
+      head.className = "exp-forecast-title";
+      head.textContent = "今日数码区域波动：";
+      forecastHost.append(head);
+      for (const kind of ["patrol", "field", "night"]) {
+        const z = zones[kind];
+        if (!z) continue;
+        const chip = document.createElement("span");
+        const matched = Boolean(z.affinity?.matched);
+        const baby = z.affinity?.kind === "baby-curiosity";
+        chip.className = `exp-zone-chip${matched ? " is-matched" : baby ? " is-baby" : ""}`;
+        const tagText = matched ? `克制 +25%` : baby ? `幼年+1亲密` : `${z.bonusLabel}克制`;
+        chip.textContent = `${z.name} · ${z.threatLabel}异常（${tagText}）`;
+        chip.dataset.tip = z.affinity?.summary || `${z.areaDesc}；派${z.bonusLabel}属性可触发克制加成`;
+        forecastHost.append(chip);
+      }
+    }
+  }
+
+  const logHost = $("expedition-log");
+  if (logHost) {
+    const logs = s.ok && Array.isArray(s.expeditionLogs) ? s.expeditionLogs : [];
+    logHost.replaceChildren();
+    if (logs.length === 0) {
+      logHost.hidden = true;
+    } else {
+      logHost.hidden = false;
+      const title = document.createElement("div");
+      title.className = "exp-log-head";
+      title.textContent = "最近探险战报";
+      logHost.append(title);
+      for (const entry of logs.slice(0, 4)) {
+        const card = document.createElement("div");
+        card.className = `exp-log-card${entry.encounterRarity === "rare" ? " is-rare" : entry.encounterRarity === "wild" ? " is-wild" : ""}`;
+
+        if (entry.wildSpriteDir) {
+          const av = document.createElement("img");
+          av.className = "exp-wild-avatar";
+          av.alt = entry.wildNameEn || "野生数码兽";
+          av.src = `/sprites/${encodeURIComponent(entry.wildSpriteDir)}/0.png`;
+          av.addEventListener("error", () => {
+            av.hidden = true;
+          }, { once: true });
+          card.append(av);
+        }
+
+        const body = document.createElement("div");
+        body.className = "exp-log-body";
+
+        const meta = document.createElement("div");
+        meta.className = "exp-log-meta";
+        const zTag = document.createElement("span");
+        zTag.className = "exp-log-zone";
+        zTag.textContent = entry.zoneName || EXPEDITION_LABELS[entry.kind] || entry.kind;
+        meta.append(zTag);
+
+        if (entry.encounterTitle) {
+          const rTag = document.createElement("span");
+          const rarityClass = entry.encounterRarity === "rare" ? "is-rare" : entry.encounterRarity === "wild" ? "is-wild" : "is-common";
+          const rarityText = entry.encounterRarity === "rare" ? "稀有奇遇" : entry.encounterRarity === "wild" ? "野生遭遇" : "巡逻见闻";
+          rTag.className = `exp-rarity-pill ${rarityClass}`;
+          rTag.textContent = `${rarityText} · ${entry.encounterTitle}`;
+          meta.append(rTag);
+        }
+        if (entry.affinityLabel) {
+          const aTag = document.createElement("span");
+          aTag.className = `exp-aff-pill${entry.affinityKind === "counter" ? " is-counter" : ""}`;
+          aTag.textContent = entry.affinityLabel;
+          meta.append(aTag);
+        }
+
+        const story = document.createElement("div");
+        story.className = "exp-log-note";
+        story.textContent = entry.note || "";
+
+        const rewards = document.createElement("div");
+        rewards.className = "exp-log-rewards";
+        const fChip = document.createElement("span");
+        fChip.className = "exp-reward-chip";
+        fChip.textContent = `+${entry.fragments ?? 0} 碎片`;
+        const bChip = document.createElement("span");
+        bChip.className = "exp-reward-chip";
+        bChip.textContent = `+${entry.bond ?? 0} 亲密`;
+        rewards.append(fChip, bChip);
+        if (entry.buffLabel) {
+          const bufChip = document.createElement("span");
+          bufChip.className = "exp-reward-chip is-buff";
+          bufChip.textContent = `Buff · ${entry.buffLabel}`;
+          rewards.append(bufChip);
+        }
+
+        body.append(meta, story, rewards);
+        card.append(body);
+        logHost.append(card);
+      }
+    }
   }
 }
 
@@ -4890,8 +5342,16 @@ function updateButtons() {
   for (const btn of expeditionStartButtons()) {
     const base = btn.dataset.label;
     const kind = btn.dataset.args;
-    const shortTitle = EXPEDITION_LABELS[kind] || base.split(" · ")[0];
-    const subMeta = EXPEDITION_META[kind] || base.split(" · ")[1] || "";
+    const zInfo = s?.ok ? s.expeditionForecast?.zones?.[kind] : null;
+    const shortTitle = zInfo?.name || EXPEDITION_LABELS[kind] || base.split(" · ")[0];
+    const baseMeta = EXPEDITION_META[kind] || base.split(" · ")[1] || "";
+    const isMatch = Boolean(zInfo?.affinity?.matched);
+    const subMeta = zInfo
+      ? (isMatch
+        ? `${baseMeta.split(" · ")[0]} · 克制${zInfo.threatLabel} +25%`
+        : `${baseMeta.split(" · ")[0]} · ${zInfo.threatLabel}波动`)
+      : baseMeta;
+    btn.classList.toggle("is-counter-match", Boolean(s?.ok && partner && !previewOnly && !expRunning && isMatch));
     if (!s || !s.ok || !partner || previewOnly) {
       btn.disabled = true;
       paintBtnLabel(btn, shortTitle, previewOnly ? "仅预览" : subMeta, kind);
@@ -4912,7 +5372,7 @@ function updateButtons() {
     } else {
       btn.disabled = false;
       paintBtnLabel(btn, shortTitle, subMeta, kind);
-      btn.title = "";
+      btn.title = zInfo?.affinity?.summary || "";
     }
   }
 
@@ -4960,6 +5420,17 @@ function updateButtons() {
   // 状态文案里的探险倒计时也随秒针刷新
   if (s?.ok) $("status-line").textContent = statusText(s);
   if (s?.ok) paintExpedition(s);
+  if (s?.ok && collectionSubTab === "gear") {
+    const gearCooldowns = s.care?.gearCooldowns || {};
+    document.querySelectorAll(".gear-use-btn").forEach((btn) => {
+      const gId = btn.dataset.gearId;
+      const cdUntil = gearCooldowns[gId] ?? 0;
+      if (cdUntil > now) {
+        btn.disabled = true;
+        btn.textContent = `冷却 ${fmtDuration(cdUntil - now)}`;
+      }
+    });
+  }
 }
 
 // ---------- commands ----------

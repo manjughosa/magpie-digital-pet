@@ -347,6 +347,18 @@ test("split-dock care layout, showcase polish, and tiered triangular expedition 
   assert.ok(css.includes(".care-switcher") && css.includes(".care-sw-avatar"), "care switcher styles missing");
 });
 
+test("collection subtabs hide cleanly and scroll independently", () => {
+  assert.match(css, /\.deco-grid\[hidden\]\s*\{[^}]*display:\s*none;/, ".deco-grid[hidden] rule missing");
+  assert.match(css, /\.gear-panel\[hidden\]\s*\{[^}]*display:\s*none;/, ".gear-panel[hidden] rule missing");
+  assert.match(css, /\.ach-wall\[hidden\]\s*\{[^}]*display:\s*none;/, ".ach-wall[hidden] rule missing");
+  assert.match(
+    css,
+    /\.deco-grid,\s*\.gear-panel,\s*\.ach-wall,[^{]*\{[^}]*flex:\s*1;[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;/s,
+    "collection subpanels must share flex: 1; min-height: 0; overflow-y: auto;",
+  );
+  assert.ok(js.includes('subtabsEl.dataset.ready !== "1"'), "subtab buttons must be reused across polls");
+});
+
 if (failures > 0) {
   console.error(`\n${failures} test(s) failed`);
   process.exit(1);

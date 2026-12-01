@@ -5,13 +5,22 @@ import assert from "node:assert/strict";
 
 import {
   ACHIEVEMENT_CATALOG,
+  DIGIVICE_GEAR,
   EXPEDITIONS,
+  EXPEDITION_BUFFS,
+  EXPEDITION_ZONES,
   achievementById,
+  applyCareAction,
+  applyGearInteraction,
   claimExpedition,
   createDefaultCareState,
+  decayCareState,
   evaluateAchievementProgress,
   evaluateAchievements,
   evaluateDailyGoals,
+  evaluateExpeditionAffinity,
+  evaluatePetStatuses,
+  getDailyZoneForecast,
   startExpedition,
 } from "../lib/pet.care-rules.mjs";
 
@@ -280,6 +289,173 @@ test("ACHIEVEMENT_CATALOG exposes 18 unique badges and evaluateAchievementProgre
   assert.equal(byId["bond-max"].unlocked, true);
   assert.equal(byId["scenes-5"].unlocked, true);
   assert.equal(byId["bond-lock-1"].unlocked, true);
+});
+
+test("getDailyZoneForecast rotates all three attributes deterministically across days", () => {
+  const dayA = getDailyZoneForecast("2026-12-01");
+  const dayB = getDailyZoneForecast("2026-12-02");
+  const dayC = getDailyZoneForecast("2026-12-03");
+  assert.notEqual(dayA.dayIndex, dayB.dayIndex);
+  assert.notEqual(dayB.dayIndex, dayC.dayIndex);
+
+  const attrsA = new Set(Object.values(dayA.zones).map((z) => z.threatAttribute));
+  assert.deepEqual([...attrsA].sort(), ["data", "vaccine", "virus"]);
+  assert.equal(Object.keys(EXPEDITION_ZONES).length, 3);
+});
+
+test("evaluateExpeditionAffinity handles counter, baby curiosity, neutral, and uphill", () => {
+  const forecast = getDailyZoneForecast("2026-12-01");
+  const zone = forecast.zones.field;
+
+  const counter = evaluateExpeditionAffinity({
+    kind: "field",
+    partnerAttribute: zone.bonusAttribute,
+    partnerStage: 4,
+    dateStr: "2026-12-01",
+  });
+  assert.equal(counter.matched, true);
+  assert.equal(counter.kind, "counter");
+  assert.equal(counter.fragmentMultiplier, 1.25);
+
+  const baby = evaluateExpeditionAffinity({
+    kind: "field",
+    partnerAttribute: null,
+    partnerStage: 1,
+    dateStr: "2026-12-01",
+  });
+  assert.equal(baby.matched, false);
+  assert.equal(baby.kind, "baby-curiosity");
+  assert.equal(baby.bonusBond, 1);
+
+  const neutral = evaluateExpeditionAffinity({
+    kind: "field",
+    partnerAttribute: zone.threatAttribute,
+    partnerStage: 3,
+    dateStr: "2026-12-01",
+  });
+  assert.equal(neutral.kind, "neutral");
+});
+
+test("evaluatePetStatuses stacks active buffs onto xpMultiplier and ignores expired buffs", () => {
+  const base = createDefaultCareState("p1", 0);
+  const nowMs = 10_000;
+  const active = [{ ...EXPEDITION_BUFFS["data-resonance"], expiresAt: nowMs + 60_000 }];
+  const expired = [{ ...EXPEDITION_BUFFS["digital-focus"], expiresAt: nowMs - 1 }];
+  const ev = evaluatePetStatuses(base, [...active, ...expired], nowMs);
+  assert.equal(ev.xpMultiplier, 1.1);
+  assert.ok(ev.statuses.some((s) => s.id === "buff:data-resonance" && s.isBuff === true));
+  assert.ok(!ev.statuses.some((s) => s.id === "buff:digital-focus"));
+});
+
+test("claimExpedition with partnerContext applies attribute counter, wild encounters, and battle-spirit consumption", () => {
+  const dateStr = "2026-12-01";
+  const forecast = getDailyZoneForecast(dateStr);
+  const fieldZone = forecast.zones.field;
+  const exp = runningExpedition({ kind: "field", endsAt: EXPEDITIONS.field.durationMs });
+  const base = createDefaultCareState("p1", 0);
+
+  const spiritBuff = { ...EXPEDITION_BUFFS["battle-spirit"], expiresAt: exp.endsAt + 60_000 };
+  const result = claimExpedition({
+    expedition: exp,
+    nowMs: exp.endsAt,
+    random: () => 0.25,
+    careState: base,
+    partnerContext: {
+      attribute: fieldZone.bonusAttribute,
+      stage: 4,
+      dateStr,
+      activeBuffs: [spiritBuff],
+      wildCandidates: [
+        { id: "4-010", nameEn: "Ogremon", attribute: fieldZone.threatAttribute, attributeLabel: fieldZone.threatLabel, spriteDir: "Ogremon" },
+      ],
+    },
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.reward.affinity.matched, true);
+  assert.equal(result.reward.consumedBuffId, "battle-spirit");
+  assert.ok(result.reward.encounter);
+  assert.ok(result.reward.fragments > EXPEDITIONS.field.fragments);
+  assert.ok(result.reward.bond >= EXPEDITIONS.field.bond + 1);
+});
+
+test("DIGIVICE_GEAR has 5 facilities and validates stage, cooldown, energy and buffs", () => {
+  assert.deepEqual(Object.keys(DIGIVICE_GEAR), [
+    "training-bag",
+    "brick-stand",
+    "charge-dock",
+    "gravity-chamber",
+    "digi-monument",
+  ]);
+  const base = createDefaultCareState("p1", 0);
+  const t0 = 1_000_000;
+
+  // Egg stage cannot use combat gear, but can use charge-dock and digi-monument
+  const eggBag = applyGearInteraction(base, "training-bag", t0, { stage: 0, lastUsedAt: 0 });
+  assert.equal(eggBag.ok, false);
+  assert.equal(eggBag.reason, "wrong-stage");
+
+  const eggDock = applyGearInteraction({ ...base, energy: 50 }, "charge-dock", t0, { stage: 0, lastUsedAt: 0 });
+  assert.equal(eggDock.ok, true);
+  assert.equal(eggDock.state.energy, 65);
+
+  const eggMonument = applyGearInteraction(base, "digi-monument", t0, { stage: 0, lastUsedAt: 0 });
+  assert.equal(eggMonument.ok, true);
+  assert.equal(eggMonument.state.bond, 6);
+  assert.equal(eggMonument.buff?.id, "ancient-resonance");
+  assert.equal(eggMonument.buff?.xpMultiplier, 1.12);
+
+  // Brick stand grants bond, mood, and 30m training-warmth buff
+  const brick = applyGearInteraction(base, "brick-stand", t0, { stage: 3, lastUsedAt: 0 });
+  assert.equal(brick.ok, true);
+  assert.equal(brick.state.bond, 5);
+  assert.equal(brick.buff?.id, "training-warmth");
+  assert.equal(brick.buff?.xpMultiplier, 1.05);
+
+  // Gravity chamber grants bond, mood, and 45m power-training buff
+  const grav = applyGearInteraction(base, "gravity-chamber", t0, { stage: 3, lastUsedAt: 0 });
+  assert.equal(grav.ok, true);
+  assert.equal(grav.state.bond, 5);
+  assert.equal(grav.buff?.id, "power-training");
+  assert.equal(grav.buff?.xpMultiplier, 1.1);
+
+  const cd = applyGearInteraction(brick.state, "brick-stand", t0 + 1000, { stage: 3, lastUsedAt: t0 });
+  assert.equal(cd.ok, false);
+  assert.equal(cd.reason, "cooldown");
+});
+
+test("passive facility bonuses (play bond, expedition energy discount, energy regen, encounter bonus) work cleanly", () => {
+  const base = createDefaultCareState("p1", 0);
+
+  const played = applyCareAction(base, "play", 5000, { playBondBonus: 1 });
+  assert.equal(played.ok, true);
+  assert.equal(played.state.bond, 5);
+
+  const discounted = startExpedition({ careState: base, activeExpedition: null, kind: "patrol", nowMs: 0, energyDiscount: 3 });
+  assert.equal(discounted.ok, true);
+  assert.equal(discounted.careState.energy, 73);
+
+  const boostedRegen = decayCareState({ ...base, energy: 40, lastDecayAt: 0 }, 3_600_000, { energyRegenMultiplier: 1.35 });
+  assert.equal(Math.round((boostedRegen.energy - 40) * 100) / 100, 4.05);
+
+  // patrol base rate = 0.55 + baby-curiosity 0.08 = 0.63; random = 0.65 fails without bonus, succeeds with monument +0.10 (0.73)
+  const exp = runningExpedition({ kind: "patrol", endsAt: EXPEDITIONS.patrol.durationMs });
+  const noBonus = claimExpedition({
+    expedition: exp,
+    nowMs: exp.endsAt,
+    random: () => 0.65,
+    careState: base,
+    partnerContext: { attribute: null, stage: 3, dateStr: "2026-12-01", wildCandidates: [] },
+  });
+  assert.equal(noBonus.reward.encounter, null);
+
+  const withBonus = claimExpedition({
+    expedition: exp,
+    nowMs: exp.endsAt,
+    random: () => 0.65,
+    careState: base,
+    partnerContext: { attribute: null, stage: 3, dateStr: "2026-12-01", wildCandidates: [], encounterRateBonus: 0.1 },
+  });
+  assert.ok(withBonus.reward.encounter);
 });
 
 if (failures > 0) {
