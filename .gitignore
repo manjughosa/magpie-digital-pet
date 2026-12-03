@@ -1,4 +1,6 @@
 charframe/
+__pycache__/
+*.pyc
 
 # runtime + local-only
 node_modules/
