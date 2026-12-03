@@ -1,0 +1,66 @@
+chain,step,node_id,name,stage,new
+鸟龙主链,1,1-013,Nyokimon,1,False
+鸟龙主链,2,2-028,Yokomon,2,False
+鸟龙主链,3,3-086,Pteromon,3,True
+鸟龙主链,4,4-153,Galemon,4,True
+鸟龙主链,5,5-151,GrandGalemon,5,True
+鸟龙主链,6,6-151,Zephagamon,6,True
+鸟龙主链,7,7-046,Cernumon,7,True
+机械部队,1,1-004,Choromon,1,False
+机械部队,2,2-011,Kapurimon,2,False
+机械部队,3,3-033,Hagurumon,3,False
+机械部队,4,4-154,Hi-Commandramon,4,True
+机械部队,5,5-152,Tankdramon,5,True
+机械部队,6,6-080,Machinedramon,6,False
+机械部队,7,7-045,Chaosdramon,7,False
+谍鼠机械分支,1,1-004,Choromon,1,False
+谍鼠机械分支,2,2-011,Kapurimon,2,False
+谍鼠机械分支,3,3-087,Espimon,3,True
+谍鼠机械分支,4,4-155,HoverEspimon,4,True
+谍鼠机械分支,5,5-152,Tankdramon,5,True
+谍鼠机械分支,6,6-080,Machinedramon,6,False
+谍鼠机械分支,7,7-045,Chaosdramon,7,False
+太阳齿轮与千兆龙,1,1-014,Pabumon,1,False
+太阳齿轮与千兆龙,2,2-015,Motimon,2,False
+太阳齿轮与千兆龙,3,3-088,Solarmon,3,True
+太阳齿轮与千兆龙,4,4-057,Guardromon,4,False
+太阳齿轮与千兆龙,5,5-153,Gigadramon,5,True
+太阳齿轮与千兆龙,6,6-080,Machinedramon,6,False
+太阳齿轮与千兆龙,7,7-045,Chaosdramon,7,False
+矿石分支,1,1-014,Pabumon,1,False
+矿石分支,2,2-015,Motimon,2,False
+矿石分支,3,3-031,Gotsumon,3,False
+矿石分支,4,4-156,Icemon,4,True
+矿石分支,5,5-154,Meteormon,5,True
+矿石分支,6,6-091,MetalGarurumon,6,False
+矿石分支,7,7-032,Omnimon,7,False
+虫虫与帝皇龙甲兽,1,1-032,Leafmon,1,True
+虫虫与帝皇龙甲兽,2,2-033,Minomon,2,False
+虫虫与帝皇龙甲兽,3,3-080,Wormmon,3,False
+虫虫与帝皇龙甲兽,4,4-116,Stingmon,4,False
+虫虫与帝皇龙甲兽,5,5-105,Paildramon,5,False
+虫虫与帝皇龙甲兽,6,6-152,Imperialdramon (Dragon Mode),6,True
+虫虫与帝皇龙甲兽,7,7-019,Imperialdramon: Fighter Mode,7,False
+虫虫与帝皇龙甲兽,8,7-020,Imperialdramon: Paladin Mode,7,False
+妖狐主链与X分支,1,1-030,Relemon,1,False
+妖狐主链与X分支,2,2-036,Viximon,2,False
+妖狐主链与X分支,3,3-085,Renamon,3,False
+妖狐主链与X分支,4,4-157,Kyubimon,4,True
+妖狐主链与X分支,5,5-155,Taomon,5,True
+妖狐主链与X分支,6,6-153,Sakuyamon,6,True
+妖狐主链与X分支,7,6-127,Sakuyamon X,6,False
+妖狐主链与X分支,8,7-016,Gallantmon X,7,False
+植物分支,1,1-013,Nyokimon,1,False
+植物分支,2,2-028,Yokomon,2,False
+植物分支,3,3-056,Palmon,3,False
+植物分支,4,4-127,Togemon,4,False
+植物分支,5,5-063,Lillymon,5,False
+植物分支,6,6-154,Hydramon,6,True
+植物分支,7,7-046,Cernumon,7,True
+冰雪分支,1,1-023,YukimiBotamon,1,False
+冰雪分支,2,2-032,Hiyarimon,2,False
+冰雪分支,3,3-009,Bulucomon,3,False
+冰雪分支,4,4-043,Frigimon,4,False
+冰雪分支,5,5-156,Polarbearmon,5,True
+冰雪分支,6,6-091,MetalGarurumon,6,False
+冰雪分支,7,7-032,Omnimon,7,False

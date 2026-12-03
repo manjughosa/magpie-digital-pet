@@ -1,0 +1,704 @@
+{
+  "schema_version": 1,
+  "scope": "approved external wave one runtime sprites",
+  "species_count": 20,
+  "unique_poses_per_species": 8,
+  "runtime_slots_per_species": 15,
+  "runtime_dimensions": [
+    162,
+    144
+  ],
+  "source_grid": [
+    4,
+    2
+  ],
+  "source_sheet_size": [
+    1536,
+    1024
+  ],
+  "sheet_archive": "User workspace: desktop/攘外20只_12帧重绘/sheets (original sheets are not bundled)",
+  "processing": "Magenta background removal; shared scale per species; nearest-neighbor; centered and bottom aligned. Reusable implementation: digital-pets/scripts/slice-sprites.py.",
+  "slot_to_pose": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 5,
+    "9": 2,
+    "10": 3,
+    "11": 6,
+    "12": 6,
+    "13": 7,
+    "14": 7
+  },
+  "attribution": "Local AI-assisted fan art, not omnipet assets. Character designs belong to their original rightsholders; see NOTICE.",
+  "species": [
+    {
+      "id": "1-032",
+      "name": "Leafmon",
+      "sprite_dir": "Leafmon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "leafmon.png",
+      "source_sheet_sha256": "e8d5dc8636943df8f0d8f7851014f0bec9be7df3fdbf22dad599e68d5664c1a8",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=leafmon",
+      "runtime_sha256": {
+        "0.png": "453d4f9c907452a5925d2225af5d9d0ed8a4e15966a1a9154d676405bcc1e677",
+        "1.png": "d232b92c715be030990fa52e78b52abcfda2c81c1e59670edee077a5a41ab07b",
+        "2.png": "50dae99621e413abac179b22fa40c70ed5be9b4afa8d966ab69916fc47c8194a",
+        "3.png": "ce7c90f27cabd958d7dd57d4ad598c889b80f224b52b149e7b5eb70049fe351b",
+        "4.png": "50dae99621e413abac179b22fa40c70ed5be9b4afa8d966ab69916fc47c8194a",
+        "5.png": "9575cf0b44a47341ab7c431c9a39fa5809f8809f6ee2fc8c6a5a89b9ccc35745",
+        "6.png": "9575cf0b44a47341ab7c431c9a39fa5809f8809f6ee2fc8c6a5a89b9ccc35745",
+        "7.png": "9575cf0b44a47341ab7c431c9a39fa5809f8809f6ee2fc8c6a5a89b9ccc35745",
+        "8.png": "5ceae42c5a86f3a4d76fc44d2f71933c87019936055e680edb3c815d8023866d",
+        "9.png": "50dae99621e413abac179b22fa40c70ed5be9b4afa8d966ab69916fc47c8194a",
+        "10.png": "ce7c90f27cabd958d7dd57d4ad598c889b80f224b52b149e7b5eb70049fe351b",
+        "11.png": "aa31538019a2d8a357de86362c319e6aaa2b8765042f0c87d9bdec17e162f4c6",
+        "12.png": "aa31538019a2d8a357de86362c319e6aaa2b8765042f0c87d9bdec17e162f4c6",
+        "13.png": "c961d73a87927c4bd46df4dc13dd8b9afd2a8b2125a388cbb3e64e9bc33deaa8",
+        "14.png": "c961d73a87927c4bd46df4dc13dd8b9afd2a8b2125a388cbb3e64e9bc33deaa8"
+      },
+      "dimensions": {
+        "width": 162,
+        "height": 144
+      }
+    },
+    {
+      "id": "3-086",
+      "name": "Pteromon",
+      "sprite_dir": "Pteromon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "Pteromon.png",
+      "source_sheet_sha256": "4483a71f6a422ad2b5d4162cefe71ecca8d707719a7fca1eb5b4c0d31f38aa7a",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=pteromon",
+      "runtime_sha256": {
+        "0.png": "2eac38f8f8524eb4c2ea905f57cc7a4168c2e10a644f657b6a7cf6857a95cc62",
+        "1.png": "bd91e2c0522dc7b861206e626ccb908243d72da827afe1a332c465754717cebb",
+        "2.png": "5bfebf08a33d821122fb2390f03c921a83ba3ee37eaa388bb385f22c3c7c6e97",
+        "3.png": "37c0c3d9cb9f1aae4d133c4ad47b3b6b4d1fb6de9f58b6cc8f524b005741c6d3",
+        "4.png": "5bfebf08a33d821122fb2390f03c921a83ba3ee37eaa388bb385f22c3c7c6e97",
+        "5.png": "5bc4ccf5588ae6cf7118b005668611b55fa42905a8ebfd74b080f4f77637d1a7",
+        "6.png": "5bc4ccf5588ae6cf7118b005668611b55fa42905a8ebfd74b080f4f77637d1a7",
+        "7.png": "5bc4ccf5588ae6cf7118b005668611b55fa42905a8ebfd74b080f4f77637d1a7",
+        "8.png": "298c95a6ebecf0b9f92afc3ef202c172838e0e058f8f64e18134887342347b4e",
+        "9.png": "5bfebf08a33d821122fb2390f03c921a83ba3ee37eaa388bb385f22c3c7c6e97",
+        "10.png": "37c0c3d9cb9f1aae4d133c4ad47b3b6b4d1fb6de9f58b6cc8f524b005741c6d3",
+        "11.png": "12e70fb92d31f20f437959389a584013d45cb21afc03a373f910a87c17a8dd6a",
+        "12.png": "12e70fb92d31f20f437959389a584013d45cb21afc03a373f910a87c17a8dd6a",
+        "13.png": "37c505a9494480f7339bf1ba4ccb8d3459ba0f3617fdb1125f051ca90a04cfa9",
+        "14.png": "37c505a9494480f7339bf1ba4ccb8d3459ba0f3617fdb1125f051ca90a04cfa9"
+      },
+      "dimensions": {
+        "width": 162,
+        "height": 144
+      }
+    },
+    {
+      "id": "3-087",
+      "name": "Espimon",
+      "sprite_dir": "Espimon",
+      "artwork_source": "user-provided accepted sheet",
+      "model": null,
+      "source_sheet": "Espimon.png",
+      "source_sheet_sha256": "b4da08376e535efc5c81b9d062c7d7ccc60bf3449c0e9fabe4ad82881d207daa",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=espimon",
+      "runtime_sha256": {
+        "0.png": "5ba4aa068d3c7a1da1a10fe3e28613882138c4306494a726b5b874ca8b593cfa",
+        "1.png": "a229623338918f5627b5b04f168a0b378b2f6446f9295cbd62a02f17706bc994",
+        "2.png": "0f7698511f8b5fbbcd2a460cf2cb010db259ede38baa8559d20b27a251082a6d",
+        "3.png": "82ca1a13a682a702bbf87cd6cefadfba9b667ce469679d50ac594f3b65076157",
+        "4.png": "0f7698511f8b5fbbcd2a460cf2cb010db259ede38baa8559d20b27a251082a6d",
+        "5.png": "9f869fccbc9787ab936ebd37f445009d93d01e5f13f872b8d467b11f43f68130",
+        "6.png": "9f869fccbc9787ab936ebd37f445009d93d01e5f13f872b8d467b11f43f68130",
+        "7.png": "9f869fccbc9787ab936ebd37f445009d93d01e5f13f872b8d467b11f43f68130",
+        "8.png": "b1b872ca25a39b8b5244b5de3d7eba03023b00e99e21bad6a0bae91fbf5ce49d",
+        "9.png": "0f7698511f8b5fbbcd2a460cf2cb010db259ede38baa8559d20b27a251082a6d",
+        "10.png": "82ca1a13a682a702bbf87cd6cefadfba9b667ce469679d50ac594f3b65076157",
+        "11.png": "6957f072fd81b025a92ede284f621361caac565ae763af7ae291cd82f7b2b9ef",
+        "12.png": "6957f072fd81b025a92ede284f621361caac565ae763af7ae291cd82f7b2b9ef",
+        "13.png": "1ac9e8efa243e523be96273c78bb94431936eedc60fc29842b0b2aaaabaa7549",
+        "14.png": "1ac9e8efa243e523be96273c78bb94431936eedc60fc29842b0b2aaaabaa7549"
+      },
+      "dimensions": {
+        "width": 162,
+        "height": 144
+      }
+    },
+    {
+      "id": "3-088",
+      "name": "Solarmon",
+      "sprite_dir": "Solarmon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "solarmon.png",
+      "source_sheet_sha256": "40a3647911172a07f5ee805726f54b4811e8a8dc15083e1c3d80b7d75c70058d",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=solarmon",
+      "runtime_sha256": {
+        "0.png": "c6be11227859d50fbaf94eb63db7cfc7eaafa77879f94ac9e78425ecdb5c9f78",
+        "1.png": "184bad82b8f20935c2a01d042ad73261a7dbe573ae5e745b149fa412927fca8b",
+        "2.png": "bbd45a2e9968dea2dc57b7f693ead57b185b7fcfbfede8889c9fb9069b3984fe",
+        "3.png": "23d8ba1207293c5f772ccc1d7b451cc96a7b39e267a3de8f108a82651078d0ca",
+        "4.png": "bbd45a2e9968dea2dc57b7f693ead57b185b7fcfbfede8889c9fb9069b3984fe",
+        "5.png": "31d38daf3efc91dc49d8c7bfcd031c16f0d86c6feb94d5ad7de5e8212c334032",
+        "6.png": "31d38daf3efc91dc49d8c7bfcd031c16f0d86c6feb94d5ad7de5e8212c334032",
+        "7.png": "31d38daf3efc91dc49d8c7bfcd031c16f0d86c6feb94d5ad7de5e8212c334032",
+        "8.png": "4184da32dc12bc1d979277c3e0936c029a7ae41dab1f28a74e17422d6e6e4c74",
+        "9.png": "bbd45a2e9968dea2dc57b7f693ead57b185b7fcfbfede8889c9fb9069b3984fe",
+        "10.png": "23d8ba1207293c5f772ccc1d7b451cc96a7b39e267a3de8f108a82651078d0ca",
+        "11.png": "4957fe4097797ca68ba049268892279b0d7b7055f13b4b3f50cb1d2f881fbc18",
+        "12.png": "4957fe4097797ca68ba049268892279b0d7b7055f13b4b3f50cb1d2f881fbc18",
+        "13.png": "63df708baf85fea8bc72b7eaffbac7e69c694070b2b028ce4e6147efe06dd09d",
+        "14.png": "63df708baf85fea8bc72b7eaffbac7e69c694070b2b028ce4e6147efe06dd09d"
+      },
+      "dimensions": {
+        "width": 162,
+        "height": 144
+      }
+    },
+    {
+      "id": "4-153",
+      "name": "Galemon",
+      "sprite_dir": "Galemon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "Galemon.png",
+      "source_sheet_sha256": "a0a8a42ad67c09dad6daeaa1897127681953d660a0d8977ef8bd10d528b9bdef",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=galemon",
+      "runtime_sha256": {
+        "0.png": "bc233fed6cf4b46669a0ef708cecb041ee3606eaad24f5d4036d92e201500303",
+        "1.png": "1ca24ca40e52d7309e29d401e9a45843cf182320f95e087edb17dd59f7e107e4",
+        "2.png": "b382e181405279338b8a657d331cc070d66de6f6ae20c926a3c8d7df424bfc45",
+        "3.png": "8030caa7cfb2d9e75a41950790bbf139c32fc07ccae93d8831675939f9f3b380",
+        "4.png": "b382e181405279338b8a657d331cc070d66de6f6ae20c926a3c8d7df424bfc45",
+        "5.png": "8316cb37c9675fed41f4ca2799cffdd5049c0c28c9e36a5490561617dd9cc86c",
+        "6.png": "8316cb37c9675fed41f4ca2799cffdd5049c0c28c9e36a5490561617dd9cc86c",
+        "7.png": "8316cb37c9675fed41f4ca2799cffdd5049c0c28c9e36a5490561617dd9cc86c",
+        "8.png": "dfa13c832dfdaa4979e0c4a8d8674ad77e1b9c447738ec86d70b25ebe85374cd",
+        "9.png": "b382e181405279338b8a657d331cc070d66de6f6ae20c926a3c8d7df424bfc45",
+        "10.png": "8030caa7cfb2d9e75a41950790bbf139c32fc07ccae93d8831675939f9f3b380",
+        "11.png": "f9ab0902dac73b666ca210fbf2ac99c7a70c494ba13bad7c5de3c047a5d60059",
+        "12.png": "f9ab0902dac73b666ca210fbf2ac99c7a70c494ba13bad7c5de3c047a5d60059",
+        "13.png": "3dfb9cbfbd28acd6241d29f5d3e26703b6e03139c566cf8d1ea5e79ea072c1fc",
+        "14.png": "3dfb9cbfbd28acd6241d29f5d3e26703b6e03139c566cf8d1ea5e79ea072c1fc"
+      },
+      "dimensions": {
+        "width": 188,
+        "height": 144
+      }
+    },
+    {
+      "id": "4-154",
+      "name": "Hi-Commandramon",
+      "sprite_dir": "Hi-Commandramon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "hi-commandramon.png",
+      "source_sheet_sha256": "b55139db97f158ffd974055f98c62e0955c3f7fee0fd502bcc33dcd84b163614",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=hi-commandramon",
+      "runtime_sha256": {
+        "0.png": "1dd44ec6e5aad9b034e365e3bfdf8e7df97b198a25316daff48a3e6355701918",
+        "1.png": "310bd486a84fe7a78659422baf92dde2cec3890f2e17e998b591653e71909309",
+        "2.png": "c37612dc55cb87069c03410ad8041c46ce2b4f1cc1483fb85eb05b31ce01b54c",
+        "3.png": "bc63a3bbeff378b85c3bd689a3c5bc0a36fcc2ec07eb610196f87a302eb0b0c8",
+        "4.png": "c37612dc55cb87069c03410ad8041c46ce2b4f1cc1483fb85eb05b31ce01b54c",
+        "5.png": "1f7e173f521efe959bd2bf5b97f1fec8c728cec7fecfd273a0ac9ee657280e0f",
+        "6.png": "1f7e173f521efe959bd2bf5b97f1fec8c728cec7fecfd273a0ac9ee657280e0f",
+        "7.png": "1f7e173f521efe959bd2bf5b97f1fec8c728cec7fecfd273a0ac9ee657280e0f",
+        "8.png": "1fa7ef4b9031cebcadc8038d9b596b7e4fd82be3582dbd713189b721ccf4a303",
+        "9.png": "c37612dc55cb87069c03410ad8041c46ce2b4f1cc1483fb85eb05b31ce01b54c",
+        "10.png": "bc63a3bbeff378b85c3bd689a3c5bc0a36fcc2ec07eb610196f87a302eb0b0c8",
+        "11.png": "ebe968366d28c61df6ed0f6340e660a9eda59350fa4ca989b05bb59a330c0f27",
+        "12.png": "ebe968366d28c61df6ed0f6340e660a9eda59350fa4ca989b05bb59a330c0f27",
+        "13.png": "5b033edccc2e515fc7d746dacac913895fcd79a60a13ec7650736a59314e86f1",
+        "14.png": "5b033edccc2e515fc7d746dacac913895fcd79a60a13ec7650736a59314e86f1"
+      },
+      "dimensions": {
+        "width": 180,
+        "height": 144
+      }
+    },
+    {
+      "id": "4-155",
+      "name": "HoverEspimon",
+      "sprite_dir": "HoverEspimon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "hoverespimon.png",
+      "source_sheet_sha256": "257fd964d5893fdb804d1f4d789f303a48290743d0a0a525f380df9087628216",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=hoverespimon",
+      "runtime_sha256": {
+        "0.png": "4528a9d6e9ffa18b1672d36b13118155a2d924548bd7b3ec1a59dfebbd359213",
+        "1.png": "71c1f8fd4697c281b9f351b936776ad514e94a82d0c14b630d3a6eeaf5ca5a44",
+        "2.png": "c40082cabe7aebb10bb123e653b945619d802f3c872687c3be23e49d267162e9",
+        "3.png": "00bb61fcb9d579a53aa79924c327dfe6e93e508415a5c52812f3142bd279f850",
+        "4.png": "c40082cabe7aebb10bb123e653b945619d802f3c872687c3be23e49d267162e9",
+        "5.png": "a4742e49a1613f638a349d09501fbf07f0c774e8d1a377aeb554cd4cf404692b",
+        "6.png": "a4742e49a1613f638a349d09501fbf07f0c774e8d1a377aeb554cd4cf404692b",
+        "7.png": "a4742e49a1613f638a349d09501fbf07f0c774e8d1a377aeb554cd4cf404692b",
+        "8.png": "9d33d82d4fa9cf544db43b7bf2cbda4f0e4291e46f14d374f0dad9b09a9d81eb",
+        "9.png": "c40082cabe7aebb10bb123e653b945619d802f3c872687c3be23e49d267162e9",
+        "10.png": "00bb61fcb9d579a53aa79924c327dfe6e93e508415a5c52812f3142bd279f850",
+        "11.png": "db547f443fe3ea1b179ffd5d543e4799e2ad8b4c470acb1ab4b138f87bfad372",
+        "12.png": "db547f443fe3ea1b179ffd5d543e4799e2ad8b4c470acb1ab4b138f87bfad372",
+        "13.png": "c978f3932a827538e69bf45625de9978866bb23a285b903d8967ff00c0fe545c",
+        "14.png": "c978f3932a827538e69bf45625de9978866bb23a285b903d8967ff00c0fe545c"
+      },
+      "dimensions": {
+        "width": 176,
+        "height": 144
+      }
+    },
+    {
+      "id": "4-156",
+      "name": "Icemon",
+      "sprite_dir": "Icemon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "icemon.png",
+      "source_sheet_sha256": "d7ab0433ae2b9b4609f589a4c284a783ab3c4ccf84324e7e33e3778c0230b26b",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=icemon",
+      "runtime_sha256": {
+        "0.png": "b963f567160d045457a6dec53a785402148051d2348ca36efb3be18c1f1b7d05",
+        "1.png": "88619abe24686c09b226cb6ee88d7124c8c1cea4665ec6c6977529480058bf3b",
+        "2.png": "3533bea32d6f9269811fd29d4dfc92a119d243e27712296becfaa78f19d68330",
+        "3.png": "ff3a6b957e6bfe31e125a4f7cd42b14ccb208dc3e77975eb998ff5cccd29f481",
+        "4.png": "3533bea32d6f9269811fd29d4dfc92a119d243e27712296becfaa78f19d68330",
+        "5.png": "a6345a14e8fe5783a7d404100460469722a6114945f94e6d2fdd05dfd8e133a9",
+        "6.png": "a6345a14e8fe5783a7d404100460469722a6114945f94e6d2fdd05dfd8e133a9",
+        "7.png": "a6345a14e8fe5783a7d404100460469722a6114945f94e6d2fdd05dfd8e133a9",
+        "8.png": "b0ee48fe8736c0c60a73c0d7d1e7ba1faf89b5a7c5651cee0e2880c40b59e170",
+        "9.png": "3533bea32d6f9269811fd29d4dfc92a119d243e27712296becfaa78f19d68330",
+        "10.png": "ff3a6b957e6bfe31e125a4f7cd42b14ccb208dc3e77975eb998ff5cccd29f481",
+        "11.png": "e5cfc92851fb64e61106103a8a38b3b7f5630fe68695443185dc037a774cd638",
+        "12.png": "e5cfc92851fb64e61106103a8a38b3b7f5630fe68695443185dc037a774cd638",
+        "13.png": "1df5ccfd1c5f19a01192f8465b1b6ba187bb4f5285de363df0727b73637e2176",
+        "14.png": "1df5ccfd1c5f19a01192f8465b1b6ba187bb4f5285de363df0727b73637e2176"
+      },
+      "dimensions": {
+        "width": 162,
+        "height": 144
+      }
+    },
+    {
+      "id": "4-157",
+      "name": "Kyubimon",
+      "sprite_dir": "Kyubimon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "kyubimon.png",
+      "source_sheet_sha256": "c740f28bbad53b0490a7d4048a0875192ed53a55660b2b9a0a4b36ada763460a",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=kyubimon",
+      "runtime_sha256": {
+        "0.png": "e9f8e6e926a67e4eb929b51d013d5ed712326779e73ea33cbbab2a81311362d5",
+        "1.png": "277015f288c33e3111c04b2a5e25a4c963247d869058e756fab66508e312570b",
+        "2.png": "c65d264760bfceb777686272fba5cee751a1ff54328fe19037c41638eb70daae",
+        "3.png": "58fc711a9806d8611f8af7e2ea7935b8a6637108c9ef5c69d7b5ebea8e98b2e5",
+        "4.png": "c65d264760bfceb777686272fba5cee751a1ff54328fe19037c41638eb70daae",
+        "5.png": "3d3126045c6a491213796cf62320a58cb9f55c6fa7a63486b894861767a80bb7",
+        "6.png": "3d3126045c6a491213796cf62320a58cb9f55c6fa7a63486b894861767a80bb7",
+        "7.png": "3d3126045c6a491213796cf62320a58cb9f55c6fa7a63486b894861767a80bb7",
+        "8.png": "9641da49964e009810f3c584473967965db78a18ada1c3cbcff82b506fdc48a2",
+        "9.png": "c65d264760bfceb777686272fba5cee751a1ff54328fe19037c41638eb70daae",
+        "10.png": "58fc711a9806d8611f8af7e2ea7935b8a6637108c9ef5c69d7b5ebea8e98b2e5",
+        "11.png": "7b1207847542e7071df0237fe33cfde421dd62b143299b2d21dc5d4e07391420",
+        "12.png": "7b1207847542e7071df0237fe33cfde421dd62b143299b2d21dc5d4e07391420",
+        "13.png": "da75c833e69f6a755abea68bec6f231ef1be271e6246add7522f9771bd8742aa",
+        "14.png": "da75c833e69f6a755abea68bec6f231ef1be271e6246add7522f9771bd8742aa"
+      },
+      "dimensions": {
+        "width": 198,
+        "height": 144
+      }
+    },
+    {
+      "id": "5-151",
+      "name": "GrandGalemon",
+      "sprite_dir": "GrandGalemon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "GrandGalemon.png",
+      "source_sheet_sha256": "72b4d2d402093c882403244a779a4205972c48e5c868b19fa19df55060f60592",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=grandgalemon",
+      "runtime_sha256": {
+        "0.png": "e3ed3770ab9c4ed33f93a9c2fe2c866ae23e6c0407c76c8c057ba4c69e280c32",
+        "1.png": "d11ac12c25f86d82028600e7fdbee75090ca533e9575089a58f2cd8931f471f7",
+        "2.png": "40105e1564694b771e694e57fa61ad0d69252d9cd79f05d70c6b8194d1bf9ebf",
+        "3.png": "9674d237428df195179d08142158a08342a00d170f7d8cc1c0a37cafd0a76968",
+        "4.png": "40105e1564694b771e694e57fa61ad0d69252d9cd79f05d70c6b8194d1bf9ebf",
+        "5.png": "8c4c102f0a12c029555ae4ce847550334ea10c11ff7e4e2f955908ac571f5a4b",
+        "6.png": "8c4c102f0a12c029555ae4ce847550334ea10c11ff7e4e2f955908ac571f5a4b",
+        "7.png": "8c4c102f0a12c029555ae4ce847550334ea10c11ff7e4e2f955908ac571f5a4b",
+        "8.png": "b7f5c8434ba8efd1a8f7520f5a1f002718bcbc19259e9e8eba8936794af66d85",
+        "9.png": "40105e1564694b771e694e57fa61ad0d69252d9cd79f05d70c6b8194d1bf9ebf",
+        "10.png": "9674d237428df195179d08142158a08342a00d170f7d8cc1c0a37cafd0a76968",
+        "11.png": "644f6785cf19af0b93a0eb64ff0dd7dc1130db97c79a9597429f48ba0f9a9841",
+        "12.png": "644f6785cf19af0b93a0eb64ff0dd7dc1130db97c79a9597429f48ba0f9a9841",
+        "13.png": "6fcc9facbdb647b3c7f0d37ec9c284153c98dbbb31ccdf7bf0d1c4825120b890",
+        "14.png": "6fcc9facbdb647b3c7f0d37ec9c284153c98dbbb31ccdf7bf0d1c4825120b890"
+      },
+      "dimensions": {
+        "width": 216,
+        "height": 144
+      }
+    },
+    {
+      "id": "5-152",
+      "name": "Tankdramon",
+      "sprite_dir": "Tankdramon",
+      "artwork_source": "user-provided accepted sheet",
+      "model": null,
+      "source_sheet": "Tankdramon.png",
+      "source_sheet_sha256": "2452b8c959b9375787018b005f81fe15b9f359c697f146b8f968b9451048eee1",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=tankdramon",
+      "runtime_sha256": {
+        "0.png": "e540090dc56e050eed167f252415736721711121b7ff028d00f10e1a1dc7b16c",
+        "1.png": "a9d2db777f40215c9a5a54beb6d51a57de0493a600399fa7730dbb909515615e",
+        "2.png": "746029b5be45d65d1bcc446805437ef3e815e680f670efa9cadb193377e4b7a7",
+        "3.png": "284764d0cc3ce75cdea49b20812915bd0621b2b7c920686e5abfaa934dcfb16b",
+        "4.png": "746029b5be45d65d1bcc446805437ef3e815e680f670efa9cadb193377e4b7a7",
+        "5.png": "467efe7490e5665a00e8c3c4059a7b8a4a7afafb2944006f269fdffa75baecdc",
+        "6.png": "467efe7490e5665a00e8c3c4059a7b8a4a7afafb2944006f269fdffa75baecdc",
+        "7.png": "467efe7490e5665a00e8c3c4059a7b8a4a7afafb2944006f269fdffa75baecdc",
+        "8.png": "81dcc63551f6145988f4da8e25430fb7e376a84aa0bf7a60b5dae8e524d58e46",
+        "9.png": "746029b5be45d65d1bcc446805437ef3e815e680f670efa9cadb193377e4b7a7",
+        "10.png": "284764d0cc3ce75cdea49b20812915bd0621b2b7c920686e5abfaa934dcfb16b",
+        "11.png": "218954e92e370034d891a1fdebf0080c22043087727920e4c958210bf34a98cb",
+        "12.png": "218954e92e370034d891a1fdebf0080c22043087727920e4c958210bf34a98cb",
+        "13.png": "1e830e81e7d95dca8474e883f2e4c6dcc5d85c22541c9b7652df570c5c19b7da",
+        "14.png": "1e830e81e7d95dca8474e883f2e4c6dcc5d85c22541c9b7652df570c5c19b7da"
+      },
+      "dimensions": {
+        "width": 176,
+        "height": 144
+      }
+    },
+    {
+      "id": "5-153",
+      "name": "Gigadramon",
+      "sprite_dir": "Gigadramon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "gigadramon.png",
+      "source_sheet_sha256": "a4b82e05ab4455691f30be369f86c1e056869d8827cb6da13467e77df8812047",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=gigadramon",
+      "runtime_sha256": {
+        "0.png": "36360ca8c3f44467a80c4ee31ad508a067f60f97daadd5644929d68892985f51",
+        "1.png": "572826b6aeb6d7b994c58b5981306671f21391151693ecea2e828c6c00b60c0d",
+        "2.png": "b24c19c55129f05b58fc3359b7f5cda8d50b49fef5b348e084cfc42d6eb9567b",
+        "3.png": "14cccb0a1dbc0598aada531883458521d16980f77c64995ab8357d53add9f6ad",
+        "4.png": "b24c19c55129f05b58fc3359b7f5cda8d50b49fef5b348e084cfc42d6eb9567b",
+        "5.png": "3c696250fa58950db01173a96955d3f331d543d00f6d3a39af6e517e9cbc596a",
+        "6.png": "3c696250fa58950db01173a96955d3f331d543d00f6d3a39af6e517e9cbc596a",
+        "7.png": "3c696250fa58950db01173a96955d3f331d543d00f6d3a39af6e517e9cbc596a",
+        "8.png": "d72f05e0f6daaf33e864dc1d62629d67768bc9e0ef4acd73f5fc8e85f323f76b",
+        "9.png": "b24c19c55129f05b58fc3359b7f5cda8d50b49fef5b348e084cfc42d6eb9567b",
+        "10.png": "14cccb0a1dbc0598aada531883458521d16980f77c64995ab8357d53add9f6ad",
+        "11.png": "8f7c9bb8598f696cefc8a4dbf67a923aed94ff9013435aeef685dc5d2c16cca3",
+        "12.png": "8f7c9bb8598f696cefc8a4dbf67a923aed94ff9013435aeef685dc5d2c16cca3",
+        "13.png": "a0a49abefc14cf721928a1bc9744cbf605d5b4a00e3354659809e03b3cea93b7",
+        "14.png": "a0a49abefc14cf721928a1bc9744cbf605d5b4a00e3354659809e03b3cea93b7"
+      },
+      "dimensions": {
+        "width": 172,
+        "height": 144
+      }
+    },
+    {
+      "id": "5-154",
+      "name": "Meteormon",
+      "sprite_dir": "Meteormon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "meteormon.png",
+      "source_sheet_sha256": "11b25355c4fef21ecf3e42ced66143f2480b21f06b0f276363064a2fd22cb68b",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=insekimon",
+      "runtime_sha256": {
+        "0.png": "3b751765df0686ff9ff81a0ec45a22e7d3792446687d7fb39857fc5a5ecc5ace",
+        "1.png": "f4f41d1e962ee38b9262a7dccc4e53689f4a0b42499e35119e405025a35a965e",
+        "2.png": "f7a2765e40b5cb23dd69e1ea85bf96901a81ae61fb0e8900c8d617fb71bbe980",
+        "3.png": "5ab6ffdbfa31bd07af311d7bba37211d7c0905009bb4df22aaf45fc5fc0e77e7",
+        "4.png": "f7a2765e40b5cb23dd69e1ea85bf96901a81ae61fb0e8900c8d617fb71bbe980",
+        "5.png": "53a5ef3106afefdda63d68a55c47e661a740981709e4f2e6d793a1f0d7430f19",
+        "6.png": "53a5ef3106afefdda63d68a55c47e661a740981709e4f2e6d793a1f0d7430f19",
+        "7.png": "53a5ef3106afefdda63d68a55c47e661a740981709e4f2e6d793a1f0d7430f19",
+        "8.png": "7651198e296bf165fa517cddf7571b9c5b2d21e12fbe5642c078d8fdf1e3d755",
+        "9.png": "f7a2765e40b5cb23dd69e1ea85bf96901a81ae61fb0e8900c8d617fb71bbe980",
+        "10.png": "5ab6ffdbfa31bd07af311d7bba37211d7c0905009bb4df22aaf45fc5fc0e77e7",
+        "11.png": "d29c21d3f9060170e7b559a63f92cfddfa7dbdf511b7d4d0da4a32aeb12c9aa3",
+        "12.png": "d29c21d3f9060170e7b559a63f92cfddfa7dbdf511b7d4d0da4a32aeb12c9aa3",
+        "13.png": "fdd05fe2f9683841652aa8b443c2875f79bc62be144415f79438fa39ee4c827f",
+        "14.png": "fdd05fe2f9683841652aa8b443c2875f79bc62be144415f79438fa39ee4c827f"
+      },
+      "dimensions": {
+        "width": 168,
+        "height": 144
+      },
+      "canvas_size": [
+        168,
+        144
+      ],
+      "hashes": {
+        "0.png": "3b751765df0686ff9ff81a0ec45a22e7d3792446687d7fb39857fc5a5ecc5ace",
+        "1.png": "06521cf5b431dff4ffbbfa554b7852310f7463e95a97961a81ff964f284f2614",
+        "2.png": "f7a2765e40b5cb23dd69e1ea85bf96901a81ae61fb0e8900c8d617fb71bbe980",
+        "3.png": "5ab6ffdbfa31bd07af311d7bba37211d7c0905009bb4df22aaf45fc5fc0e77e7",
+        "4.png": "f7a2765e40b5cb23dd69e1ea85bf96901a81ae61fb0e8900c8d617fb71bbe980",
+        "5.png": "53a5ef3106afefdda63d68a55c47e661a740981709e4f2e6d793a1f0d7430f19",
+        "6.png": "53a5ef3106afefdda63d68a55c47e661a740981709e4f2e6d793a1f0d7430f19",
+        "7.png": "53a5ef3106afefdda63d68a55c47e661a740981709e4f2e6d793a1f0d7430f19",
+        "8.png": "7651198e296bf165fa517cddf7571b9c5b2d21e12fbe5642c078d8fdf1e3d755",
+        "9.png": "f7a2765e40b5cb23dd69e1ea85bf96901a81ae61fb0e8900c8d617fb71bbe980",
+        "10.png": "5ab6ffdbfa31bd07af311d7bba37211d7c0905009bb4df22aaf45fc5fc0e77e7",
+        "11.png": "d29c21d3f9060170e7b559a63f92cfddfa7dbdf511b7d4d0da4a32aeb12c9aa3",
+        "12.png": "d29c21d3f9060170e7b559a63f92cfddfa7dbdf511b7d4d0da4a32aeb12c9aa3",
+        "13.png": "fdd05fe2f9683841652aa8b443c2875f79bc62be144415f79438fa39ee4c827f",
+        "14.png": "fdd05fe2f9683841652aa8b443c2875f79bc62be144415f79438fa39ee4c827f"
+      }
+    },
+    {
+      "id": "5-155",
+      "name": "Taomon",
+      "sprite_dir": "Taomon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "taomon.png",
+      "source_sheet_sha256": "51134b5457ec5d01decc2c103f62138e8695a5893bb2e2711cc11bc60de725ee",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=taomon",
+      "runtime_sha256": {
+        "0.png": "034dd28df2d7d7b5346ec22691a0ce988ad8d6606e4b40f22859073f05e6ffd1",
+        "1.png": "db0ffb5442fa6c75d524cd2b79cfc0fecc09adff1a2211320ab5ae398fdaf762",
+        "2.png": "7e289c636adb1d7dce3078daef0e3e6d7851ef12b30f214007a46baf9ca819ae",
+        "3.png": "2b7d833ae3ee9cb9f3f6a3d789529367c613c90d070811cb9b23b555bdf03d8d",
+        "4.png": "7e289c636adb1d7dce3078daef0e3e6d7851ef12b30f214007a46baf9ca819ae",
+        "5.png": "72f34f4fe218243bb0252dd0ac8d4494a635912cb74fecbe76fff782573f91df",
+        "6.png": "72f34f4fe218243bb0252dd0ac8d4494a635912cb74fecbe76fff782573f91df",
+        "7.png": "72f34f4fe218243bb0252dd0ac8d4494a635912cb74fecbe76fff782573f91df",
+        "8.png": "cdba86db21fc395baa9c25e0de791d7a6715f1df01291243d90e81653aca4ab1",
+        "9.png": "7e289c636adb1d7dce3078daef0e3e6d7851ef12b30f214007a46baf9ca819ae",
+        "10.png": "2b7d833ae3ee9cb9f3f6a3d789529367c613c90d070811cb9b23b555bdf03d8d",
+        "11.png": "bcb509ed9fa7c8aa0b5fa7230eb1e02dc64d6740f26272a058a8f7d3a139be7e",
+        "12.png": "bcb509ed9fa7c8aa0b5fa7230eb1e02dc64d6740f26272a058a8f7d3a139be7e",
+        "13.png": "b686ade8d9cf7aa69ca0121522dfe8c04f9b3e7d49e765cd6849db8f16db6c2f",
+        "14.png": "b686ade8d9cf7aa69ca0121522dfe8c04f9b3e7d49e765cd6849db8f16db6c2f"
+      },
+      "dimensions": {
+        "width": 162,
+        "height": 144
+      }
+    },
+    {
+      "id": "5-156",
+      "name": "Polarbearmon",
+      "sprite_dir": "Polarbearmon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "polarbearmon.png",
+      "source_sheet_sha256": "6065a275e5adb01a24088d2ca8b7fb0902ceab225b964930df96e908876ab82f",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=polarbearmon",
+      "runtime_sha256": {
+        "0.png": "ff77959a8a1621551c8a3fd198bbbb3ee63c38273464e88c2a09bc914d45a48a",
+        "1.png": "35fc159df17e59e98114e1384a17ba058b6f816d517825bdded3924886672cf0",
+        "2.png": "76e926995f1b16991f1dc9ac02d9f8871597045b1a154a53f24e2676fc1fceff",
+        "3.png": "dbfdf430ad3c6952ee5038fdaf80da20687b34864f9e538f8f5eba23698ed282",
+        "4.png": "76e926995f1b16991f1dc9ac02d9f8871597045b1a154a53f24e2676fc1fceff",
+        "5.png": "029c64599ccbcee5adf1340a5174c3b8ec7de79351f584944f1010df15031b98",
+        "6.png": "029c64599ccbcee5adf1340a5174c3b8ec7de79351f584944f1010df15031b98",
+        "7.png": "029c64599ccbcee5adf1340a5174c3b8ec7de79351f584944f1010df15031b98",
+        "8.png": "ed4f2f365d91872e735c36a557ebe65c4e805819b751faa56814227320c4cef2",
+        "9.png": "76e926995f1b16991f1dc9ac02d9f8871597045b1a154a53f24e2676fc1fceff",
+        "10.png": "dbfdf430ad3c6952ee5038fdaf80da20687b34864f9e538f8f5eba23698ed282",
+        "11.png": "c5cd7a7313155b2c0568bf28d8b21eb9e6babf15cf192ba1016f2153e2751165",
+        "12.png": "c5cd7a7313155b2c0568bf28d8b21eb9e6babf15cf192ba1016f2153e2751165",
+        "13.png": "6e7138994a20cf030c2d4f71fe1dfaecf9dbd89f2745bddee44062cc4a6d9833",
+        "14.png": "6e7138994a20cf030c2d4f71fe1dfaecf9dbd89f2745bddee44062cc4a6d9833"
+      },
+      "dimensions": {
+        "width": 200,
+        "height": 144
+      }
+    },
+    {
+      "id": "6-151",
+      "name": "Zephagamon",
+      "sprite_dir": "Zephagamon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "Zephagamon.png",
+      "source_sheet_sha256": "8f20d03f2453f16fee3cc5ba3158bf60c690ac5a3185650880d6b63b07464cde",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=zephagamon",
+      "runtime_sha256": {
+        "0.png": "fb93ee322bc4e39af8a67cb5970820165395eea2051905fb7c6494690c44e683",
+        "1.png": "50401bb22dba9dfaae6a47d7f957b386860ed57128f6c53bb4148f4547437bb3",
+        "2.png": "765836e3bef69c21a6edf7b825cb4933bb5052bd9ea2c089e5eaa0e4fef0fb81",
+        "3.png": "53733c86676f02b9d5b30aed37fad903366076df65313c39ba8e33cd4abf9588",
+        "4.png": "765836e3bef69c21a6edf7b825cb4933bb5052bd9ea2c089e5eaa0e4fef0fb81",
+        "5.png": "d3d236a3db413123a61574f10387ab0dbe16aff4889e4bbdcf93b1978c835dd9",
+        "6.png": "d3d236a3db413123a61574f10387ab0dbe16aff4889e4bbdcf93b1978c835dd9",
+        "7.png": "d3d236a3db413123a61574f10387ab0dbe16aff4889e4bbdcf93b1978c835dd9",
+        "8.png": "2eb46d8981ebb51ea6a86b0f13c4be4ded96e8c1233b235538f14ad5eb2ffcdb",
+        "9.png": "765836e3bef69c21a6edf7b825cb4933bb5052bd9ea2c089e5eaa0e4fef0fb81",
+        "10.png": "53733c86676f02b9d5b30aed37fad903366076df65313c39ba8e33cd4abf9588",
+        "11.png": "470d0123e58396f5f3267bfa37899d6f79792a5dcfa599699047807406894589",
+        "12.png": "470d0123e58396f5f3267bfa37899d6f79792a5dcfa599699047807406894589",
+        "13.png": "f769d51f00fed15b87acfce58a57c14435f7fa0c4726026d2cdcb893e1bcc7cf",
+        "14.png": "f769d51f00fed15b87acfce58a57c14435f7fa0c4726026d2cdcb893e1bcc7cf"
+      },
+      "dimensions": {
+        "width": 202,
+        "height": 144
+      }
+    },
+    {
+      "id": "6-152",
+      "name": "Imperialdramon (Dragon Mode)",
+      "sprite_dir": "Imperialdramon (Dragon Mode)",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "imperialdramon_dragonmode.png",
+      "source_sheet_sha256": "623c74f39c11f882f2091e42a1b12475d9e26aef3440b2dff7ef68709905740d",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=imperialdramon",
+      "runtime_sha256": {
+        "0.png": "0753e0e0e6b3b015b25c2f5bc9dd22ebc578e85e187d88cf099dad5bab405364",
+        "1.png": "fe0f296138241278da1e83220751f11537185338fe3860965cf6ca5147aa4766",
+        "2.png": "e25551a3bab392dd304a7850f4d5e146df8414393e9842bd0716f8f563be58d8",
+        "3.png": "45a2c8b575382a54518f811958d60c1badde56a8c687038847947a78f1d8fa73",
+        "4.png": "e25551a3bab392dd304a7850f4d5e146df8414393e9842bd0716f8f563be58d8",
+        "5.png": "6839b76c2c70106f202cd397259684427a907b1cc6a080dfe327688b2f8b877e",
+        "6.png": "6839b76c2c70106f202cd397259684427a907b1cc6a080dfe327688b2f8b877e",
+        "7.png": "6839b76c2c70106f202cd397259684427a907b1cc6a080dfe327688b2f8b877e",
+        "8.png": "0f21c3eb053e764341579567ae68af84e03493029afa4c4d0f8ccb5a59a29969",
+        "9.png": "e25551a3bab392dd304a7850f4d5e146df8414393e9842bd0716f8f563be58d8",
+        "10.png": "45a2c8b575382a54518f811958d60c1badde56a8c687038847947a78f1d8fa73",
+        "11.png": "3e510e51fe5489082cf509d4c9ecad4e5016d64d3a3ebb56685e3c2b281fa1a9",
+        "12.png": "3e510e51fe5489082cf509d4c9ecad4e5016d64d3a3ebb56685e3c2b281fa1a9",
+        "13.png": "bdfde28257ca3405bee244bf9e8c02e2e2c430ea52f6c4ecbe092633181b3727",
+        "14.png": "bdfde28257ca3405bee244bf9e8c02e2e2c430ea52f6c4ecbe092633181b3727"
+      },
+      "dimensions": {
+        "width": 202,
+        "height": 144
+      }
+    },
+    {
+      "id": "6-153",
+      "name": "Sakuyamon",
+      "sprite_dir": "Sakuyamon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "sakuyamon.png",
+      "source_sheet_sha256": "63034e81ebad012e4b4377929c44036927cda9060cd76d68f75fabf5794e6659",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=sakuyamon",
+      "runtime_sha256": {
+        "0.png": "3b3403dadb5db8254b03d0d687538967dc9ccf8e5c5e528b372fe1aaa785de5b",
+        "1.png": "11dce4c4f63fb486ffbc92e1985c8f394fc6f37e36b1d969c8d781d06079cc8d",
+        "2.png": "a8fcb8edad92959990698e26b1cc7b5a3475bde61177cb4dec3bf883ca20747c",
+        "3.png": "01cf9f1a391d7e1c5608543a407330d6752d35b114aebcff80f68b871646ffd9",
+        "4.png": "a8fcb8edad92959990698e26b1cc7b5a3475bde61177cb4dec3bf883ca20747c",
+        "5.png": "2265b805e6d4f3f2fc5911130299dcf50065ad6b2a7ab0546f9aecc44c3bf8e6",
+        "6.png": "2265b805e6d4f3f2fc5911130299dcf50065ad6b2a7ab0546f9aecc44c3bf8e6",
+        "7.png": "2265b805e6d4f3f2fc5911130299dcf50065ad6b2a7ab0546f9aecc44c3bf8e6",
+        "8.png": "05d8ff6646a39656e587dc5f1ac8cde8e1d0e2e4b0aedda4011dd8dcced7680a",
+        "9.png": "a8fcb8edad92959990698e26b1cc7b5a3475bde61177cb4dec3bf883ca20747c",
+        "10.png": "01cf9f1a391d7e1c5608543a407330d6752d35b114aebcff80f68b871646ffd9",
+        "11.png": "12d443b9fd5ad3cd2562bb0eff72b6b5e12e3890102d86223c4ae09ab9703aa2",
+        "12.png": "12d443b9fd5ad3cd2562bb0eff72b6b5e12e3890102d86223c4ae09ab9703aa2",
+        "13.png": "8c4f7b2984ff4286a48e5bd29e7d61c8e1b2955772ec7316cf9e03acddfbec94",
+        "14.png": "8c4f7b2984ff4286a48e5bd29e7d61c8e1b2955772ec7316cf9e03acddfbec94"
+      },
+      "dimensions": {
+        "width": 174,
+        "height": 144
+      },
+      "canvas_size": [
+        174,
+        144
+      ],
+      "hashes": {
+        "0.png": "3b3403dadb5db8254b03d0d687538967dc9ccf8e5c5e528b372fe1aaa785de5b",
+        "1.png": "6b006163b394ed1a30cf9aecee7305af173f8a55c9c0f1d73af76134ae6d0fdb",
+        "2.png": "a8fcb8edad92959990698e26b1cc7b5a3475bde61177cb4dec3bf883ca20747c",
+        "3.png": "01cf9f1a391d7e1c5608543a407330d6752d35b114aebcff80f68b871646ffd9",
+        "4.png": "a8fcb8edad92959990698e26b1cc7b5a3475bde61177cb4dec3bf883ca20747c",
+        "5.png": "2265b805e6d4f3f2fc5911130299dcf50065ad6b2a7ab0546f9aecc44c3bf8e6",
+        "6.png": "2265b805e6d4f3f2fc5911130299dcf50065ad6b2a7ab0546f9aecc44c3bf8e6",
+        "7.png": "2265b805e6d4f3f2fc5911130299dcf50065ad6b2a7ab0546f9aecc44c3bf8e6",
+        "8.png": "05d8ff6646a39656e587dc5f1ac8cde8e1d0e2e4b0aedda4011dd8dcced7680a",
+        "9.png": "a8fcb8edad92959990698e26b1cc7b5a3475bde61177cb4dec3bf883ca20747c",
+        "10.png": "01cf9f1a391d7e1c5608543a407330d6752d35b114aebcff80f68b871646ffd9",
+        "11.png": "12d443b9fd5ad3cd2562bb0eff72b6b5e12e3890102d86223c4ae09ab9703aa2",
+        "12.png": "12d443b9fd5ad3cd2562bb0eff72b6b5e12e3890102d86223c4ae09ab9703aa2",
+        "13.png": "8c4f7b2984ff4286a48e5bd29e7d61c8e1b2955772ec7316cf9e03acddfbec94",
+        "14.png": "8c4f7b2984ff4286a48e5bd29e7d61c8e1b2955772ec7316cf9e03acddfbec94"
+      }
+    },
+    {
+      "id": "6-154",
+      "name": "Hydramon",
+      "sprite_dir": "Hydramon",
+      "artwork_source": "generated with identity and style references",
+      "model": "gpt-image-2.6",
+      "source_sheet": "hydramon.png",
+      "source_sheet_sha256": "dd526e7c39928bbe919ad98b896bada4d6158bfbe06a445f405539fe5b88f33f",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=hydramon",
+      "runtime_sha256": {
+        "0.png": "59b545611684c515820d62994a03ebbd652e44119c677e92f0cdb64147667bea",
+        "1.png": "4c2e113951eb1e64b0fe25e7db5387d29ded9f1684906801717babf86532ef19",
+        "2.png": "5aadba999b17f332e29960a89dacc0752da8fb0a50a3f6d9361a91711b525d57",
+        "3.png": "fb412b5a6fd48874a23f054e1f41376abb84520281ec1e7d06b335d1984eb787",
+        "4.png": "5aadba999b17f332e29960a89dacc0752da8fb0a50a3f6d9361a91711b525d57",
+        "5.png": "1848deb39a4320dd4c4c75a7d051f3daa1fb737cc0388be476c590fe5f87b9dd",
+        "6.png": "1848deb39a4320dd4c4c75a7d051f3daa1fb737cc0388be476c590fe5f87b9dd",
+        "7.png": "1848deb39a4320dd4c4c75a7d051f3daa1fb737cc0388be476c590fe5f87b9dd",
+        "8.png": "4b6a6a87dc1cfae569e3d32f3004165bdec86badb57ca397bf37685d268d36ef",
+        "9.png": "5aadba999b17f332e29960a89dacc0752da8fb0a50a3f6d9361a91711b525d57",
+        "10.png": "fb412b5a6fd48874a23f054e1f41376abb84520281ec1e7d06b335d1984eb787",
+        "11.png": "7c3c9db53c6d85ea23cb2a2267a9e8c3f0258b29fbb24b44bb429d82f176cc10",
+        "12.png": "7c3c9db53c6d85ea23cb2a2267a9e8c3f0258b29fbb24b44bb429d82f176cc10",
+        "13.png": "eb903991df6736a21bbcf9170397f24e8b11298dabb7b48db3b15853552b37ec",
+        "14.png": "eb903991df6736a21bbcf9170397f24e8b11298dabb7b48db3b15853552b37ec"
+      },
+      "dimensions": {
+        "width": 202,
+        "height": 144
+      }
+    },
+    {
+      "id": "7-046",
+      "name": "Cernumon",
+      "sprite_dir": "Cernumon",
+      "artwork_source": "user-provided accepted sheet",
+      "model": null,
+      "source_sheet": "Cernumon.png",
+      "source_sheet_sha256": "1d281e273cba7af8a331ef4e2705bb5359eeb95a19007a2b5b1d1b51daddd09f",
+      "identity_reference": "https://digimon.net/reference_en/detail.php?directory_name=cerunumon",
+      "runtime_sha256": {
+        "0.png": "ee1d587a9b69c233203fd998ddb0dca41f27d544a02bb4dc452e82b08ebb1fc6",
+        "1.png": "469e79947465eb9125637babb82e6a53495752e3c0ca14713cd42f1835d5c8b8",
+        "2.png": "c115651f1263d332127ac863c68be6ea64c701b295cf82c7058ebd295a29488e",
+        "3.png": "e5c67ccd8d5bf161c98d30909ffd67732bb187cfdb703ead2f3af47a3777c4ad",
+        "4.png": "c115651f1263d332127ac863c68be6ea64c701b295cf82c7058ebd295a29488e",
+        "5.png": "6820a124ee34b998632b03815d81e37f892262d1e41786e2fb6f31863e195e23",
+        "6.png": "6820a124ee34b998632b03815d81e37f892262d1e41786e2fb6f31863e195e23",
+        "7.png": "6820a124ee34b998632b03815d81e37f892262d1e41786e2fb6f31863e195e23",
+        "8.png": "85081cf03ba1065e908577ac7c821fff144591a5214e2cb4886b2029b221331e",
+        "9.png": "c115651f1263d332127ac863c68be6ea64c701b295cf82c7058ebd295a29488e",
+        "10.png": "e5c67ccd8d5bf161c98d30909ffd67732bb187cfdb703ead2f3af47a3777c4ad",
+        "11.png": "3e069250a7cae1814de9d9600bb5aabecd298e1144dc91d644d57e9f0a1e298e",
+        "12.png": "3e069250a7cae1814de9d9600bb5aabecd298e1144dc91d644d57e9f0a1e298e",
+        "13.png": "a9136899aa474699716ab41e6076519bb2b65b61b1606f67292238e968092778",
+        "14.png": "a9136899aa474699716ab41e6076519bb2b65b61b1606f67292238e968092778"
+      },
+      "dimensions": {
+        "width": 198,
+        "height": 144
+      }
+    }
+  ],
+  "runtime_dimensions_note": "Height locked at 144; width >= 162 (widened up to 192 for wide Stage 4-6 stances so stage heights stay proportional)"
+}

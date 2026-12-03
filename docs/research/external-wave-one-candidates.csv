@@ -1,0 +1,21 @@
+species,node_id,stage,identity_candidate_source,runtime_art_source,approved_unique_poses,runtime_slots,width,height,status
+Pteromon,3-086,3,hd,gpt-image-2.6,8,15,162,144,installed
+Galemon,4-153,4,hd,gpt-image-2.6,8,15,162,144,installed
+GrandGalemon,5-151,5,hd,gpt-image-2.6,8,15,162,144,installed
+Zephagamon,6-151,6,hd,gpt-image-2.6,8,15,162,144,installed
+Cernumon,7-046,7,hd,user-provided accepted sheet (model unrecorded),8,15,162,144,installed
+Hi-Commandramon,4-154,4,up,gpt-image-2.6,8,15,162,144,installed
+Tankdramon,5-152,5,up,user-provided accepted sheet (model unrecorded),8,15,162,144,installed
+Espimon,3-087,3,up,user-provided accepted sheet (model unrecorded),8,15,162,144,installed
+HoverEspimon,4-155,4,up,gpt-image-2.6,8,15,162,144,installed
+Solarmon,3-088,3,up,gpt-image-2.6,8,15,162,144,installed
+Gigadramon,5-153,5,up,gpt-image-2.6,8,15,162,144,installed
+Icemon,4-156,4,up,gpt-image-2.6,8,15,162,144,installed
+Meteormon,5-154,5,up,gpt-image-2.6,8,15,162,144,installed
+Leafmon,1-032,1,up,gpt-image-2.6,8,15,162,144,installed
+Imperialdramon (Dragon Mode),6-152,6,up,gpt-image-2.6,8,15,162,144,installed
+Kyubimon,4-157,4,up,gpt-image-2.6,8,15,162,144,installed
+Taomon,5-155,5,up,gpt-image-2.6,8,15,162,144,installed
+Sakuyamon,6-153,6,up,gpt-image-2.6,8,15,162,144,installed
+Hydramon,6-154,6,up,gpt-image-2.6,8,15,162,144,installed
+Polarbearmon,5-156,5,up,gpt-image-2.6,8,15,162,144,installed

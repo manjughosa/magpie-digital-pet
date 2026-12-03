@@ -1,0 +1,10919 @@
+[
+  {
+    "name": "Achillesmon",
+    "path": "assets/monsters_hidef/Achillesmon_dmc.zip",
+    "sha": "3b3b229b2ed7b501cc4913391902c106260cc1fa",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Agumon (2006 Anime Version)",
+    "path": "assets/monsters_hidef/Agumon (2006 Anime Version)_dmc.zip",
+    "sha": "a17dc7fe79b915c2bfe98b124e950ef9b681f251",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Ajatarmon",
+    "path": "assets/monsters_hidef/Ajatarmon_dmc.zip",
+    "sha": "8bf51d69e6f4d8b249e545bf4bc00eb39a36151a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Amphimon",
+    "path": "assets/monsters_hidef/Amphimon_dmc.zip",
+    "sha": "20a9b070347521b59d8f4e8e9c70892a3a7653a9",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Angoramon",
+    "path": "assets/monsters_hidef/Angoramon_dmc.zip",
+    "sha": "faeb268ea1a9863c3712fa3f77fb9609cadc9bfe",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Antylamon (Deva)",
+    "path": "assets/monsters_hidef/Antylamon (Deva)_dmc.zip",
+    "sha": "bb58a11524e1134d85de99d4c925d6196eb1edf5",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Arbormon",
+    "path": "assets/monsters_hidef/Arbormon_dmc.zip",
+    "sha": "afcc7262df65d6881840743be0d797074d49c0e5",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Arcturusmon",
+    "path": "assets/monsters_hidef/Arcturusmon_dmc.zip",
+    "sha": "9b1f3a6ce181091a6358917d185d261cf1842db7",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "ArkhaiAngemon",
+    "path": "assets/monsters_hidef/ArkhaiAngemon_dmc.zip",
+    "sha": "0cac976ce7804782410da0e77b6993a1471cbbde",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Arresterdramon_ Superior Mode",
+    "path": "assets/monsters_hidef/Arresterdramon_ Superior Mode_dmc.zip",
+    "sha": "c94af1bafde1cdd2ffe2f4373146e105713cd5f3",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "AtlurBallistamon",
+    "path": "assets/monsters_hidef/AtlurBallistamon_dmc.zip",
+    "sha": "1d8c1c9661faa864c0df4e79920b0e056b3a2714",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Ballistamon",
+    "path": "assets/monsters_hidef/Ballistamon_dmc.zip",
+    "sha": "769a48eb0db098cbe566d6547d424aa328f2fa9f",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "BanchoStingmon",
+    "path": "assets/monsters_hidef/BanchoStingmon_dmc.zip",
+    "sha": "9685b7be9257ba758f77b1f574bab6cd320f4cac",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Bastemon",
+    "path": "assets/monsters_hidef/Bastemon_dmc.zip",
+    "sha": "0b175c49899449a73ed03444be1def7661fc9298",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Bearmon",
+    "path": "assets/monsters_hidef/Bearmon_dmc.zip",
+    "sha": "3b7c026177b54e272adc04656edaec82ecb912ed",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Beelzemon (2010 Anime Version)",
+    "path": "assets/monsters_hidef/Beelzemon (2010 Anime Version)_dmc.zip",
+    "sha": "bc1ef781116c53335193a68ffaa90b32606c5d2a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Beetlemon",
+    "path": "assets/monsters_hidef/Beetlemon_dmc.zip",
+    "sha": "128c5ea84800cacf9d7884c1c656a95a9f8e8af2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "BetelGammamon",
+    "path": "assets/monsters_hidef/BetelGammamon_dmc.zip",
+    "sha": "4b00ab9fa538ba0b7a3dba30fe6bea44e5799b2e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "BigUkkomon",
+    "path": "assets/monsters_hidef/BigUkkomon_dmc.zip",
+    "sha": "257fd44a231265a2cb3281b50b9e0d604ba1d675",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "BlackGatomon Uver.",
+    "path": "assets/monsters_hidef/BlackGatomon Uver._dmc.zip",
+    "sha": "cb025a9f90ec4e44f18ac2a8a2716c11d3c4c701",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "BlackKingNumemon",
+    "path": "assets/monsters_hidef/BlackKingNumemon_dmc.zip",
+    "sha": "54cca92265ebe33cf330f27ed6caba4d282c753e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "BladeKuwagamon",
+    "path": "assets/monsters_hidef/BladeKuwagamon_dmc.zip",
+    "sha": "447f42973e74ebe2fec7579b3db9a9087b402a8a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Blastmon",
+    "path": "assets/monsters_hidef/Blastmon_dmc.zip",
+    "sha": "81996d65947ede02932b9c0c1d49542326cfffa7",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Bloomlordmon",
+    "path": "assets/monsters_hidef/Bloomlordmon_dmc.zip",
+    "sha": "ed3d1a9b13037faf825817a7d4c3dfed621ef52e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Bokomon",
+    "path": "assets/monsters_hidef/Bokomon_dmc.zip",
+    "sha": "558521ec7da5cbc18945a481d078586af5ca6a8e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Bombermon",
+    "path": "assets/monsters_hidef/Bombermon_dmc.zip",
+    "sha": "25e4bd36bba13e0753123f91c9a42cffb0eb4780",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Bommon",
+    "path": "assets/monsters_hidef/Bommon_dmc.zip",
+    "sha": "b82e351126565398052422b0c7a810dd22f3e3b6",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Bosamon",
+    "path": "assets/monsters_hidef/Bosamon_dmc.zip",
+    "sha": "b47c5ea3ba42b7bc4363b92c7b191ebcbba80d55",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Bowmon",
+    "path": "assets/monsters_hidef/Bowmon_dmc.zip",
+    "sha": "959826f44f138905c2d8fb1709ae27f978c0e5e2",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1,
+        3,
+        5,
+        7
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Brachiomon",
+    "path": "assets/monsters_hidef/Brachiomon_dmc.zip",
+    "sha": "610de9f1f3ed96c0cd52f678ac744e284a1f3b57",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Brigadramon",
+    "path": "assets/monsters_hidef/Brigadramon_dmc.zip",
+    "sha": "f96d58ac42713e64c6c1a8f462cf14b35a267c5c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Bucchiemon (Green)",
+    "path": "assets/monsters_hidef/Bucchiemon (Green)_dmc.zip",
+    "sha": "c59f2d88cb1545b7557b8a403c26f06582ad1407",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Bucchiemon",
+    "path": "assets/monsters_hidef/Bucchiemon_dmc.zip",
+    "sha": "add09f8e065915d7dfa9e4af70b9542d55cbe46e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Calmaramon",
+    "path": "assets/monsters_hidef/Calmaramon_dmc.zip",
+    "sha": "a6f152664276faf27dde98aefa026cd335d526da",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Cannondramon",
+    "path": "assets/monsters_hidef/Cannondramon_dmc.zip",
+    "sha": "9dd650d657f00b7351b010cddd1b449e0d2e90b2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Canoweissmon",
+    "path": "assets/monsters_hidef/Canoweissmon_dmc.zip",
+    "sha": "b16b24f2b1fc1f3006a1e213c864a521e4f39ea8",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Cargodramon",
+    "path": "assets/monsters_hidef/Cargodramon_dmc.zip",
+    "sha": "6022551207621f56fbe472b559d9448262db8035",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Caturamon",
+    "path": "assets/monsters_hidef/Caturamon_dmc.zip",
+    "sha": "86974da8bf78702ebf27ece9588aa520c8d19439",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Cernumon",
+    "path": "assets/monsters_hidef/Cernumon_dmc.zip",
+    "sha": "3c0b6e9b069f2a36bf49a36198147c3aa5e9a8df",
+    "files": 12,
+    "unique": 10,
+    "sizes": [
+      [
+        64,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Chamblemon",
+    "path": "assets/monsters_hidef/Chamblemon_dmc.zip",
+    "sha": "09ae044da58d5b4898509580ae96635cbd0066ac",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "ChaosGallantmon",
+    "path": "assets/monsters_hidef/ChaosGallantmon_dmc.zip",
+    "sha": "231b7404970620bc7971f2edb31805087aac4430",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Cherubimon (Black)",
+    "path": "assets/monsters_hidef/Cherubimon (Black)_dmc.zip",
+    "sha": "f42144fbab290347d73deacae42e526d9c940024",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Chirinmon",
+    "path": "assets/monsters_hidef/Chirinmon_dmc.zip",
+    "sha": "775b3068ec0b8331707aaca8aeaf6bea47307f9e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Climbmon",
+    "path": "assets/monsters_hidef/Climbmon_dmc.zip",
+    "sha": "faa3483d7ef76fc34d27ffba6fef335602d640b1",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Commandramon",
+    "path": "assets/monsters_hidef/Commandramon_dmc.zip",
+    "sha": "809059920d95d6d2efb9c97a5a846b54848ce6f5",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Crowmon (2006 Anime Version)",
+    "path": "assets/monsters_hidef/Crowmon (2006 Anime Version)_dmc.zip",
+    "sha": "7aed1c20235fc564fee8024791ee7c3434b02747",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Cthyllamon",
+    "path": "assets/monsters_hidef/Cthyllamon_dmc.zip",
+    "sha": "8b1d6414878437a306f476d6fe3fe5c81b08bf25",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Curimon",
+    "path": "assets/monsters_hidef/Curimon_dmc.zip",
+    "sha": "c7db2b4808d2080f8cc63e8ca8df6217a37265fd",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Cyberdramon (Xros Wars)",
+    "path": "assets/monsters_hidef/Cyberdramon (Xros Wars)_dmc.zip",
+    "sha": "0510ba6ca802cfb987c5e84ebe5e84cc8f40187c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Daipenmon",
+    "path": "assets/monsters_hidef/Daipenmon_dmc.zip",
+    "sha": "360b0cf379957dcabddb1d374ee5fdc3e3f7c139",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Destromon",
+    "path": "assets/monsters_hidef/Destromon_dmc.zip",
+    "sha": "577f32ba0ffab06f5564965d3f3cf34c6026d443",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Devitamamon",
+    "path": "assets/monsters_hidef/Devitamamon_dmc.zip",
+    "sha": "018afd77e22113097214694287378ff89ebb8cb4",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "DexDoruGreymon",
+    "path": "assets/monsters_hidef/DexDoruGreymon_dmc.zip",
+    "sha": "0b8571bcdf0d2f2b6a87b6fe8b554c87fe8e8553",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "DexDorugamon",
+    "path": "assets/monsters_hidef/DexDorugamon_dmc.zip",
+    "sha": "6102f957c32ddeab25b0f8d2dc27b1bf8099faa6",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "DexDorugoramon",
+    "path": "assets/monsters_hidef/DexDorugoramon_dmc.zip",
+    "sha": "ce194725b12e931d2d2a5e3229be083b8cc8bac5",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Diarbbitmon",
+    "path": "assets/monsters_hidef/Diarbbitmon_dmc.zip",
+    "sha": "922b2cfa1ad2bf6fe3ee5ca072930898bf5ca3ca",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Digmon",
+    "path": "assets/monsters_hidef/Digmon_dmc.zip",
+    "sha": "663281cd368219e25fcd6db132e5e33ae5a54065",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Divemon",
+    "path": "assets/monsters_hidef/Divemon_dmc.zip",
+    "sha": "7512fa8f3017ac9e2e22e5f76a2c225128a0abaf",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Doggymon",
+    "path": "assets/monsters_hidef/Doggymon_dmc.zip",
+    "sha": "6483a2fcfa49b4b9536e433f6428ca28e014180c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Dominimon",
+    "path": "assets/monsters_hidef/Dominimon_dmc.zip",
+    "sha": "eecf2183ca93df506fc664d165d440c92232e9f2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Dorulumon",
+    "path": "assets/monsters_hidef/Dorulumon_dmc.zip",
+    "sha": "5df29c7851721b1ec5cd293b2f26f1507cfad871",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Doumon",
+    "path": "assets/monsters_hidef/Doumon_dmc.zip",
+    "sha": "2a0dbacc9e0fcd7b8dadda3a54e201c7ff234615",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Espimon",
+    "path": "assets/monsters_hidef/Espimon_dmc.zip",
+    "sha": "afd296f0e18bcf8a628973c3c16d749d049f8efc",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Exermon",
+    "path": "assets/monsters_hidef/Exermon_dmc.zip",
+    "sha": "4c511ac966b4c1287c57718a28c84fce2a505fd4",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Falcomon (2006 Anime Version)",
+    "path": "assets/monsters_hidef/Falcomon (2006 Anime Version)_dmc.zip",
+    "sha": "4001ba1e8d28adeeb5e2f7c786579602c81d405a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Fenriloogamon_ Takemikazuchi",
+    "path": "assets/monsters_hidef/Fenriloogamon_ Takemikazuchi_dmc.zip",
+    "sha": "fd9a50ca985f06615a3ec8d7f532226aaca55125",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Fenriloogamon",
+    "path": "assets/monsters_hidef/Fenriloogamon_dmc.zip",
+    "sha": "6e886ead09cf70ab820e418a5aab97a20faba197",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Feresmon",
+    "path": "assets/monsters_hidef/Feresmon_dmc.zip",
+    "sha": "fbb47cb1780ab6ab8287539ebe31bccbad2ddd35",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Flamedramon",
+    "path": "assets/monsters_hidef/Flamedramon_dmc.zip",
+    "sha": "e49edb6b7419fb534129885b5b84a92cec052a9c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Flamemon",
+    "path": "assets/monsters_hidef/Flamemon_dmc.zip",
+    "sha": "3b1d71a1e51469b7895ae89d452618cb337de137",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Frimon",
+    "path": "assets/monsters_hidef/Frimon_dmc.zip",
+    "sha": "154e50ddec30cfb4f20cf60366b23bdb04f8a763",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "FrosVelgrmon",
+    "path": "assets/monsters_hidef/FrosVelgrmon_dmc.zip",
+    "sha": "cd599624e1122350221738ca16158409ba84e952",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Frozomon",
+    "path": "assets/monsters_hidef/Frozomon_dmc.zip",
+    "sha": "765c75d22c3e878159c21bbffb1329a5e6b9f4a2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Fumamon",
+    "path": "assets/monsters_hidef/Fumamon_dmc.zip",
+    "sha": "0da11c1ee18913cc1db2181c6496ccddc4bef1bd",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "FunBeemon",
+    "path": "assets/monsters_hidef/FunBeemon_dmc.zip",
+    "sha": "4b942ce918007c743ec3d4e89d6831c53e2d3750",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Fusamon",
+    "path": "assets/monsters_hidef/Fusamon_dmc.zip",
+    "sha": "00bdb1737f7fd3c9f5ac24b2a744bc2062e15abb",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1,
+        3,
+        5,
+        7
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Gabumon (Black)",
+    "path": "assets/monsters_hidef/Gabumon (Black)_dmc.zip",
+    "sha": "8599369121714bb9b07020304886660e18e84b08",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Galacticmon",
+    "path": "assets/monsters_hidef/Galacticmon_dmc.zip",
+    "sha": "f6008ae93cd8c8f3c9e9b897988a5df5e09ad18a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Galemon",
+    "path": "assets/monsters_hidef/Galemon_dmc.zip",
+    "sha": "df5469bb193ca380aca4186f4097295652e811b6",
+    "files": 12,
+    "unique": 10,
+    "sizes": [
+      [
+        62,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Gallantmon_ Crimson Mode",
+    "path": "assets/monsters_hidef/Gallantmon_ Crimson Mode_dmc.zip",
+    "sha": "954cd44efd0361603a474bf8e006ef0a362dbab0",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Gammamon",
+    "path": "assets/monsters_hidef/Gammamon_dmc.zip",
+    "sha": "5d066a6bccf279a8c4a63e216e9726177a673946",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Garurumon (Black)",
+    "path": "assets/monsters_hidef/Garurumon (Black)_dmc.zip",
+    "sha": "5517d39e33a39f69bc7641b7ae5adc60d68daf4a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Gatomon (Child)",
+    "path": "assets/monsters_hidef/Gatomon (Child)_dmc.zip",
+    "sha": "d75dd4bc0f1f69f6f259b5acc51235dfe90ee3cd",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Ghilliedhumon",
+    "path": "assets/monsters_hidef/Ghilliedhumon_dmc.zip",
+    "sha": "7be7058e67c2159efa35d65e24af6bd6516d26c2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Ghoulmon (Black)",
+    "path": "assets/monsters_hidef/Ghoulmon (Black)_dmc.zip",
+    "sha": "39ff250c572d95ce3261651634bfa8d26c731cec",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Gigadramon",
+    "path": "assets/monsters_hidef/Gigadramon_dmc.zip",
+    "sha": "eedf9f4d6e775632aef066d504bbf7aded864432",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Gigasmon",
+    "path": "assets/monsters_hidef/Gigasmon_dmc.zip",
+    "sha": "3e598cc27acaa3d4079d8b08ffb4ea7744426755",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "GoldVeedramon",
+    "path": "assets/monsters_hidef/GoldVeedramon_dmc.zip",
+    "sha": "6a9734dc691587ea090d98a8ec009294faa43c75",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Gorillamon",
+    "path": "assets/monsters_hidef/Gorillamon_dmc.zip",
+    "sha": "6837e95c068db5619c4d7250237418299b649181",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "GrandGalemon",
+    "path": "assets/monsters_hidef/GrandGalemon_dmc.zip",
+    "sha": "dae60b0ad66aac752f396fb81f295da2b1f9288d",
+    "files": 12,
+    "unique": 10,
+    "sizes": [
+      [
+        64,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ]
+    ]
+  },
+  {
+    "name": "GrapLeomon",
+    "path": "assets/monsters_hidef/GrapLeomon_dmc.zip",
+    "sha": "22fe4746d68f9e1395ecebba9cb48f0207413b65",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Greymon (Blue)",
+    "path": "assets/monsters_hidef/Greymon (Blue)_dmc.zip",
+    "sha": "73225c529acf972d9764e436c30bd4bc4aed7f83",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Grizzlymon",
+    "path": "assets/monsters_hidef/Grizzlymon_dmc.zip",
+    "sha": "38ae37f54c6865163bb3ea06b07c346241902701",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Growlmon (Orange)",
+    "path": "assets/monsters_hidef/Growlmon (Orange)_dmc.zip",
+    "sha": "ed9e8953eb496844a3835507e073069ec4f29eb7",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Grumblemon",
+    "path": "assets/monsters_hidef/Grumblemon_dmc.zip",
+    "sha": "4df4a82c62929210dfa69c4f3a61dc629648d3ff",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "GulusGammamon",
+    "path": "assets/monsters_hidef/GulusGammamon_dmc.zip",
+    "sha": "49f8010103bcc271b4564e840465d11594347096",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Gumdramon",
+    "path": "assets/monsters_hidef/Gumdramon_dmc.zip",
+    "sha": "4086aa63e2c5908ddf9efb609a250e0d315658e4",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Gurimon",
+    "path": "assets/monsters_hidef/Gurimon_dmc.zip",
+    "sha": "a91d0972ec6cef3e0095c5f7aa2cf7576a12683e",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Gyuukimon",
+    "path": "assets/monsters_hidef/Gyuukimon_dmc.zip",
+    "sha": "12a18db3fedff70039ee01fff3045ea330079cfd",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Halsemon",
+    "path": "assets/monsters_hidef/Halsemon_dmc.zip",
+    "sha": "00465daf727459a48b7b7304cc3d64719a478dad",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Harpymon",
+    "path": "assets/monsters_hidef/Harpymon_dmc.zip",
+    "sha": "4ff659e189279d1426765ad6e9a031ff1b05e143",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Helloogarmon",
+    "path": "assets/monsters_hidef/Helloogarmon_dmc.zip",
+    "sha": "a7f9e0c762a86cdb6943ae6c57d72573b8f8c43e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Hi-Commandramon",
+    "path": "assets/monsters_hidef/Hi-Commandramon_dmc.zip",
+    "sha": "b81906362cdd367aaf85764fb44bedeaba04c3f9",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "HoverEspimon",
+    "path": "assets/monsters_hidef/HoverEspimon_dmc.zip",
+    "sha": "7752373adbb1e0798c380d042b8e3d2188a08b89",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Huankunmon",
+    "path": "assets/monsters_hidef/Huankunmon_dmc.zip",
+    "sha": "50de10cf7f1bac5bbcc58d78e2c63bfb433b2bf2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Hydramon",
+    "path": "assets/monsters_hidef/Hydramon_dmc.zip",
+    "sha": "7f029405e27bf6625bda12b69e1d0d8fddcaf4e1",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Ice Devimon",
+    "path": "assets/monsters_hidef/Ice Devimon_dmc.zip",
+    "sha": "333f98bb19cadcba0e1667520466e0502718dc34",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "IceDevimon",
+    "path": "assets/monsters_hidef/IceDevimon_dmc.zip",
+    "sha": "333f98bb19cadcba0e1667520466e0502718dc34",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "IceLeomon (X Antibody)",
+    "path": "assets/monsters_hidef/IceLeomon (X Antibody)_dmc.zip",
+    "sha": "188433ca2098aad66ea7dee9907b8f1914e2947f",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "IceLeomon",
+    "path": "assets/monsters_hidef/IceLeomon_dmc.zip",
+    "sha": "af8f845deb80be892de8112b90f0b4b25d8cbb24",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Icemon",
+    "path": "assets/monsters_hidef/Icemon_dmc.zip",
+    "sha": "6b0e4e27b1bc0d345f3704b91f82264473c3ffaf",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Imperialdramon_ Dragon Mode",
+    "path": "assets/monsters_hidef/Imperialdramon_ Dragon Mode_dmc.zip",
+    "sha": "b896b3a562aeaa8afcbaedea1a43252da0287167",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Indramon",
+    "path": "assets/monsters_hidef/Indramon_dmc.zip",
+    "sha": "6cacf13ab77daa55a0a098b7d7eedfd62404db5f",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "JaegerDorulumon",
+    "path": "assets/monsters_hidef/JaegerDorulumon_dmc.zip",
+    "sha": "81bcdc64660146017ee1417d0c2c4688b29818e6",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Jellymon",
+    "path": "assets/monsters_hidef/Jellymon_dmc.zip",
+    "sha": "e6240445d2f1f40904ac010699a6747d18c39d26",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "JetSilphymon",
+    "path": "assets/monsters_hidef/JetSilphymon_dmc.zip",
+    "sha": "6882c4858180d7499cc41a7259789ed3d25b9810",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Jokermon",
+    "path": "assets/monsters_hidef/Jokermon_dmc.zip",
+    "sha": "e1f99099044653260a33c1aa4565764771fdeae0",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Justimon_ Accel Arm",
+    "path": "assets/monsters_hidef/Justimon_ Accel Arm_dmc.zip",
+    "sha": "2c46dfd50a8087e6c22e73f25c978a0c664f98c5",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Justimon_ Critical Arm",
+    "path": "assets/monsters_hidef/Justimon_ Critical Arm_dmc.zip",
+    "sha": "181b78178dac33bf12e0d310d29539e010539bb2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "KausGammamon",
+    "path": "assets/monsters_hidef/KausGammamon_dmc.zip",
+    "sha": "70d9d86ce069755bb6dbf87bb6ff6e6624e90851",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kazemon",
+    "path": "assets/monsters_hidef/Kazemon_dmc.zip",
+    "sha": "edc666fce6a3e45712f5a3776a2f6e799a5ed6fb",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kinkakumon",
+    "path": "assets/monsters_hidef/Kinkakumon_dmc.zip",
+    "sha": "70a47d92c18b9305a7a8c86cc93a37b756793d0c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "KoDokugumon",
+    "path": "assets/monsters_hidef/KoDokugumon_dmc.zip",
+    "sha": "05dd144a71b5168e948f030601ceda5eb074153a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "KoKabuterimon",
+    "path": "assets/monsters_hidef/KoKabuterimon_dmc.zip",
+    "sha": "0864ff6dd2e989422fec8fef5f07a5faf729d6f8",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kongoumon",
+    "path": "assets/monsters_hidef/Kongoumon_dmc.zip",
+    "sha": "6ac8ab60d66cf1bbed8d9f49153ad9ffd6d5901f",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Korikakumon",
+    "path": "assets/monsters_hidef/Korikakumon_dmc.zip",
+    "sha": "71847546e02789df30eca67226e0b8f055787c1d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kudamon",
+    "path": "assets/monsters_hidef/Kudamon_dmc.zip",
+    "sha": "923ca4b7a17b40ce033ff08639775eeb5d5628d1",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kumamon",
+    "path": "assets/monsters_hidef/Kumamon_dmc.zip",
+    "sha": "a1dbfc00f3fdc6fc7c98b92e58a1a0dda55ff162",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kumbhiramon",
+    "path": "assets/monsters_hidef/Kumbhiramon_dmc.zip",
+    "sha": "b5bc0aef14d5c81d89ed59f077e4596c30e109ef",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kuzuhamon Maid Mode",
+    "path": "assets/monsters_hidef/Kuzuhamon Maid Mode_dmc.zip",
+    "sha": "93e1b3d814a857f2868966f29d2138a1068e5bdb",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kuzuhamon",
+    "path": "assets/monsters_hidef/Kuzuhamon_dmc.zip",
+    "sha": "b2a4072b0854ed6269b842e82fd9721c9be67edb",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kyubimon",
+    "path": "assets/monsters_hidef/Kyubimon_dmc.zip",
+    "sha": "8181014bdc9e7b92c5cad28d2e6f4734d4309ddd",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Kyukimon",
+    "path": "assets/monsters_hidef/Kyukimon_dmc.zip",
+    "sha": "7d30f2c778c848e43f759f3ab3c91b20df8ffb28",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Lamortmon",
+    "path": "assets/monsters_hidef/Lamortmon_dmc.zip",
+    "sha": "bd2eb14bfdf5f8eeb9b2fee8717e103e94144faf",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Lanamon",
+    "path": "assets/monsters_hidef/Lanamon_dmc.zip",
+    "sha": "8ef7b90139564ad02aa59bd237292c057ad62778",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Leafmon",
+    "path": "assets/monsters_hidef/Leafmon_dmc.zip",
+    "sha": "bd7f2cda77a598c884d8908178e7fb5fa329f094",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Liamon",
+    "path": "assets/monsters_hidef/Liamon_dmc.zip",
+    "sha": "1de76555a0dc58481b80b5b7037175ab21578b4d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Lighdramon",
+    "path": "assets/monsters_hidef/Lighdramon_dmc.zip",
+    "sha": "7abb22df8dd91d95e47b57342c5a2551fcbde7b4",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Liollmon",
+    "path": "assets/monsters_hidef/Liollmon_dmc.zip",
+    "sha": "85c06c43ccb5e99b5503f7ab3649f6886ae7ecd1",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Loogamon",
+    "path": "assets/monsters_hidef/Loogamon_dmc.zip",
+    "sha": "8cf0756c08c2ddb8721c03c0c2d90658fc3af59d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Loogarmon",
+    "path": "assets/monsters_hidef/Loogarmon_dmc.zip",
+    "sha": "8fa09beb386351a333e78036c4e05392c7ec32bd",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Loweemon",
+    "path": "assets/monsters_hidef/Loweemon_dmc.zip",
+    "sha": "97d4987f9db9855fbed9086f0de4881c100dc614",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Luxmon",
+    "path": "assets/monsters_hidef/Luxmon_dmc.zip",
+    "sha": "fe6a62c2e5e8b3cb3d2a47a420bf554bcb1f0827",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Lynxmon",
+    "path": "assets/monsters_hidef/Lynxmon_dmc.zip",
+    "sha": "250a2fca75af134db6717269175ddc0f20937a5b",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MagnaKidmon",
+    "path": "assets/monsters_hidef/MagnaKidmon_dmc.zip",
+    "sha": "72e63a1f7502de07f1db9af165b7e57ab02b54f0",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MailBirdramon",
+    "path": "assets/monsters_hidef/MailBirdramon_dmc.zip",
+    "sha": "a5c26f1cda7278d3ef50fd09926d6fef2ef76fd2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Majiramon",
+    "path": "assets/monsters_hidef/Majiramon_dmc.zip",
+    "sha": "5b6cdcafb2fb32db1c83fd32a918ba0a16810515",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Makuramon",
+    "path": "assets/monsters_hidef/Makuramon_dmc.zip",
+    "sha": "77c91ddbe54efb2fea8886617cfe3f2445990e84",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Marsmon",
+    "path": "assets/monsters_hidef/Marsmon_dmc.zip",
+    "sha": "6a0d647b15f7ff3c1e7bca30fed2057964d55d4d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MasterTyrannomon",
+    "path": "assets/monsters_hidef/MasterTyrannomon_dmc.zip",
+    "sha": "818d19d16158882d9811effa2abc109a7a9ffaf1",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Matadormon",
+    "path": "assets/monsters_hidef/Matadormon_dmc.zip",
+    "sha": "bd88023d151e610fb981cc7d7cae1fb6387e0001",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MedievalGallantmon",
+    "path": "assets/monsters_hidef/MedievalGallantmon_dmc.zip",
+    "sha": "2593452f8efc83af368d5c81c5d7d283377498bf",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Mercuremon",
+    "path": "assets/monsters_hidef/Mercuremon_dmc.zip",
+    "sha": "028563e2eeb8570aa8969210a380f08572567a16",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Mercurymon",
+    "path": "assets/monsters_hidef/Mercurymon_dmc.zip",
+    "sha": "a89fb2f79a1f0ed91e5e52c8d7621c67562f2228",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MetalGarurumon (Black)",
+    "path": "assets/monsters_hidef/MetalGarurumon (Black)_dmc.zip",
+    "sha": "5dd8a33a66ac89b295cecc5a10d72ad8d2fa1303",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MetalGreymon (2010 Anime Version)",
+    "path": "assets/monsters_hidef/MetalGreymon (2010 Anime Version)_dmc.zip",
+    "sha": "645c67b602681dc6257a43388bc88f8fe6a959c7",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MetalGreymon_ Alterous Mode",
+    "path": "assets/monsters_hidef/MetalGreymon_ Alterous Mode_dmc.zip",
+    "sha": "a4709a8548b807efa7efa56aee73e4622a007a65",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MetalKabuterimon",
+    "path": "assets/monsters_hidef/MetalKabuterimon_dmc.zip",
+    "sha": "b108a548e28fb88549eac09526fc961e3f41fbe0",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MetallifeKuwagamon",
+    "path": "assets/monsters_hidef/MetallifeKuwagamon_dmc.zip",
+    "sha": "187b9d532468179c4da9dede7f120765d29b12d2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Mihiramon",
+    "path": "assets/monsters_hidef/Mihiramon_dmc.zip",
+    "sha": "502fd9c17ec747f9c64db2b2eb87590c5ae90b23",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "MirageGaogamon_ Burst Mode",
+    "path": "assets/monsters_hidef/MirageGaogamon_ Burst Mode_dmc.zip",
+    "sha": "d4f0bbf8a4ed71b97a387eab63ead4b2f9c856c2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Missimon",
+    "path": "assets/monsters_hidef/Missimon_dmc.zip",
+    "sha": "57f9674f8821598f822769d40ebf602dc863c398",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Mitamamon",
+    "path": "assets/monsters_hidef/Mitamamon_dmc.zip",
+    "sha": "41ba918b47b491c6ef27504050fd43f632b574d5",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Monmon",
+    "path": "assets/monsters_hidef/Monmon_dmc.zip",
+    "sha": "48446e6a5a0e88c68cc7f9acb81eece8c21306ce",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Moosemon",
+    "path": "assets/monsters_hidef/Moosemon_dmc.zip",
+    "sha": "4557c93555d87af1ecff4091057e722f9c061a9a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Musyamon",
+    "path": "assets/monsters_hidef/Musyamon_dmc.zip",
+    "sha": "a71e099cdda030d90efd5dcfbf1ff94c791bb2b4",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Namakemon",
+    "path": "assets/monsters_hidef/Namakemon_dmc.zip",
+    "sha": "c10323d7953f14c0006fc8081bb81e70dd02411e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Neo Vamdemon",
+    "path": "assets/monsters_hidef/Neo Vamdemon_dmc.zip",
+    "sha": "c124033bbc3fb6a4fcc584cfea75a723ef90f953",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "NeoMyotismon",
+    "path": "assets/monsters_hidef/NeoMyotismon_dmc.zip",
+    "sha": "c124033bbc3fb6a4fcc584cfea75a723ef90f953",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Neptunemon",
+    "path": "assets/monsters_hidef/Neptunemon_dmc.zip",
+    "sha": "223a44fe3f9de10c4b0228747ab87ce0fa90f2b3",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Oboromon",
+    "path": "assets/monsters_hidef/Oboromon_dmc.zip",
+    "sha": "2e2fc870a1f072fb6500fc388777f87f5b8975ec",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Oleamon",
+    "path": "assets/monsters_hidef/Oleamon_dmc.zip",
+    "sha": "4ea950024034ddb784810a36867b20b31d05849d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Olegmon",
+    "path": "assets/monsters_hidef/Olegmon_dmc.zip",
+    "sha": "48e544008393b6cc898601066be4cc8b1377e713",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Omega Shoutmon",
+    "path": "assets/monsters_hidef/Omega Shoutmon_dmc.zip",
+    "sha": "6eedfb3ab2eec661b8eed5fec1dd53d9970ea295",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Omnimon Zwart",
+    "path": "assets/monsters_hidef/Omnimon Zwart_dmc.zip",
+    "sha": "ba3ef7cc6a1af54af9d2a72ce5bd7648fff21dfa",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Pajiramon",
+    "path": "assets/monsters_hidef/Pajiramon_dmc.zip",
+    "sha": "a16cf4a4ce130a09c7fd3606b99eac24a682bd7d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Parasimon",
+    "path": "assets/monsters_hidef/Parasimon_dmc.zip",
+    "sha": "f47e27a999a959e049a40fa51e968a0f426ffaff",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Peacockmon",
+    "path": "assets/monsters_hidef/Peacockmon_dmc.zip",
+    "sha": "639b4dcfce7cb14844bf31362040f7a1b2dc9391",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Petaldramon",
+    "path": "assets/monsters_hidef/Petaldramon_dmc.zip",
+    "sha": "09bec0f83d65f0613fef0d94647339f8af76c0d1",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Pharaohmon",
+    "path": "assets/monsters_hidef/Pharaohmon_dmc.zip",
+    "sha": "cc5cf6b7a3d2b0d68524fe683e4fe378dd9e05af",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Pistmon",
+    "path": "assets/monsters_hidef/Pistmon_dmc.zip",
+    "sha": "ccb2d9a02737781ed0e4ed548761ce3332f83038",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Plutomon",
+    "path": "assets/monsters_hidef/Plutomon_dmc.zip",
+    "sha": "68119fbe8b1448c49bf4451359e446ddfbfb78f9",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Popomon",
+    "path": "assets/monsters_hidef/Popomon_dmc.zip",
+    "sha": "ad25cf7700c2b095eb9767381b1dca33cb14c4c8",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Proximamon",
+    "path": "assets/monsters_hidef/Proximamon_dmc.zip",
+    "sha": "3ebc1d28372aea42f54aeed676f7ce8569d354ab",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Pteromon",
+    "path": "assets/monsters_hidef/Pteromon_dmc.zip",
+    "sha": "e0be7fce4a431edb62a40aa258b63bd7de9ea7d8",
+    "files": 12,
+    "unique": 12,
+    "sizes": [
+      [
+        52,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ]
+    ]
+  },
+  {
+    "name": "Publimon",
+    "path": "assets/monsters_hidef/Publimon_dmc.zip",
+    "sha": "66711df23a6b5774c0689cd7e7ae81f8705a9380",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Puyomon",
+    "path": "assets/monsters_hidef/Puyomon_dmc.zip",
+    "sha": "b0f90cb0b9dc422fd66f9759f4d9cafd561762eb",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Puyoyomon",
+    "path": "assets/monsters_hidef/Puyoyomon_dmc.zip",
+    "sha": "c2f1751b60bf1b793659a25d52f89d53cc8eb9db",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Pyonmon",
+    "path": "assets/monsters_hidef/Pyonmon_dmc.zip",
+    "sha": "65c93223551356ae91df3d76333193f94a41df6c",
+    "files": 15,
+    "unique": 5,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1,
+        3,
+        5,
+        7
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Raidenmon",
+    "path": "assets/monsters_hidef/Raidenmon_dmc.zip",
+    "sha": "048670793dffdebdc161d9ff92e27b8293e8024c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Raijinmon",
+    "path": "assets/monsters_hidef/Raijinmon_dmc.zip",
+    "sha": "db122847b3bee8227a28b4e4eace741f97641d9d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Rapidmon Armor",
+    "path": "assets/monsters_hidef/Rapidmon Armor_dmc.zip",
+    "sha": "1f633df5889239fcb803f4fb9ee951b5184df8ec",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Raptordramon",
+    "path": "assets/monsters_hidef/Raptordramon_dmc.zip",
+    "sha": "890de49e5afa8c6c1a2e46b8624c8358d79b7035",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "RareRaremon",
+    "path": "assets/monsters_hidef/RareRaremon_dmc.zip",
+    "sha": "d6f71b6625a3ce6d624e4c4eb7f84850d0f49703",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Ravemon_ Burst Mode",
+    "path": "assets/monsters_hidef/Ravemon_ Burst Mode_dmc.zip",
+    "sha": "ea11ed2ca794842563106aa6ff1fd3a652a4314e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Regulusmon",
+    "path": "assets/monsters_hidef/Regulusmon_dmc.zip",
+    "sha": "e3534e2c2fd6c28948f47e3a886c4d1b325a8e1a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "RhinoKabuterimon",
+    "path": "assets/monsters_hidef/RhinoKabuterimon_dmc.zip",
+    "sha": "7508597d53862d985587f4af0fc3c216753440ef",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Rosemon_ Burst Mode",
+    "path": "assets/monsters_hidef/Rosemon_ Burst Mode_dmc.zip",
+    "sha": "5dd6309b32942a9f6ea622a8177980ab7a96dcd7",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Runnermon",
+    "path": "assets/monsters_hidef/Runnermon_dmc.zip",
+    "sha": "1b8ac4502b587d35d59298379bf08d12679b861e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Sagittarimon",
+    "path": "assets/monsters_hidef/Sagittarimon_dmc.zip",
+    "sha": "616fc7c927c4c78f69f867259ad48a81f06fa16d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Sakuyamon_ Maid Mode",
+    "path": "assets/monsters_hidef/Sakuyamon_ Maid Mode_dmc.zip",
+    "sha": "b6d729f9ac066e73fcfac7d1645952340214fe1a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Sakuyamon",
+    "path": "assets/monsters_hidef/Sakuyamon_dmc.zip",
+    "sha": "d31aa8efc04193e1cc0bbbff5017b98a895e6e09",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Sandiramon",
+    "path": "assets/monsters_hidef/Sandiramon_dmc.zip",
+    "sha": "a2e5f8726ae883d4f2f7bb563201b8f5df3e6e3d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Sealsdramon",
+    "path": "assets/monsters_hidef/Sealsdramon_dmc.zip",
+    "sha": "b920fa3933276f0f0c5ec0c1ad149bec796d557a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Sephirothmon",
+    "path": "assets/monsters_hidef/Sephirothmon_dmc.zip",
+    "sha": "f5687aeaa4297f4c6ab8cc4a5f23d68904bb5f8d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Shakamon",
+    "path": "assets/monsters_hidef/Shakamon_dmc.zip",
+    "sha": "131ba4921c3094ff08694095fd04f02b5c6f5ca2",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "ShineGreymon_ Burst Mode",
+    "path": "assets/monsters_hidef/ShineGreymon_ Burst Mode_dmc.zip",
+    "sha": "55d68ab6e358f4fbb74a61445544685b35fd44ee",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Shivamon",
+    "path": "assets/monsters_hidef/Shivamon_dmc.zip",
+    "sha": "0fca9ac59336e9c84282278a4be2b3fccd51013c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Shootmon",
+    "path": "assets/monsters_hidef/Shootmon_dmc.zip",
+    "sha": "5526f396ffd996319d283df4c17b087406cb24f5",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Shoutmon DX",
+    "path": "assets/monsters_hidef/Shoutmon DX_dmc.zip",
+    "sha": "985ef426426542de4c4c00432d12469a9bd1b2fe",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Shoutmon X4",
+    "path": "assets/monsters_hidef/Shoutmon X4_dmc.zip",
+    "sha": "32d51e225bd41f9b7a20e8a737e7aca507f2388f",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Shoutmon X7",
+    "path": "assets/monsters_hidef/Shoutmon X7_dmc.zip",
+    "sha": "fde5904dd77236d8025950bbeea40cc320184527",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Shroudmon",
+    "path": "assets/monsters_hidef/Shroudmon_dmc.zip",
+    "sha": "37d6eb2527dd12e1e998718ab3152566f8979833",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Shurimon",
+    "path": "assets/monsters_hidef/Shurimon_dmc.zip",
+    "sha": "c1613709b28e0d616ddd512c90320353bb2d72ec",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Sinduramon",
+    "path": "assets/monsters_hidef/Sinduramon_dmc.zip",
+    "sha": "ec185b49997b9297889dc3d10f88964fc4876be7",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Siriusmon",
+    "path": "assets/monsters_hidef/Siriusmon_dmc.zip",
+    "sha": "68cfc0453d8f9aeffda4e79d8fb228e0d10ae856",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "SkullSatamon",
+    "path": "assets/monsters_hidef/SkullSatamon_dmc.zip",
+    "sha": "003053f4b6d35cce50dede87c9679da36ec724be",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Snatchmon",
+    "path": "assets/monsters_hidef/Snatchmon_dmc.zip",
+    "sha": "6126ad05df7a76fb7e3e707ae8536d38cc8bd73b",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Snimon",
+    "path": "assets/monsters_hidef/Snimon_dmc.zip",
+    "sha": "c453b5359faca754834980aaed9a15c3ef2a667d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "SnowGoblimon",
+    "path": "assets/monsters_hidef/SnowGoblimon_dmc.zip",
+    "sha": "3e74385bdb20160b15b536e873ad51f5008e6c2c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Soloogarmon",
+    "path": "assets/monsters_hidef/Soloogarmon_dmc.zip",
+    "sha": "76d4af3d8cdb7d2d10682defdbecf5d660368a13",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Spinomon",
+    "path": "assets/monsters_hidef/Spinomon_dmc.zip",
+    "sha": "e6008061f531044e55f0fba7b8988f8606ff0edb",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Splashmon",
+    "path": "assets/monsters_hidef/Splashmon_dmc.zip",
+    "sha": "b076dbfc2311facb624c7dd7a46888d86f3626c6",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Strabimon",
+    "path": "assets/monsters_hidef/Strabimon_dmc.zip",
+    "sha": "0097e1a237867cea20bc3fa7415ad752349f6d10",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "SymbareAngoramon",
+    "path": "assets/monsters_hidef/SymbareAngoramon_dmc.zip",
+    "sha": "c4bc108bee09b0136f2680a05826e1548e7da0e8",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Tankdramon",
+    "path": "assets/monsters_hidef/Tankdramon_dmc.zip",
+    "sha": "e078f0355ef8df2421a3b306ad18b618b56ed8a0",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Taomon",
+    "path": "assets/monsters_hidef/Taomon_dmc.zip",
+    "sha": "27014e21de174f4145f15b92c51dd84e742c7480",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Tempomon",
+    "path": "assets/monsters_hidef/Tempomon_dmc.zip",
+    "sha": "e4733ca9087615dd46f004af59a16348404e0cb8",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "TeslaJellymon",
+    "path": "assets/monsters_hidef/TeslaJellymon_dmc.zip",
+    "sha": "c4fac10bf4462f0e31697f1bb2c8aa0b26af9f26",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Thetismon",
+    "path": "assets/monsters_hidef/Thetismon_dmc.zip",
+    "sha": "640830351799f68a2662c4b58100ebfc9aca5b34",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Thunderbirdmon",
+    "path": "assets/monsters_hidef/Thunderbirdmon_dmc.zip",
+    "sha": "9d3a054d28d86db02c8336837a7fcd7a5feb480a",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "TyrantKabuterimon",
+    "path": "assets/monsters_hidef/TyrantKabuterimon_dmc.zip",
+    "sha": "1e1d313be530e5b840af10be70a5bfe63dce51e4",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Ukkomon",
+    "path": "assets/monsters_hidef/Ukkomon_dmc.zip",
+    "sha": "e773fbaae9d9f82ff8c52b847a0f2295f40bcba4",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Unknown",
+    "path": "assets/monsters_hidef/Unknown_dmc.zip",
+    "sha": "955618d6f9ecc20dc5532ae62d6b67339d6d179c",
+    "files": 15,
+    "unique": 1,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Vajramon",
+    "path": "assets/monsters_hidef/Vajramon_dmc.zip",
+    "sha": "e69d3160a24c241633bf80086ae905f6b9261a75",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Vemmon",
+    "path": "assets/monsters_hidef/Vemmon_dmc.zip",
+    "sha": "f5040e26c70aae59a335c2b2b9ecc619ec120eac",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Vermilimon",
+    "path": "assets/monsters_hidef/Vermilimon_dmc.zip",
+    "sha": "759f3620780738a8247222c4a5145e15a7039d83",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "VictoryGreymon",
+    "path": "assets/monsters_hidef/VictoryGreymon_dmc.zip",
+    "sha": "e7a95d607eaa071d0679a1dd68bbe215382ec452",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Vikaralamon",
+    "path": "assets/monsters_hidef/Vikaralamon_dmc.zip",
+    "sha": "fb2b03883258143ec33e09fc87b36fa76816e218",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Volcanomon",
+    "path": "assets/monsters_hidef/Volcanomon_dmc.zip",
+    "sha": "da1a370be6f82385211e2bc259ceac5c90ddf1c7",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Vulturemon",
+    "path": "assets/monsters_hidef/Vulturemon_dmc.zip",
+    "sha": "4563d6bb42387f671cef64c0f22d8d91ae31ba9b",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "WarGrowlmon (Orange)",
+    "path": "assets/monsters_hidef/WarGrowlmon (Orange)_dmc.zip",
+    "sha": "dd6f85a5ee4aac52011201be503edd9e0f33c5a9",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Waspmon",
+    "path": "assets/monsters_hidef/Waspmon_dmc.zip",
+    "sha": "cc9052a45294d73a5bb286bcc12b72a47d41634c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Weedmon",
+    "path": "assets/monsters_hidef/Weedmon_dmc.zip",
+    "sha": "43c923088a165df642fc78c830893417b636bd85",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Wendigomon",
+    "path": "assets/monsters_hidef/Wendigomon_dmc.zip",
+    "sha": "af6c5a1a01783eaf22f12790d1c26653bd503a19",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "WereGarurumon (Black)",
+    "path": "assets/monsters_hidef/WereGarurumon (Black)_dmc.zip",
+    "sha": "268a05e73b7210bee38e08cf0af1b66e5dadb763",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "WereGarurumon_ Sagittarius Mode",
+    "path": "assets/monsters_hidef/WereGarurumon_ Sagittarius Mode_dmc.zip",
+    "sha": "0280ce32e2fdac1a8ea3d11081a8f8a092b762e3",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "WezenGammamon",
+    "path": "assets/monsters_hidef/WezenGammamon_dmc.zip",
+    "sha": "8531c8a9686c8fe1d735498c7a5dc2e99bc448c4",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Wisemon",
+    "path": "assets/monsters_hidef/Wisemon_dmc.zip",
+    "sha": "9867dea5febdb36b798a4152c8cd611323f88c6d",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Xiangpengmon",
+    "path": "assets/monsters_hidef/Xiangpengmon_dmc.zip",
+    "sha": "37ff1d2ddc42c9c5495821890c108e31798fe291",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Xiquemon",
+    "path": "assets/monsters_hidef/Xiquemon_dmc.zip",
+    "sha": "d027daa68ad15065343ab847bf72c8d4569c3125",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Youkomon",
+    "path": "assets/monsters_hidef/Youkomon_dmc.zip",
+    "sha": "575b28012ec8db2b5292176aa33af17860eaaedb",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Zamielmon",
+    "path": "assets/monsters_hidef/Zamielmon_dmc.zip",
+    "sha": "813c6bdd6506bcda9812d38ad798bcaf71b8823c",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Zanbamon",
+    "path": "assets/monsters_hidef/Zanbamon_dmc.zip",
+    "sha": "4b7b0feb3fce265e531db5c733bd1e53151a2a62",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Zanmetsumon",
+    "path": "assets/monsters_hidef/Zanmetsumon_dmc.zip",
+    "sha": "a83c9576b586ee4b3671085c4f3ac60c578202fc",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "ZeedGarurumon",
+    "path": "assets/monsters_hidef/ZeedGarurumon_dmc.zip",
+    "sha": "f214c47e9d5f4accfcb4ea222f83a09ce03f8513",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "ZeigGreymon",
+    "path": "assets/monsters_hidef/ZeigGreymon_dmc.zip",
+    "sha": "44fb32b1f9e4423d096d65f36ae44ccbfd6c82bd",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Zeke Greymon",
+    "path": "assets/monsters_hidef/Zeke Greymon_dmc.zip",
+    "sha": "a060e09d39f819411ccfacf9e2404db5604ab55e",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  {
+    "name": "Zephagamon",
+    "path": "assets/monsters_hidef/Zephagamon_dmc.zip",
+    "sha": "613486a8c54515091c0fe96181b40cd8adfc0c7f",
+    "files": 12,
+    "unique": 12,
+    "sizes": [
+      [
+        64,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ]
+    ]
+  },
+  {
+    "name": "Zephyrmon",
+    "path": "assets/monsters_hidef/Zephyrmon_dmc.zip",
+    "sha": "97d436a819ca573784a288a01c9d79f8e14e7157",
+    "files": 15,
+    "unique": 6,
+    "sizes": [
+      [
+        54,
+        48
+      ]
+    ],
+    "equivalent_slots": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  }
+]

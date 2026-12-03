@@ -1,0 +1,100 @@
+{
+  "kind": "local AI-assisted fan sprites",
+  "model": "codex/gpt-image-2",
+  "processed_at_utc": "2026-12-02T11:05:22.604702+00:00",
+  "canvas": [
+    54,
+    48
+  ],
+  "mode": "RGBA",
+  "frame_order": [
+    "IDLE1",
+    "IDLE2",
+    "HAPPY",
+    "ANGRY",
+    "TRAIN1",
+    "TRAIN2",
+    "ATK1",
+    "ATK2",
+    "EAT1",
+    "EAT2",
+    "NOPE",
+    "NAP1",
+    "NAP2",
+    "SICK",
+    "LOSE"
+  ],
+  "reference_species": [
+    "Gummymon",
+    "Koromon",
+    "Gigimon",
+    "Tanemon",
+    "Agumon",
+    "Dorimon"
+  ],
+  "processing": [
+    "5x3 cell extraction",
+    "magenta key removal",
+    "one common scale across each species",
+    "body anchor and bottom baseline alignment",
+    "64-colour shared palette per species",
+    "binary transparency",
+    "15 distinct poses verified"
+  ],
+  "characters": {
+    "Moonmon": {
+      "official_identity_reference": "https://digimon.net/cimages/digimon/moonmon.jpg",
+      "source_sheet": "moonmon-sheet.png",
+      "source_sheet_size": [
+        1330,
+        1182
+      ],
+      "source_sheet_sha256": "d2e10c049037df2616b35d7b87963ec07a0ed36d8b54a1c1240c718105bd4e1f",
+      "native_directory": "sprites/Moonmon/",
+      "frame_sha256": {
+        "0.png": "839c774708d4b68637aae8201b66bf67921ea7487cb057e2e796cb98ca2190c1",
+        "1.png": "4fc07b823a26d5fda27a14281f4020aea5f78f31070a4c19e85799d172338745",
+        "2.png": "7b0fbee52b63c4d9bf407e923facb02a658b9bdb0d28ef420a2faa96e8289fd5",
+        "3.png": "73def00effd3f7d067c334efe381036eb41f112b056c4c91a6fae8eb0c95d02a",
+        "4.png": "6b9767ed62cc8295ff9753dad9a49401ab349e78594e0bf6e412088ae726e4a9",
+        "5.png": "bcff054c18a3d26138ae2d1d0d0261e0b5e810486fd9863e4ed454453c0b1d2f",
+        "6.png": "3efa2c74e34680f8ea2b21fb71809d7cebc8d775b915f6c80f87579b12f7a84d",
+        "7.png": "9c3370d34fcd33f35354f6fa4ab6c1059d109cef91d385b3a7b12f084c156729",
+        "8.png": "5606fface0156843c95f19850fd65e8d6323342b6827f00eaf43c3894391a09e",
+        "9.png": "8484ef9940ca76073378800ad8fbe0e0fc16b10bd3e06f481c2392b1085643ea",
+        "10.png": "7ab80861a0b5d2ef597aae81e5f60db1a9104801c54039c5efe2b2796d9a27d2",
+        "11.png": "5065b18eb13f34314458fbc5c77d9e71304759b4cf1e1b4938bcfe1071a33b3e",
+        "12.png": "4b61806487657d0f189bd845cefcf4b9eac9426df1f260dd7bae2a1644f23edb",
+        "13.png": "374a6cd7e3ccbf104e3e405bdd6ef1a074c8eee9227bc78dffc33e06dfa9f567",
+        "14.png": "7e6a369adc8ac7529bde7c56f7babf543a02677d9b6a7afb65c51c347fdb861f"
+      }
+    },
+    "Sunmon": {
+      "official_identity_reference": "https://digimon.net/cimages/digimon/sunmon.jpg",
+      "source_sheet": "sunmon-sheet.png",
+      "source_sheet_size": [
+        1618,
+        972
+      ],
+      "source_sheet_sha256": "dd5fab514e990f7c8c571579b0ea65c31606ca23a3d1ce0a1cf44b9f0a74b51c",
+      "native_directory": "sprites/Sunmon/",
+      "frame_sha256": {
+        "0.png": "63c5665da4199974f770e93290812a17c001641d206f89bc2a5f9da178b10352",
+        "1.png": "e37e89e10d20526459e6bdc13d0c8c3232ae7245f4a58af69a1ec60c1aa99241",
+        "2.png": "7228f1afd577a7e15b505f107880a58fbd0b420a73cc7e457a205756d392778e",
+        "3.png": "963c914dc2fcfa0f55b4339fa8e439303c2d92e82cde04fe6a168d7a4a3e017f",
+        "4.png": "3aa2a5ab8469fe8804224111c8065ab31d77e26b939be5bef559bf2bda39ccc9",
+        "5.png": "b87f9eb4a07e58e563a946829382dbf7fe101a7b0780e81cf1c50cd9a761d618",
+        "6.png": "a40a49a2b1016cd5a0969264f590b662f1e23bea1a0bbb61a5dbe1f30277f5d1",
+        "7.png": "c95c040ab5d068fe8088de0fdbacc26b30b61cdcc3e2225014802705848803f9",
+        "8.png": "e8853b8cc664c6b0a8d9e40e6aec621ae3616ce3a25609de0f43c2b13f840ef6",
+        "9.png": "74361d33bd2e66706f73c5a2e620d4acc00e8d10a8dcde7146b2e43ff7634989",
+        "10.png": "f312a8aabef08db7118b809f8d0bbe3212a6063c99a13b87ea300c0f1fa7d912",
+        "11.png": "e3108bb85ce4e5e48b367422e1526759584e79824e06e96d98e7819fe51d7029",
+        "12.png": "359495e9921c6ee26a8cae32940d058188e5da21f1805271c706f20096eb21c6",
+        "13.png": "0f48f67bcad715d3973eb79186a1209c3ceb379eb88408aa2c92648a42871afc",
+        "14.png": "28dd4fc1b735b7df1ad5fead117e4d49d99c2a71cb4b5948435b66c42bb10bf8"
+      }
+    }
+  }
+}

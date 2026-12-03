@@ -1,0 +1,1142 @@
+[
+  {
+    "name": "Pteromon",
+    "key": "Pteromon",
+    "source": "hd",
+    "proposed_stage": 3,
+    "source_png_count": 12,
+    "unique_source_rgba": 12,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      4,
+      4,
+      48,
+      48
+    ],
+    "uniform_scale": 1.0454545454545454,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "0.png",
+        "sha256": "5c2b50f0d1dae463d4b787c7c3505bfd6792b958cd833552d9ba56ada35894c1"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "1.png",
+        "sha256": "b88d111e0526592130ca616771ddf01ee51aa41d6b5575f14f9dde2e4d2be98c"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "2.png",
+        "sha256": "03fe85b7d554504c34576935b41d4f4bb99b09ade67a151615232b99859c52c9"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "3.png",
+        "sha256": "23185892536590fd8cc29f7b0f85eb1c63568552395ac7e07cb8e0d2f9e4994a"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "4.png",
+        "sha256": "39056b056c54082de329bf8164376c8096dd4fcbaeb551000192d24136dce3d0"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "5.png",
+        "sha256": "e8969818b365c4195c79b5c1bc5e41a329b62b06a13b443366b9e63dffc95f7b"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "6.png",
+        "sha256": "ed0ec457c6e92d9654d7d4040261bd9de8bf7d5725674270c7dcc9df4d61462e"
+      }
+    ]
+  },
+  {
+    "name": "Galemon",
+    "key": "Galemon",
+    "source": "hd",
+    "proposed_stage": 4,
+    "source_png_count": 12,
+    "unique_source_rgba": 10,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      1,
+      0,
+      62,
+      48
+    ],
+    "uniform_scale": 0.8524590163934426,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "0.png",
+        "sha256": "4aa1da970a8056abfdd9e63754ed407495b0f92570b7888db8e4058341e38a1a"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "1.png",
+        "sha256": "d627c9a9ec1b4848ea6da456f0681d4ff3694cb273e8904ff7b33eaa9cd95add"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "2.png",
+        "sha256": "77199ce256e7903d7e1e81dc46758071ca09807c5b0630360d62542af53f6f20"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "3.png",
+        "sha256": "474828655f346b5c0a7bb6f6ac39168fa843ae13da447e9f32cc832d82f209a1"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "4.png",
+        "sha256": "8d20c76f8be23ad452a7dc544522cbeb67205e1deed8af769a961e9090d001e9"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "5.png",
+        "sha256": "c54a5759c4290fae0b69f3d5c0499f418c235099b67448a91e2dac2837d10854"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "6.png",
+        "sha256": "a1a8ab223ca4972a48614c9f647f2400937041852c84e3753b1fb913d65b41d8"
+      }
+    ]
+  },
+  {
+    "name": "GrandGalemon",
+    "key": "GrandGalemon",
+    "source": "hd",
+    "proposed_stage": 5,
+    "source_png_count": 12,
+    "unique_source_rgba": 10,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      0,
+      0,
+      64,
+      48
+    ],
+    "uniform_scale": 0.8125,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "0.png",
+        "sha256": "03733a6b2edd0d9b4e2945da5700acedd1f43b9c74c03295e61c5e91dabce8f6"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "1.png",
+        "sha256": "64b28d88bef298beadda9e3d83b9596cc0ee92ee53772afe8bf2281ac6f2fe13"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "2.png",
+        "sha256": "cc3e23dd4da1cf48f65c87e6851566c037b72fcbd22fce811582b9a9deb8dd9b"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "3.png",
+        "sha256": "2d2aebd3a9c3b70f240c973c824fe57c8b97d29c4ebf9a966c632f28e963479f"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "4.png",
+        "sha256": "0f6d34455210c95078435deb137a66cda5270ae4e4979518edba150394466a77"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "5.png",
+        "sha256": "6d3e6629aa4e32cdb06f9336ecb87841cdb879b6b1bc0e2a41c894cd2221de1d"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "6.png",
+        "sha256": "39c530e772d6de18c9c8fc229d33e6d0576fa805d13edf20978ce10c8b43597a"
+      }
+    ]
+  },
+  {
+    "name": "Zephagamon",
+    "key": "Zephagamon",
+    "source": "hd",
+    "proposed_stage": 6,
+    "source_png_count": 12,
+    "unique_source_rgba": 12,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      0,
+      0,
+      64,
+      48
+    ],
+    "uniform_scale": 0.8125,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "0.png",
+        "sha256": "002427d09e020d45ccdb6f57d1e48993097612d0afd01419ce73aa073ca5f9fb"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "1.png",
+        "sha256": "8d1b39f3a51f17f5e84ace63c2bd7db30a5c28f6d63a82eb1c15019583a9c0e4"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "2.png",
+        "sha256": "03d13e95723ffd7b132acf13677175818f205488c9f393204e2a1d88bd404300"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "3.png",
+        "sha256": "c34fc0a70fc32b1a91fefbcc25711ac4f348981e213097a89d086d148ecd4717"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "4.png",
+        "sha256": "82b243e4017ecca4dcf2c226cdf587e7f0138e8296aac86a90d609961c3f560d"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "5.png",
+        "sha256": "d00d00ac5e83d1ce057f83954d1a8c316742c6407b05cf32fb0424cfd3d295c4"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "6.png",
+        "sha256": "a3d37a22390d2094d9daa2891f1e876998495f47bf5718effb148eb991e3a5b7"
+      }
+    ]
+  },
+  {
+    "name": "Cernumon",
+    "key": "Cernumon",
+    "source": "hd",
+    "proposed_stage": 7,
+    "source_png_count": 12,
+    "unique_source_rgba": 10,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      0,
+      2,
+      64,
+      48
+    ],
+    "uniform_scale": 0.8125,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "0.png",
+        "sha256": "c5e5a8f01055841faf8525b63d77fbc55ec6a48a007b1b6b0adb2ec2df6d9eaf"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "1.png",
+        "sha256": "bb90420e5312376bf434b6913f48fcea7ff4e0994acd2c67a0fc471c64f0523e"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "2.png",
+        "sha256": "ec3abfd9e2b1ad0e630d59ed310f65fc2eaf9c02e8394e4831fc34c7f45ed993"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "3.png",
+        "sha256": "5a726f10fb3b4b44fcfee7bf03976da9aa9d203ee43db95be56685b3dce5e437"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "4.png",
+        "sha256": "9973f7b728c067687abf2caeec931fbd174464180804c872120166919821f2ca"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "5.png",
+        "sha256": "e615f59d1c94d9cb4b335da74bf931e37b278d3397bfae4b43fc22c7ae22a6b1"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "6.png",
+        "sha256": "113ef4a0932d01e42ba3654156911d2203aea20603d77cf0943ae3237e8662a8"
+      }
+    ]
+  },
+  {
+    "name": "Hi-Commandramon",
+    "key": "hi-commandramon",
+    "source": "up",
+    "proposed_stage": 4,
+    "source_png_count": 61,
+    "unique_source_rgba": 46,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      4,
+      19,
+      124,
+      84
+    ],
+    "uniform_scale": 0.43333333333333335,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "85b91501be1f62eaa21454b1248d9cd7a0ee0bc8001aabc1c37dcd005167e3d1"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_006.png",
+        "sha256": "65c457909c52c70c323980ddf3529b2f879e2269204e9726dceeb53ed1a56e6a"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "d2dce261348f20d80c445676b56ef465bf9eabf7c30e101610b1bb2e5c90d36d"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_004.png",
+        "sha256": "495d8e57fad36dba8e375107e7a1ed385256913dcd44db5c190121e3d92baea0"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "3445593c357c73e7f274ad507bcb37859185ac27faee7c1bf253229d17970f1c"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "c07e971255a0671e38752868b348b3093ebb23cd5036a42bc5e3f258644dcf10"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "faint/f_006.png",
+        "sha256": "8bd0d9e9762cbd30ed5ec06e2466def1d7970c95b3050eccef37601ab447d2c0"
+      }
+    ]
+  },
+  {
+    "name": "Tankdramon",
+    "key": "tankdramon",
+    "source": "up",
+    "proposed_stage": 5,
+    "source_png_count": 57,
+    "unique_source_rgba": 46,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      6,
+      41,
+      127,
+      125
+    ],
+    "uniform_scale": 0.4297520661157025,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "d69322aae13b63592162c83fa0a919f8cfa203b503ce288396dd1aa6bf8bd95b"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_006.png",
+        "sha256": "7cc54020230c6a072e85fa797f469d2045262612cf2f62c19efa1a59da247db5"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "1d527fc2f1a1c2ac314dcb0a5eeab34f97b27360d9d14766abcbf37c92a3ca04"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_004.png",
+        "sha256": "f3c0c49d47e9421f61fe71eb9b3fbe9209ef0ccab0a9ca60b35e612ca3b0f097"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "60713cc6184a74c9841f510e7d9f31e0160c4e2fd9219bf09610cac57abf2923"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "07679799b73bec4a3ece076dab92d5b77ca3f047a0f5d8dfc7e43dc97baa96ce"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "faint/f_005.png",
+        "sha256": "38bcbf00d6cce3bd9f717dabda0e26bf04afe2c14c1e14bfb00059e8375b99ff"
+      }
+    ]
+  },
+  {
+    "name": "Espimon",
+    "key": "espimon",
+    "source": "up",
+    "proposed_stage": 3,
+    "source_png_count": 56,
+    "unique_source_rgba": 46,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      3,
+      10,
+      85,
+      72
+    ],
+    "uniform_scale": 0.6341463414634146,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "5d2e8083d8cab7fe72dc3e25ecebbdf716b115ef7f871857cfbc1513ea2c6d68"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_006.png",
+        "sha256": "a1a27e7d20682756c307a19947b25dc063f884d73b9197f16f6e4a96b80cb026"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "cd97094f87624291754700b322e1536b8abd1bbefdbe2cd6fc7d10924453a657"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_004.png",
+        "sha256": "ab2b4f68f32f8455ee051a63525cecef84437ddb89e90172d860b7b855589249"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "331b8c0a84240c9769ee37d7d86d5737a58939c76dba56169c5c0defa6d9d6b8"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "faint/f_004.png",
+        "sha256": "aa71efa6668ae7792c56eea86893913e2d3c8f9804e9d3de28d2bf5650ed57a3"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "walking/f_001.png",
+        "sha256": "b0bbf03a52d56d19481a1a57cafe6a03a8e4be9bda57aeaf5ea3aa052e824269"
+      }
+    ]
+  },
+  {
+    "name": "HoverEspimon",
+    "key": "hoverespimon",
+    "source": "up",
+    "proposed_stage": 4,
+    "source_png_count": 56,
+    "unique_source_rgba": 54,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      16,
+      30,
+      135,
+      98
+    ],
+    "uniform_scale": 0.4369747899159664,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "ff4981273487519eaef0fd8aec614d098f760a7fa779a36e472169d129a64f57"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_006.png",
+        "sha256": "2604c2b695f35aaef78f8d971ca1f693ed8c25e31e4feef37a4079b64c2dd27c"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "3a917f20fb75f0e962d11ca0ce6a6f74057d97fac32fb5daf8b6f3b542067133"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_004.png",
+        "sha256": "a6d7c324c69c79582f9dbaa919e9835a8470676e05d96223edcda68ceb1e1797"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "bf97d0623c1a44d0381f3f4b8e9c5d62225b6b13b4c2d2c43caf90f412d45c13"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "f20f7f628c5c1e3295a5148fbd7de69bfdb248d660084822e83e9685db19fbf5"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "faint/f_004.png",
+        "sha256": "3345ad48eb38e72f708fcf5e7c9fd17eb60554c6e4937189b433b89b5f9e1bab"
+      }
+    ]
+  },
+  {
+    "name": "Solarmon",
+    "key": "solarmon",
+    "source": "up",
+    "proposed_stage": 3,
+    "source_png_count": 111,
+    "unique_source_rgba": 106,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      25,
+      16,
+      92,
+      82
+    ],
+    "uniform_scale": 0.696969696969697,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "3bde5ac7de034592317e77ab86c456ef85cc1cd53c3453fc362716488c0c9803"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_016.png",
+        "sha256": "3688ca5ed79718510b23444c84f25ff925b26841812e0e6b2174f80ca2f4d64f"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "d7ad1c7484d03c311161ccac5d3b3a1734be3a68a72675f0aa9a1feb682aeffe"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_012.png",
+        "sha256": "af547534b1524cede97611c65fe1d59cdac3c5b4d253610dd9c5d3889db4fbc9"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "9ac11cf6aaa65e3fa13cb4dbc737b36a40af850f7121076ae862ac2e5c9041c2"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "attack/f_002.png",
+        "sha256": "3eee775016d9c7a3ae7ca324dccb0c8cc6011e77ab09927b11bff02854b4fea3"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "faint/f_007.png",
+        "sha256": "3c9f147a3fe5b937e90be657aeb1223fc2eee3c1f365f70ecf825a9200b7ce64"
+      }
+    ]
+  },
+  {
+    "name": "Gigadramon",
+    "key": "gigadramon",
+    "source": "up",
+    "proposed_stage": 5,
+    "source_png_count": 68,
+    "unique_source_rgba": 68,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      19,
+      18,
+      136,
+      113
+    ],
+    "uniform_scale": 0.4444444444444444,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "609fab2363807aadf6864cbe5b810168505a0083e53f84cc8c3abd792cddc7a7"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_007.png",
+        "sha256": "5dd52e2e51f7de877e91b64dce2634904e9700cad256d90a2d2b2dcdf8d464f6"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "62e770d2c9db902b8da693d3537950dbf52adf477fc2ce7b2f994f9de17fce03"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_006.png",
+        "sha256": "be6110ad6a5a246a5138c772676a224c6d10eddc5ab0bb40e5f8ebb85fc51486"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "4f3d25e87dd691974bb4d401cbaa9ae37ba427b9c37c1d7bdc486d78f92cad7c"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "9f2989c3984234be67a8592718db9854bf8a0fc3b5714b34c77fd9ad280db6cf"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "faint/f_005.png",
+        "sha256": "be5d8139338171a00ec96b38ce01461d398e45883cf49d90913290e4e71864eb"
+      }
+    ]
+  },
+  {
+    "name": "Icemon",
+    "key": "icemon",
+    "source": "up",
+    "proposed_stage": 4,
+    "source_png_count": 56,
+    "unique_source_rgba": 54,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      19,
+      36,
+      94,
+      98
+    ],
+    "uniform_scale": 0.6933333333333334,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "b5f1ac047a2f47faf90481931e8a07b8a7fd88323e22717b314b511ee47129de"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_006.png",
+        "sha256": "fcdaaf768567c99565e5026614c7bb312dd53960d1c36ace303f02ca8319134f"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "3757308ec0b90f51d20f4fce24a422052880aee298ff6842cf8c9284c9f06b34"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_006.png",
+        "sha256": "d3dc90c2933f570cd4b8f856b54da5f743901f89494c7270e3c01d0458e23069"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "753b39c8756bfe40ec72df0821f101609ba8d705f0ec0455f0abb040b3f0c2dc"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "9da699aee04e5918e499473870a06377cd9ee42f328ef894b08d18d289cfb642"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "faint/f_003.png",
+        "sha256": "e01c3c18697539e6551b6a242971c5b574960aa4885c6c5a790833c1d392e22d"
+      }
+    ]
+  },
+  {
+    "name": "Meteormon",
+    "key": "meteormon",
+    "source": "up",
+    "proposed_stage": 5,
+    "source_png_count": 53,
+    "unique_source_rgba": 44,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      40,
+      116,
+      149,
+      210
+    ],
+    "uniform_scale": 0.47706422018348627,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "0b5987dd3f120d3ee95a3463ec8596428a4fd63b6770b9e259bdf89d93f1993b"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_006.png",
+        "sha256": "5c26efa31f2fc49be7d747e4d4af1fe32eb1ad7293a6e60e4459f01816414a30"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "fefc059905f55410025ab2f6bc1e6df70cc27f9e30b67257b8559ff6ded17bae"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_004.png",
+        "sha256": "adf79273dbc5e11afd252b94935a3226e0c2b8ae494539bebd418cc633292b4b"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "faint/f_003.png",
+        "sha256": "d032d69793d29e4162114373b82f40c43c638e4ca77b72164e1dda13912af05e"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "walking/f_001.png",
+        "sha256": "a5d3602faf246ea12f9be047ad5cb2ff1c036a6664a1378a0562476868d2ca18"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "walking/f_002.png",
+        "sha256": "92f9923a09a0e2e0258c8487dd301963b6468bf099f3d8ae9590d74cc9c2eb28"
+      }
+    ]
+  },
+  {
+    "name": "Leafmon",
+    "key": "leafmon",
+    "source": "up",
+    "proposed_stage": 1,
+    "source_png_count": 65,
+    "unique_source_rgba": 49,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      3,
+      13,
+      72,
+      60
+    ],
+    "uniform_scale": 0.7536231884057971,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "36c3301c6ccd9fb8c60cedbbdb872ac734297bc3a7d90ff2f048fdb8517e1bb8"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_007.png",
+        "sha256": "a492308c33909b19447171d8c21d56216e247896443c85be3e39b513d243b4a2"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_006.png",
+        "sha256": "c6483530c9b756d3c185ddab840e3c0e100912606cd5f3e188cb793a8b9362ef"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "af2d47d75896944e4416e4843e14b0e4d6e74c07d7dc875cd6e52cce51e21b9a"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "3d0b8446b2fec938ee41c6c7dfeb94ca705d189fc2fdc4aee258f5029fbd5a86"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "faint/f_006.png",
+        "sha256": "fa32f9f2b568fffa2ca63b5af96bedf26016d799539df141412fa96a29cb1ede"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "walking/f_002.png",
+        "sha256": "95c733f98634db3579223a75dedef5857520ca99e45e90afaa1d5f6d4a459fc2"
+      }
+    ]
+  },
+  {
+    "name": "Imperialdramon (Dragon Mode)",
+    "key": "imperialdramon_dragonmode",
+    "source": "up",
+    "proposed_stage": 6,
+    "source_png_count": 66,
+    "unique_source_rgba": 64,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      67,
+      147,
+      236,
+      263
+    ],
+    "uniform_scale": 0.3076923076923077,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "c6ce5ed08ce94c72114a6ed9a2e90c71ade426e154696d67ac0be6f220329a43"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_009.png",
+        "sha256": "a56a6a7fc6a4df9f5935af4fd1dc653aa19ea4a9b273e142f0afeeb2e11385cd"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "e7fe88a08039bf15c3a5bdbb793d821b6e87fa5e457f106454858e30b6ccf26c"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_006.png",
+        "sha256": "0d854ad1df9eceeac3142fec560b11ea0bed89965859ce4f6b97adfae1105521"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "bec7b0bb6e8efb08a83255e47c5ed90f2c9fa6486476ecd8bef9abd19e7faba2"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "2701111d87794538e16b147a4e4041afd28729cea5d359320da6c88a4f7c26a8"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "faint/f_005.png",
+        "sha256": "7445aafb6246dffa6e367756be2753406f0011bc0e6de1ae86bfc8d0b9fde700"
+      }
+    ]
+  },
+  {
+    "name": "Kyubimon",
+    "key": "kyubimon",
+    "source": "up",
+    "proposed_stage": 4,
+    "source_png_count": 58,
+    "unique_source_rgba": 54,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      8,
+      26,
+      130,
+      89
+    ],
+    "uniform_scale": 0.4262295081967213,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "11dc55b893cbbd6ce09c3fb72fae6d287cf4efe6e175c7533edcb49146346978"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_006.png",
+        "sha256": "5969a52985222494a5270b01f986d1f41b698adf0a48b2ca1217720138d29bd7"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "e80257f9c6822dd60f714d674ba7795a9eb64863da329d2877057aebc16fcb78"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_004.png",
+        "sha256": "8558518936b0f13b117ff382eb80f1e92962f275f6d978a2045a24a521d6f364"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "54792d90def3e77cc80985fdbc4751550b682f1b74864160e3162e387f0197b9"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "a0bc574cdfa8dec154732517fe2359cb7a3a27c9d63cad6757204233be6b97be"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "faint/f_005.png",
+        "sha256": "c583691ccaaac7b8d03043aa635de455872540f4595880dcf5a298e340b490cd"
+      }
+    ]
+  },
+  {
+    "name": "Taomon",
+    "key": "taomon",
+    "source": "up",
+    "proposed_stage": 5,
+    "source_png_count": 67,
+    "unique_source_rgba": 44,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      30,
+      18,
+      121,
+      109
+    ],
+    "uniform_scale": 0.5054945054945055,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "e2eb18ad14d9b8321be97c1c4a8f0cefa2f854910be4f717902abb69848ced0b"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_007.png",
+        "sha256": "b9adf02cd5a8a3e8dfb2248a52c6e414b522938b820464bd67f17edc50e6606e"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "4ae842d7bb4b61771889d2d878db712e4c5c6ce379c9a8a4f5d2183464e954d4"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_008.png",
+        "sha256": "f1fc674c2ffdf5b67caa8c6f130f816bfaa794dff3556dc396e487c7dbecbd13"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "1b731b7df77bc03797c4c363c70c72669f7d1639935a14c0200aa86fa88dfdbd"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "faint/f_005.png",
+        "sha256": "35f563bf13a29a31f3777c57d6fb01252742f057ae21f3c360abcadf5380bd9d"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "walking/f_003.png",
+        "sha256": "294fce24a6ab6cda2e020a587e2a5ba5cb9e86dd5dc0ebc5841ae5dcb187c39a"
+      }
+    ]
+  },
+  {
+    "name": "Sakuyamon",
+    "key": "sakuyamon",
+    "source": "up",
+    "proposed_stage": 6,
+    "source_png_count": 59,
+    "unique_source_rgba": 50,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      39,
+      111,
+      113,
+      200
+    ],
+    "uniform_scale": 0.5168539325842697,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "49db7203128932e62d0b049bb79967ace98ff19d397cb8824e3c071880354852"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_007.png",
+        "sha256": "0f9a5ccc8609f8f7b904dfedc1a5494078b062809e1098bc492d0444be6cf1a9"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "3caa98ea16e4c8dc3ec3ef19d93f25cec17651329333045a073b727913416eb4"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_004.png",
+        "sha256": "494641655af1a039cab8818448d168788206fcdd70660864c9e64c2554428f44"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "faint/f_005.png",
+        "sha256": "534bc2beaf764aca1e4697a1c7dbe3d518d7774cee36478c241217b022337760"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "walking/f_002.png",
+        "sha256": "9aadfab258631ce9c799a95f5ef8a448f80db077ddadfa95cd2f3a8918bf3e8a"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "walking/f_003.png",
+        "sha256": "0bca079726b01731aea29e60a1d88c83e0c9f89e3dbc9ae37b7b78a8c0cc6086"
+      }
+    ]
+  },
+  {
+    "name": "Hydramon",
+    "key": "hydramon",
+    "source": "up",
+    "proposed_stage": 6,
+    "source_png_count": 58,
+    "unique_source_rgba": 54,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      15,
+      7,
+      178,
+      117
+    ],
+    "uniform_scale": 0.31901840490797545,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "6ccced0ea5568c51c00cb7abf2cc429057a58164cb564933148a64b2fc6fe841"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_006.png",
+        "sha256": "a2adce749e600cc4a1ac30688e063fb46c720caf305a967d91a4fa00dc8d3cf2"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "0ef0481ed13114fb4ef519be0cccbe07d69beabf8317adb99a8e08b840f09667"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_004.png",
+        "sha256": "46be8425072fd7aa95223109c9abb45338807e5492aa02b547ed87fd4685816d"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "8a51999d43cb762571e4bf0c79f6038ea95705dda0f2f0fddfa411fe807d745c"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "faint/f_005.png",
+        "sha256": "76e636ea986f8c8e1c85e6f43b1b9147a9c38c633b18e5c82186c7a3e215818b"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "walking/f_001.png",
+        "sha256": "c6db3ddf9bc58f604ab9ce03e62fdbf206a6df6f142cc448c9fe2e54495bf6f1"
+      }
+    ]
+  },
+  {
+    "name": "Polarbearmon",
+    "key": "polarbearmon",
+    "source": "up",
+    "proposed_stage": 5,
+    "source_png_count": 56,
+    "unique_source_rgba": 46,
+    "normalized_sample_unique": 7,
+    "crop_box": [
+      33,
+      7,
+      194,
+      96
+    ],
+    "uniform_scale": 0.32298136645962733,
+    "normalized_size": [
+      54,
+      48
+    ],
+    "samples": [
+      {
+        "sample": "sample_00.png",
+        "source_frame": "idle/f_000.png",
+        "sha256": "e57810af0d0c925f561cd26644a75fb4398573735e6ce8ecb8e5baa61380cdc3"
+      },
+      {
+        "sample": "sample_01.png",
+        "source_frame": "idle/f_006.png",
+        "sha256": "3099b2ade71e87217d0ac3706daa6f7f17b76c3635de646a96236391e077b706"
+      },
+      {
+        "sample": "sample_02.png",
+        "source_frame": "walking/f_000.png",
+        "sha256": "4d22eaa38aa4c63059e913b71135eea750ea924bbf2da76c6cfb6e8e5a692169"
+      },
+      {
+        "sample": "sample_03.png",
+        "source_frame": "walking/f_004.png",
+        "sha256": "647e7651d3505128b461fef12f050043c2ecd78629a9a44e9100496cf3e7c660"
+      },
+      {
+        "sample": "sample_04.png",
+        "source_frame": "attack/f_000.png",
+        "sha256": "bcc7f0a2060a6862ac05996190369057465e47a7aab759815b784f40825f2e0b"
+      },
+      {
+        "sample": "sample_05.png",
+        "source_frame": "attack/f_001.png",
+        "sha256": "092f5a71e67f7770851e07fce40867cb7f03ab5cd22d87c628d8e9028c57b751"
+      },
+      {
+        "sample": "sample_06.png",
+        "source_frame": "faint/f_004.png",
+        "sha256": "f2e1216044445e1cc79911e8283472a5c13355000f8c7365348b04c41d61cc62"
+      }
+    ]
+  }
+]

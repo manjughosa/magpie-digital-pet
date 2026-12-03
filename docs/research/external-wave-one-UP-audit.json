@@ -1,0 +1,1154 @@
+[
+  {
+    "folder": "leafmon",
+    "name": "Leafmon",
+    "stage": "Baby I",
+    "expected": 65,
+    "downloaded": 65,
+    "unique_rgba": 49,
+    "unique_at_54x48_full_canvas": 47,
+    "all_transparent": true,
+    "sizes": [
+      [
+        77,
+        61
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 21,
+      "idle": 15,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "pupumon",
+    "name": "Pupumon",
+    "stage": "Baby I",
+    "expected": 60,
+    "downloaded": 60,
+    "unique_rgba": 50,
+    "unique_at_54x48_full_canvas": 50,
+    "all_transparent": true,
+    "sizes": [
+      [
+        78,
+        51
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 13,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "putimon",
+    "name": "Putimon",
+    "stage": "Baby I",
+    "expected": 60,
+    "downloaded": 60,
+    "unique_rgba": 46,
+    "unique_at_54x48_full_canvas": 46,
+    "all_transparent": true,
+    "sizes": [
+      [
+        89,
+        61
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 16,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "exclude_existing_alias",
+    "note": "Same Puttimon as current 1-020; spelling difference is not a new species."
+  },
+  {
+    "folder": "puwamon",
+    "name": "Puwamon",
+    "stage": "Baby I",
+    "expected": 67,
+    "downloaded": 67,
+    "unique_rgba": 63,
+    "unique_at_54x48_full_canvas": 58,
+    "all_transparent": true,
+    "sizes": [
+      [
+        110,
+        70
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 19,
+      "walking": 14
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "cupimon",
+    "name": "Cupimon",
+    "stage": "Baby II",
+    "expected": 59,
+    "downloaded": 59,
+    "unique_rgba": 54,
+    "unique_at_54x48_full_canvas": 54,
+    "all_transparent": true,
+    "sizes": [
+      [
+        80,
+        54
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "kodokugumon",
+    "name": "Kodokugumon",
+    "stage": "Baby II",
+    "expected": 66,
+    "downloaded": 66,
+    "unique_rgba": 43,
+    "unique_at_54x48_full_canvas": 43,
+    "all_transparent": true,
+    "sizes": [
+      [
+        119,
+        53
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 16,
+      "walking": 16
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "missimon",
+    "name": "Missimon",
+    "stage": "Baby II",
+    "expected": 59,
+    "downloaded": 59,
+    "unique_rgba": 59,
+    "unique_at_54x48_full_canvas": 59,
+    "all_transparent": true,
+    "sizes": [
+      [
+        107,
+        64
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "pinamon",
+    "name": "Pinamon",
+    "stage": "Baby II",
+    "expected": 55,
+    "downloaded": 55,
+    "unique_rgba": 48,
+    "unique_at_54x48_full_canvas": 48,
+    "all_transparent": true,
+    "sizes": [
+      [
+        121,
+        74
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 13,
+      "idle": 13,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "espimon",
+    "name": "Espimon",
+    "stage": "Rookie",
+    "expected": 56,
+    "downloaded": 56,
+    "unique_rgba": 46,
+    "unique_at_54x48_full_canvas": 45,
+    "all_transparent": true,
+    "sizes": [
+      [
+        106,
+        74
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "gekkomon",
+    "name": "Gekkomon",
+    "stage": "Rookie",
+    "expected": 65,
+    "downloaded": 65,
+    "unique_rgba": 61,
+    "unique_at_54x48_full_canvas": 57,
+    "all_transparent": true,
+    "sizes": [
+      [
+        199,
+        64
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 21,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "keramon",
+    "name": "Keramon",
+    "stage": "Rookie",
+    "expected": 61,
+    "downloaded": 61,
+    "unique_rgba": 55,
+    "unique_at_54x48_full_canvas": 54,
+    "all_transparent": true,
+    "sizes": [
+      [
+        99,
+        82
+      ]
+    ],
+    "by_animation": {
+      "attack": 14,
+      "faint": 15,
+      "idle": 19,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "kokabuterimon",
+    "name": "Kokabuterimon",
+    "stage": "Rookie",
+    "expected": 50,
+    "downloaded": 50,
+    "unique_rgba": 34,
+    "unique_at_54x48_full_canvas": 34,
+    "all_transparent": true,
+    "sizes": [
+      [
+        124,
+        89
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 11,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "solarmon",
+    "name": "Solarmon",
+    "stage": "Rookie",
+    "expected": 111,
+    "downloaded": 111,
+    "unique_rgba": 106,
+    "unique_at_54x48_full_canvas": 103,
+    "all_transparent": true,
+    "sizes": [
+      [
+        96,
+        85
+      ]
+    ],
+    "by_animation": {
+      "attack": 24,
+      "faint": 27,
+      "idle": 34,
+      "walking": 26
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "akatorimon",
+    "name": "Akatorimon",
+    "stage": "Champion",
+    "expected": 62,
+    "downloaded": 62,
+    "unique_rgba": 44,
+    "unique_at_54x48_full_canvas": 44,
+    "all_transparent": true,
+    "sizes": [
+      [
+        129,
+        90
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 16,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "digmon",
+    "name": "Digmon",
+    "stage": "Armor",
+    "expected": 59,
+    "downloaded": 59,
+    "unique_rgba": 41,
+    "unique_at_54x48_full_canvas": 41,
+    "all_transparent": true,
+    "sizes": [
+      [
+        141,
+        87
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 16,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "flamedramon",
+    "name": "Flamedramon",
+    "stage": "Armor",
+    "expected": 59,
+    "downloaded": 59,
+    "unique_rgba": 43,
+    "unique_at_54x48_full_canvas": 43,
+    "all_transparent": true,
+    "sizes": [
+      [
+        140,
+        87
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "gladimon",
+    "name": "Gladimon",
+    "stage": "Champion",
+    "expected": 55,
+    "downloaded": 55,
+    "unique_rgba": 43,
+    "unique_at_54x48_full_canvas": 43,
+    "all_transparent": true,
+    "sizes": [
+      [
+        214,
+        91
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 15,
+      "idle": 11,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "halsemon",
+    "name": "Halsemon",
+    "stage": "Armor",
+    "expected": 65,
+    "downloaded": 65,
+    "unique_rgba": 51,
+    "unique_at_54x48_full_canvas": 49,
+    "all_transparent": true,
+    "sizes": [
+      [
+        158,
+        74
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 13,
+      "idle": 19,
+      "walking": 16
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "hi-commandramon",
+    "name": "Hi-Commandramon",
+    "stage": "Champion",
+    "expected": 61,
+    "downloaded": 61,
+    "unique_rgba": 46,
+    "unique_at_54x48_full_canvas": 46,
+    "all_transparent": true,
+    "sizes": [
+      [
+        181,
+        105
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 22,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "hoverespimon",
+    "name": "HoverEspimon",
+    "stage": "Champion",
+    "expected": 56,
+    "downloaded": 56,
+    "unique_rgba": 54,
+    "unique_at_54x48_full_canvas": 54,
+    "all_transparent": true,
+    "sizes": [
+      [
+        154,
+        103
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "icemon",
+    "name": "Icemon",
+    "stage": "Champion",
+    "expected": 56,
+    "downloaded": 56,
+    "unique_rgba": 54,
+    "unique_at_54x48_full_canvas": 54,
+    "all_transparent": true,
+    "sizes": [
+      [
+        112,
+        101
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 14,
+      "idle": 13,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "kyubimon",
+    "name": "Kyubimon",
+    "stage": "Champion",
+    "expected": 58,
+    "downloaded": 58,
+    "unique_rgba": 54,
+    "unique_at_54x48_full_canvas": 54,
+    "all_transparent": true,
+    "sizes": [
+      [
+        134,
+        92
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 20,
+      "idle": 13,
+      "walking": 9
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "nefertimon",
+    "name": "Nefertimon",
+    "stage": "Armor",
+    "expected": 66,
+    "downloaded": 66,
+    "unique_rgba": 55,
+    "unique_at_54x48_full_canvas": 55,
+    "all_transparent": true,
+    "sizes": [
+      [
+        168,
+        160
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 16,
+      "walking": 17
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "oboromon",
+    "name": "Oboromon",
+    "stage": "Champion",
+    "expected": 53,
+    "downloaded": 53,
+    "unique_rgba": 53,
+    "unique_at_54x48_full_canvas": 52,
+    "all_transparent": true,
+    "sizes": [
+      [
+        241,
+        122
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 14,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "pegasusmon",
+    "name": "Pegasusmon",
+    "stage": "Armor",
+    "expected": 64,
+    "downloaded": 64,
+    "unique_rgba": 50,
+    "unique_at_54x48_full_canvas": 47,
+    "all_transparent": true,
+    "sizes": [
+      [
+        172,
+        122
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 16,
+      "walking": 15
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "sistermon_noir",
+    "name": "Sistermon Noir",
+    "stage": "Champion",
+    "expected": 63,
+    "downloaded": 63,
+    "unique_rgba": 57,
+    "unique_at_54x48_full_canvas": 57,
+    "all_transparent": true,
+    "sizes": [
+      [
+        202,
+        159
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 22,
+      "idle": 15,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "skullknightmon",
+    "name": "SkullKnightmon",
+    "stage": "Champion",
+    "expected": 57,
+    "downloaded": 57,
+    "unique_rgba": 48,
+    "unique_at_54x48_full_canvas": 48,
+    "all_transparent": true,
+    "sizes": [
+      [
+        148,
+        83
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "vilemon",
+    "name": "Vilemon",
+    "stage": "Champion",
+    "expected": 79,
+    "downloaded": 79,
+    "unique_rgba": 46,
+    "unique_at_54x48_full_canvas": 46,
+    "all_transparent": true,
+    "sizes": [
+      [
+        102,
+        73
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 32,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "yakiimon",
+    "name": "Yaki-imon",
+    "stage": "Champion",
+    "expected": 56,
+    "downloaded": 56,
+    "unique_rgba": 45,
+    "unique_at_54x48_full_canvas": 45,
+    "all_transparent": true,
+    "sizes": [
+      [
+        181,
+        84
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "youkomon",
+    "name": "Youkomon",
+    "stage": "Champion",
+    "expected": 58,
+    "downloaded": 58,
+    "unique_rgba": 54,
+    "unique_at_54x48_full_canvas": 54,
+    "all_transparent": true,
+    "sizes": [
+      [
+        134,
+        92
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 20,
+      "idle": 13,
+      "walking": 9
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "bluemeramon",
+    "name": "BlueMeramon",
+    "stage": "Ultimate",
+    "expected": 56,
+    "downloaded": 56,
+    "unique_rgba": 49,
+    "unique_at_54x48_full_canvas": 47,
+    "all_transparent": true,
+    "sizes": [
+      [
+        180,
+        117
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "fumamon",
+    "name": "Fumamon",
+    "stage": "Ultimate",
+    "expected": 52,
+    "downloaded": 52,
+    "unique_rgba": 51,
+    "unique_at_54x48_full_canvas": 51,
+    "all_transparent": true,
+    "sizes": [
+      [
+        192,
+        120
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 6
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "gigadramon",
+    "name": "Gigadramon",
+    "stage": "Ultimate",
+    "expected": 68,
+    "downloaded": 68,
+    "unique_rgba": 68,
+    "unique_at_54x48_full_canvas": 68,
+    "all_transparent": true,
+    "sizes": [
+      [
+        175,
+        118
+      ]
+    ],
+    "by_animation": {
+      "attack": 19,
+      "faint": 20,
+      "idle": 16,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "infermon",
+    "name": "Infermon",
+    "stage": "Ultimate",
+    "expected": 62,
+    "downloaded": 62,
+    "unique_rgba": 49,
+    "unique_at_54x48_full_canvas": 48,
+    "all_transparent": true,
+    "sizes": [
+      [
+        148,
+        125
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 16,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "kyukimon",
+    "name": "Kyukimon",
+    "stage": "Ultimate",
+    "expected": 56,
+    "downloaded": 56,
+    "unique_rgba": 42,
+    "unique_at_54x48_full_canvas": 42,
+    "all_transparent": true,
+    "sizes": [
+      [
+        154,
+        106
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "marinbullmon",
+    "name": "Marinbullmon",
+    "stage": "Ultimate",
+    "expected": 70,
+    "downloaded": 70,
+    "unique_rgba": 45,
+    "unique_at_54x48_full_canvas": 44,
+    "all_transparent": true,
+    "sizes": [
+      [
+        224,
+        104
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 19,
+      "idle": 16,
+      "walking": 19
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "megakabuterimon",
+    "name": "MegaKabuterimon",
+    "stage": "Ultimate",
+    "expected": 68,
+    "downloaded": 68,
+    "unique_rgba": 63,
+    "unique_at_54x48_full_canvas": 62,
+    "all_transparent": true,
+    "sizes": [
+      [
+        280,
+        168
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 20,
+      "idle": 13,
+      "walking": 19
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "exclude_identity_conflict",
+    "note": "Profile says blue / source atlurkabuterimon-blue, but downloaded idle sprite is red. Do not count as an independent blue form."
+  },
+  {
+    "folder": "meteormon",
+    "name": "Meteormon",
+    "stage": "Ultimate",
+    "expected": 53,
+    "downloaded": 53,
+    "unique_rgba": 44,
+    "unique_at_54x48_full_canvas": 43,
+    "all_transparent": true,
+    "sizes": [
+      [
+        230,
+        214
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 14,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "polarbearmon",
+    "name": "Polarbearmon",
+    "stage": "Ultimate",
+    "expected": 56,
+    "downloaded": 56,
+    "unique_rgba": 46,
+    "unique_at_54x48_full_canvas": 46,
+    "all_transparent": true,
+    "sizes": [
+      [
+        212,
+        100
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 17,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "tankdramon",
+    "name": "Tankdramon",
+    "stage": "Ultimate",
+    "expected": 57,
+    "downloaded": 57,
+    "unique_rgba": 46,
+    "unique_at_54x48_full_canvas": 44,
+    "all_transparent": true,
+    "sizes": [
+      [
+        194,
+        127
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "taomon",
+    "name": "Taomon",
+    "stage": "Ultimate",
+    "expected": 67,
+    "downloaded": 67,
+    "unique_rgba": 44,
+    "unique_at_54x48_full_canvas": 44,
+    "all_transparent": true,
+    "sizes": [
+      [
+        161,
+        115
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 16,
+      "walking": 17
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "diablomon",
+    "name": "Diaboromon",
+    "stage": "Mega",
+    "expected": 76,
+    "downloaded": 76,
+    "unique_rgba": 40,
+    "unique_at_54x48_full_canvas": 40,
+    "all_transparent": true,
+    "sizes": [
+      [
+        196,
+        167
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 23,
+      "walking": 19
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  },
+  {
+    "folder": "hydramon",
+    "name": "Hydramon",
+    "stage": "Mega",
+    "expected": 58,
+    "downloaded": 58,
+    "unique_rgba": 54,
+    "unique_at_54x48_full_canvas": 54,
+    "all_transparent": true,
+    "sizes": [
+      [
+        284,
+        166
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 19,
+      "idle": 13,
+      "walking": 10
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "imperialdramon_dragonmode",
+    "name": "Imperialdramon (Dragon Mode)",
+    "stage": "Mega",
+    "expected": 66,
+    "downloaded": 66,
+    "unique_rgba": 64,
+    "unique_at_54x48_full_canvas": 63,
+    "all_transparent": true,
+    "sizes": [
+      [
+        291,
+        312
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 19,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "sakuyamon",
+    "name": "Sakuyamon",
+    "stage": "Mega",
+    "expected": 59,
+    "downloaded": 59,
+    "unique_rgba": 50,
+    "unique_at_54x48_full_canvas": 48,
+    "all_transparent": true,
+    "sizes": [
+      [
+        227,
+        225
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 18,
+      "idle": 16,
+      "walking": 9
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "recommended"
+  },
+  {
+    "folder": "skadimon",
+    "name": "Skadimon",
+    "stage": "Mega",
+    "expected": 62,
+    "downloaded": 62,
+    "unique_rgba": 60,
+    "unique_at_54x48_full_canvas": 60,
+    "all_transparent": true,
+    "sizes": [
+      [
+        215,
+        240
+      ]
+    ],
+    "by_animation": {
+      "attack": 16,
+      "faint": 13,
+      "idle": 20,
+      "walking": 13
+    },
+    "missing": [],
+    "all_blob_hashes_verified": true,
+    "selection": "reserve_not_fully_route_or_identity_validated"
+  }
+]
