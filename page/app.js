@@ -93,6 +93,21 @@ let GROUND_Y = CH - 22;
 const SPRITE_COLS = 16;
 const SPRITE_ROWS = 8;
 const PET_PNG_SCALE = 4;
+// 高清像素精灵（如 108×96）按基准高度 48 等比归一；现有 48/51/42px 旧素材系数保持 1
+function spriteNormFactor(img) {
+  return img && img.naturalHeight > 56 ? 48 / img.naturalHeight : 1;
+}
+function spriteScaleFor(dir, s = lastState) {
+  const v = dir && s?.spriteScales ? s.spriteScales[dir] : s?.spriteScale;
+  return Number.isFinite(v) && v > 0 ? v : 1;
+}
+function fitPetScale(img, baseScale, footY, depthScale = 1) {
+  if (!img || !(img.naturalHeight > 0)) return baseScale;
+  const norm = spriteNormFactor(img);
+  const fullH = img.naturalHeight * norm * baseScale * Math.max(0.5, depthScale);
+  const maxH = Math.max(160, (footY || GROUND_Y || 220) - 6);
+  return fullH > maxH ? baseScale * (maxH / fullH) : baseScale;
+}
 const PX = Math.max(10, Math.round(Math.floor(Math.min((CW - 48) / SPRITE_COLS, (GROUND_Y - 16) / SPRITE_ROWS)) * 0.8));
 const DEPTH_LANES = [
   { frac: 0.92, scale: 0.72, alpha: 0.80 },
@@ -529,7 +544,10 @@ function activePetMetrics(s) {
   if (usable.length > 0) {
     const img = pngImage(usable[0]);
     if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
-      return { w: img.naturalWidth * PET_PNG_SCALE, h: img.naturalHeight * PET_PNG_SCALE };
+      const norm = spriteNormFactor(img);
+      const rawScale = spriteScaleFor(null, s) * PET_PNG_SCALE;
+      const dScale = fitPetScale(img, rawScale, GROUND_Y, 1);
+      return { w: img.naturalWidth * norm * dScale, h: img.naturalHeight * norm * dScale };
     }
   }
   return { w: SPRITE_COLS * PX, h: SPRITE_ROWS * PX };
@@ -973,11 +991,14 @@ function drawSingleVisitor(v, now) {
   if (!img) return;
   const lane = DEPTH_LANES[v.laneIndex ?? 1] || DEPTH_LANES[1];
   const fy = visitorFootY(v);
-  const baseScale = img.naturalHeight <= 24 ? 3 : 2.3;
+  const norm = spriteNormFactor(img);
+  const effH = img.naturalHeight * norm;
+  const baseScale = effH <= 24 ? 3 : 2.3;
   const depthBoost = isHabitatFullscreen() ? 1.25 : 1;
-  const vScale = Math.max(1.4, baseScale * lane.scale * depthBoost);
-  const w = img.naturalWidth * vScale;
-  const h = img.naturalHeight * vScale;
+  const stageAdj = Math.max(0.75, Math.min(1.28, spriteScaleFor(v.dir)));
+  const vScale = Math.max(1.4, baseScale * stageAdj * lane.scale * depthBoost);
+  const w = img.naturalWidth * norm * vScale;
+  const h = img.naturalHeight * norm * vScale;
   let hopY = 0;
   if (now < v.hopUntil) {
     const k = 1 - (v.hopUntil - now) / 450;
@@ -2363,8 +2384,10 @@ function drawBattleClash(nowMs) {
     ctx.arc(x, cy - 34, 46, 0, Math.PI * 2);
     ctx.fill();
     if (img) {
-      const w = img.naturalWidth * 4;
-      const h = img.naturalHeight * 4;
+      const norm = spriteNormFactor(img);
+      const fighterScale = Math.max(0.75, Math.min(1.25, spriteScaleFor(dir))) * 4;
+      const w = img.naturalWidth * norm * fighterScale;
+      const h = img.naturalHeight * norm * fighterScale;
       ctx.imageSmoothingEnabled = false;
       ctx.translate(x, cy - h / 2);
       if (facingRight) ctx.scale(-1, 1);
@@ -2572,11 +2595,35 @@ function renderScene(nowMs = Date.now()) {
       // PNG 精灵（omnipet）：选帧映射到 0-14，frame 15 是卡片不用
       const usable = s.pngFrames.filter((u) => !u.endsWith("/15.png"));
       if (usable.length > 0) {
+        if (Array.isArray(s.pngWalkFrames) && s.pngWalkFrames.length >= 2) {
+          for (const u of s.pngWalkFrames) pngImage(u);
+        }
         const idx = pickPngFrame(s, tick, usable.length);
-        const img = pngImage(usable[idx]);
+        const useWalkCycle =
+          isWalking &&
+          Array.isArray(s.pngWalkFrames) &&
+          s.pngWalkFrames.length >= 2 &&
+          !(override && Date.now() < override.until) &&
+          !(petActor.gearAction && Date.now() < petActor.gearAction.until) &&
+          !inter.dragging &&
+          nowMs >= inter.hopUntil &&
+          nowMs >= inter.spinUntil &&
+          !inter.hover &&
+          !hasPetStatus(s, "sleepy");
+        const isSlowWalk =
+          hasPetStatus(s, "weak") ||
+          hasPetStatus(s, "sick") ||
+          hasPetStatus(s, "hungry") ||
+          (s?.care?.state?.satiety ?? 100) < 25;
+        const walkUrl = useWalkCycle
+          ? s.pngWalkFrames[Math.floor(animElapsed / (isSlowWalk ? 260 : 180)) % s.pngWalkFrames.length]
+          : null;
+        const img = (walkUrl && pngImage(walkUrl)) || pngImage(usable[idx]);
         if (img) {
-          const w = img.naturalWidth * PET_PNG_SCALE;
-          const h = img.naturalHeight * PET_PNG_SCALE;
+          const norm = spriteNormFactor(img);
+          const dScale = fitPetScale(img, spriteScaleFor(null, s) * PET_PNG_SCALE, footY, depthScale);
+          const w = img.naturalWidth * norm * dScale;
+          const h = img.naturalHeight * norm * dScale;
           ctx.imageSmoothingEnabled = false;
           ctx.drawImage(img, petX - w / 2, footY - h + bob, w, h);
         } else {
@@ -2713,9 +2760,14 @@ const PNG_ACTION_FRAMES = {
 };
 
 function pickPngFrame(state, tick, count) {
+  const safeFrame = (idx) => {
+    if (idx < count) return idx;
+    if ((idx === 12 || idx === 13 || idx === 14) && count > 11) return 11;
+    return idx % count;
+  };
   if (override && Date.now() < override.until) {
     const frames = PNG_ACTION_FRAMES[override.name] ?? [0, 1];
-    return frames[tick % frames.length] % count;
+    return safeFrame(frames[tick % frames.length]);
   }
   if (petActor.gearAction && Date.now() < petActor.gearAction.until) {
     const gId = petActor.gearAction.id;
@@ -2727,22 +2779,28 @@ function pickPngFrame(state, tick, count) {
           : gId === "brick-stand"
             ? [6, 7]
             : [4, 5, 6, 7];
-    return frames[tick % frames.length] % count;
+    return safeFrame(frames[tick % frames.length]);
   }
   // 鼠标交互帧：拖拽 / 点击跳跃 / 悬停都是开心
-  if (inter.dragging) return 2 % count;
-  if (Date.now() < inter.hopUntil) return 2 % count;
-  if (Date.now() < inter.spinUntil) return 1 % count;
-  if (inter.hover) return [2, 0][tick % 2] % count;
-  // 状态驱动表情帧：羸弱/发蔫→病弱，犯困→打盹，闹别扭→生气，元气满满→开心
-  if (count >= 14) {
-    if (hasPetStatus(state, "weak") || hasPetStatus(state, "sick")) return [13, 14][tick % 2] % count;
-    if (hasPetStatus(state, "sleepy")) return [11, 12][tick % 2] % count;
-    if (hasPetStatus(state, "grumpy")) return [3, 10][tick % 2] % count;
-    if (hasPetStatus(state, "radiant")) return [2, 0][tick % 2] % count;
+  if (inter.dragging) return safeFrame(2);
+  if (Date.now() < inter.hopUntil) return safeFrame(2);
+  if (Date.now() < inter.spinUntil) return safeFrame(1);
+  if (inter.hover) return safeFrame([2, 0][tick % 2]);
+  // 正在走动时只播走路/步态帧，绝不用静态病弱/趴睡/生气帧代替走路在地上滑行
+  if (petActor.mode === "walk" && !hasPetStatus(state, "sleepy")) {
+    return safeFrame([0, 1][tick % 2]);
+  }
+  // 静止待机时的状态驱动表情帧：羸弱/发蔫→病弱趴休，犯困→打盹，闹别扭→生气，元气满满→开心
+  if (count >= 12) {
+    if (hasPetStatus(state, "weak") || hasPetStatus(state, "sick")) return safeFrame([13, 14][tick % 2]);
+    if (hasPetStatus(state, "sleepy")) return safeFrame([11, 12][tick % 2]);
+    if (hasPetStatus(state, "grumpy")) return safeFrame([3, 10][tick % 2]);
+    if (hasPetStatus(state, "radiant")) {
+      return safeFrame([0, 1, 0, 1, 0, 1, 2, 0][tick % 8]);
+    }
   }
   // 常态呼吸：IDLE1 / IDLE2 交替
-  return [0, 1][tick % 2] % count;
+  return safeFrame([0, 1][tick % 2]);
 }
 
 // ---------- canvas pointer interactions ----------
