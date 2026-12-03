@@ -626,6 +626,96 @@ test("all 5 digivice gears toggle/interact and persist passive bonuses cleanly",
   store.close();
 });
 
+test("hidden expedition egg drop creates idle 0-001 egg in partners, caps at 3/day, and resets next local day", () => {
+  const dbPath = freshDbPath();
+  const rawSeed = new Database(dbPath);
+  rawSeed.exec(`
+    CREATE TABLE partners (
+      partner_id TEXT PRIMARY KEY,
+      generation INTEGER NOT NULL,
+      current_node_id TEXT NOT NULL,
+      gauge INTEGER NOT NULL,
+      is_terminal INTEGER NOT NULL,
+      created_at TEXT NOT NULL,
+      retired_at TEXT
+    );
+    CREATE TABLE partner_events (
+      event_id TEXT PRIMARY KEY,
+      partner_id TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      current_node_id TEXT NOT NULL,
+      gauge INTEGER NOT NULL,
+      is_terminal INTEGER NOT NULL,
+      token_delta INTEGER,
+      receipt_key TEXT,
+      created_at TEXT NOT NULL
+    );
+  `);
+  rawSeed.run(
+    "INSERT INTO partners (partner_id, generation, current_node_id, gauge, is_terminal, created_at, retired_at) VALUES ('p-high', 1, '6-001', 0, 0, '2026-12-01T00:00:00.000Z', NULL)",
+  );
+  rawSeed.close();
+
+  const store = createCareStore({ databasePath: dbPath });
+  const day1 = new Date(2026, 11, 2, 10, 0, 0).getTime();
+  const dur = EXPEDITIONS.night.durationMs;
+
+  for (let i = 0; i < 4; i += 1) {
+    const tStart = day1 + i * (dur + 10_000);
+    // Keep energy topped up so repeated expeditions succeed cleanly.
+    const dbW = new Database(dbPath);
+    dbW.run(
+      "INSERT INTO magpie_pet_care_state (partner_id, satiety, mood, energy, hygiene, bond, last_decay_at, updated_at) VALUES ('p-high', 90, 90, 90, 90, 20, ?, ?) ON CONFLICT(partner_id) DO UPDATE SET energy = 90, last_decay_at = ?, updated_at = ?",
+      [tStart, tStart, tStart, tStart],
+    );
+    dbW.close();
+
+    const s = store.startExpedition("p-high", "night", tStart);
+    assert.equal(s.ok, true);
+    const c = store.claimExpedition(s.expedition.expeditionId, tStart + dur, {
+      attribute: "vaccine",
+      stage: 6,
+      dateStr: "2026-12-02",
+      wildCandidates: [],
+      eggRandom: () => 0,
+    });
+    assert.equal(c.ok, true);
+    assert.equal(c.reward.foundEgg, i < 3, `expedition #${i + 1} should stop at daily cap 3`);
+  }
+
+  // Next local day resets the cap
+  const day2 = new Date(2026, 11, 3, 9, 0, 0).getTime();
+  const dbW = new Database(dbPath);
+  dbW.run("UPDATE magpie_pet_care_state SET energy = 90, last_decay_at = ?, updated_at = ? WHERE partner_id = 'p-high'", [day2, day2]);
+  dbW.close();
+  const sDay2 = store.startExpedition("p-high", "night", day2);
+  assert.equal(sDay2.ok, true);
+  const cDay2 = store.claimExpedition(sDay2.expedition.expeditionId, day2 + dur, {
+    attribute: "vaccine",
+    stage: 7,
+    dateStr: "2026-12-03",
+    wildCandidates: [],
+    eggRandom: () => 0.96, // stage 7 night 双黄蛋 (>= 0.95) -> 直接产出 2 颗闲置蛋
+  });
+  assert.equal(cDay2.ok, true);
+  assert.equal(cDay2.reward.foundEgg, true);
+  assert.equal(cDay2.reward.eggCount, 2);
+  assert.equal(cDay2.reward.doubleEgg, true);
+  assert.equal(cDay2.reward.eggPartnerIds.length, 2);
+
+  const check = new Database(dbPath, { readonly: true });
+  const eggs = check.query("SELECT partner_id, current_node_id, retired_at FROM partners WHERE current_node_id = '0-001'").all();
+  const expCount = check.query("SELECT COUNT(*) AS c FROM magpie_pet_care_events WHERE kind = 'expedition'").get().c;
+  const eggEventCount = check.query("SELECT COUNT(*) AS c FROM magpie_pet_care_events WHERE kind = 'expedition-egg'").get().c;
+  check.close();
+
+  assert.equal(eggs.length, 5);
+  for (const egg of eggs) assert.ok(egg.retired_at, "expedition egg must stay retired in idle pool");
+  assert.equal(expCount, 5, "expedition-egg events must not double-count expedition metrics");
+  assert.equal(eggEventCount, 4);
+  store.close();
+});
+
 if (failures > 0) {
   console.error(`${failures} test(s) failed`);
   process.exit(1);

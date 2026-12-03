@@ -5,10 +5,13 @@ import assert from "node:assert/strict";
 
 import {
   ACHIEVEMENT_CATALOG,
+  DAILY_EXPEDITION_EGG_CAP,
   DIGIVICE_GEAR,
   EXPEDITIONS,
   EXPEDITION_BUFFS,
+  EXPEDITION_EGG_RATES,
   EXPEDITION_ZONES,
+  SEEN_EVOLUTION_DISCOUNT,
   achievementById,
   applyCareAction,
   applyGearInteraction,
@@ -20,7 +23,12 @@ import {
   evaluateDailyGoals,
   evaluateExpeditionAffinity,
   evaluatePetStatuses,
+  expeditionDoubleEggChance,
+  expeditionEggChance,
   getDailyZoneForecast,
+  pickEvolutionTarget,
+  rollExpeditionEgg,
+  rollExpeditionEggOutcome,
   startExpedition,
 } from "../lib/pet.care-rules.mjs";
 
@@ -456,6 +464,126 @@ test("passive facility bonuses (play bond, expedition energy discount, energy re
     partnerContext: { attribute: null, stage: 3, dateStr: "2026-12-01", wildCandidates: [], encounterRateBonus: 0.1 },
   });
   assert.ok(withBonus.reward.encounter);
+});
+
+test("pickEvolutionTarget applies 0.2x discount per seen branch without inverting small-seen sets", () => {
+  assert.equal(SEEN_EVOLUTION_DISCOUNT, 0.2);
+  assert.equal(pickEvolutionTarget([], new Set()), null);
+  assert.equal(pickEvolutionTarget(["2-011"], new Set(["2-011"])), "2-011");
+
+  // All seen or all unseen: uniform pick across targets
+  assert.equal(pickEvolutionTarget(["a", "b"], new Set(), () => 0.49), "a");
+  assert.equal(pickEvolutionTarget(["a", "b"], new Set(), () => 0.51), "b");
+  assert.equal(pickEvolutionTarget(["a", "b"], new Set(["a", "b"]), () => 0.49), "a");
+  assert.equal(pickEvolutionTarget(["a", "b"], new Set(["a", "b"]), () => 0.51), "b");
+
+  // Mokumon-like (1 seen + 2 unseen): seen gets 0.2 / 3 ≈ 6.67%
+  const mokumon = ["2-005", "2-011", "2-037"];
+  const seenKapurimon = new Set(["2-011"]);
+  assert.equal(pickEvolutionTarget(mokumon, seenKapurimon, () => 0.066), "2-011");
+  assert.equal(pickEvolutionTarget(mokumon, seenKapurimon, () => 0.067), "2-005");
+  assert.equal(pickEvolutionTarget(mokumon, seenKapurimon, () => 0.99), "2-037");
+
+  // 10 branches, 1 seen + 9 unseen: seen gets 2%, no inversion
+  const ten = Array.from({ length: 10 }, (_, i) => `n-${i}`);
+  let seenHits = 0;
+  for (let i = 0; i < 1000; i += 1) {
+    if (pickEvolutionTarget(ten, new Set(["n-0"]), () => (i + 0.5) / 1000) === "n-0") seenHits += 1;
+  }
+  assert.equal(seenHits, 20, "1/10 seen should get exactly 2% (20/1000)");
+
+  // 10 branches, 9 seen + 1 unseen: unseen gets 82%
+  const nineSeen = new Set(ten.slice(0, 9));
+  let unseenHits = 0;
+  for (let i = 0; i < 1000; i += 1) {
+    if (pickEvolutionTarget(ten, nineSeen, () => (i + 0.5) / 1000) === "n-9") unseenHits += 1;
+  }
+  assert.equal(unseenHits, 820, "1/10 unseen should get exactly 82% (820/1000)");
+});
+
+test("hidden expedition egg drop honors stage 5-7 rates, daily cap of 3, and claimExpedition reward", () => {
+  assert.equal(DAILY_EXPEDITION_EGG_CAP, 3);
+  for (const s of [0, 1, 2, 3, 4]) {
+    for (const kind of ["patrol", "field", "night"]) {
+      assert.equal(expeditionEggChance(s, kind), 0);
+      assert.equal(rollExpeditionEgg({ stage: s, kind, foundToday: 0, random: () => 0 }), false);
+    }
+  }
+
+  assert.deepEqual(EXPEDITION_EGG_RATES[5], { patrol: 0.03, field: 0.06, night: 0.09 });
+  assert.deepEqual(EXPEDITION_EGG_RATES[6], { patrol: 0.045, field: 0.075, night: 0.12 });
+  assert.deepEqual(EXPEDITION_EGG_RATES[7], { patrol: 0.06, field: 0.09, night: 0.15 });
+
+  assert.equal(rollExpeditionEgg({ stage: 5, kind: "patrol", foundToday: 0, random: () => 0.029 }), true);
+  assert.equal(rollExpeditionEgg({ stage: 5, kind: "patrol", foundToday: 0, random: () => 0.031 }), false);
+  assert.equal(rollExpeditionEgg({ stage: 7, kind: "night", foundToday: 2, random: () => 0.149 }), true);
+  assert.equal(rollExpeditionEgg({ stage: 7, kind: "night", foundToday: 3, random: () => 0 }), false);
+
+  const exp = runningExpedition({ kind: "night", endsAt: EXPEDITIONS.night.durationMs });
+  const base = createDefaultCareState("p1", 0);
+  const found = claimExpedition({
+    expedition: exp,
+    nowMs: exp.endsAt,
+    random: () => 0.99,
+    careState: base,
+    partnerContext: {
+      attribute: "vaccine",
+      stage: 6,
+      dateStr: "2026-12-01",
+      wildCandidates: [],
+      eggsFoundToday: 1,
+      eggRandom: () => 0.119,
+    },
+  });
+  assert.equal(found.ok, true);
+  assert.equal(found.reward.foundEgg, true);
+  assert.equal(found.reward.eggCount, 1);
+  assert.equal(found.reward.doubleEgg, false);
+  assert.match(found.reward.note, /神秘数码蛋/);
+  assert.doesNotMatch(found.reward.note, /12%|上限|3\s*颗/);
+
+  // 双黄蛋机制：额外 1/3 单蛋概率（不占用原有单蛋概率区间 [0, p)，独占尾区间 [1 - p/3, 1)）
+  for (const s of [0, 1, 2, 3, 4]) {
+    assert.equal(expeditionDoubleEggChance(s, "night"), 0);
+  }
+  assert.ok(Math.abs(expeditionDoubleEggChance(5, "night") - 0.03) < 1e-12);
+  assert.ok(Math.abs(expeditionDoubleEggChance(6, "night") - 0.04) < 1e-12);
+  assert.ok(Math.abs(expeditionDoubleEggChance(7, "night") - 0.05) < 1e-12);
+  assert.deepEqual(rollExpeditionEggOutcome({ stage: 6, kind: "night", foundToday: 0, random: () => 0.119 }), {
+    foundEgg: true,
+    eggCount: 1,
+    doubleEgg: false,
+  });
+  assert.deepEqual(rollExpeditionEggOutcome({ stage: 6, kind: "night", foundToday: 0, random: () => 0.961 }), {
+    foundEgg: true,
+    eggCount: 2,
+    doubleEgg: true,
+  });
+  assert.deepEqual(rollExpeditionEggOutcome({ stage: 6, kind: "night", foundToday: 0, random: () => 0.959 }), {
+    foundEgg: false,
+    eggCount: 0,
+    doubleEgg: false,
+  });
+
+  const dbl = claimExpedition({
+    expedition: runningExpedition({ kind: "night", endsAt: EXPEDITIONS.night.durationMs }),
+    nowMs: EXPEDITIONS.night.durationMs,
+    random: () => 0.99,
+    careState: base,
+    partnerContext: {
+      attribute: "vaccine",
+      stage: 7,
+      dateStr: "2026-12-01",
+      wildCandidates: [],
+      eggsFoundToday: 0,
+      eggRandom: () => 0.96, // 7 night doubleEggChance = 0.05 -> threshold 0.95
+    },
+  });
+  assert.equal(dbl.ok, true);
+  assert.equal(dbl.reward.foundEgg, true);
+  assert.equal(dbl.reward.eggCount, 2);
+  assert.equal(dbl.reward.doubleEgg, true);
+  assert.match(dbl.reward.note, /双黄蛋/);
 });
 
 if (failures > 0) {

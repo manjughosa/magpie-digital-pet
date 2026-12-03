@@ -17,7 +17,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Database } from "bun:sqlite";
 
-import { createPetAdapter, stageThresholds } from "../lib/pet.adapter.mjs";
+import { createPetAdapter, DIGIMON_DATA, stageThresholds } from "../lib/pet.adapter.mjs";
 import { createPetServer } from "../lib/pet.server.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -191,7 +191,7 @@ await test("state exposes default care snapshot, collection and frames after spa
   assert.ok(Object.keys(state.frames || {}).length >= 2, "expected several named frames");
   assert.equal(state.petName, null);
   assert.equal(Array.isArray(state.dex), true);
-  assert.equal(state.dex.length, 650);
+  assert.equal(state.dex.length, DIGIMON_DATA.length);
   // 手上这颗蛋也算背包里的一件（否则背包里空着，看不见自己有的蛋）
   assert.equal(state.dex.filter((d) => d.unlocked).length, 1);
   assert.equal(state.dex.find((d) => d.id === "0-001").current, true);
@@ -940,11 +940,11 @@ await test("grant-all hands out a one-shot ticket and touches nothing before it 
   assert.equal(again.json.reason, "confirm-expired");
 });
 
-await test("grant-all rebuilds the live save: 650 forms owned, one in service, progress cleared", async () => {
+await test("grant-all rebuilds the complete catalog: all forms owned, one in service, progress cleared", async () => {
   const state = (await httpJson(serverC.port, "/api/state")).json;
-  assert.equal(state.partners.length, 650, "整图鉴都进屋了");
-  assert.equal(state.dex.filter((d) => d.unlocked).length, 650, "图鉴全解锁");
-  assert.equal(state.dex.filter((d) => d.owned > 0).length, 650, "每只都算背包里的一件");
+  assert.equal(state.partners.length, DIGIMON_DATA.length, "整图鉴都进屋了");
+  assert.equal(state.dex.filter((d) => d.unlocked).length, DIGIMON_DATA.length, "图鉴全解锁");
+  assert.equal(state.dex.filter((d) => d.owned > 0).length, DIGIMON_DATA.length, "每只都算背包里的一件");
   assert.equal(state.partner.gauge, 0, "在役那只的进度回到起点");
 
   const rows = await withRawDb(dbC, (db) => ({
@@ -955,7 +955,7 @@ await test("grant-all rebuilds the live save: 650 forms owned, one in service, p
     fragments: db.query("SELECT quantity FROM magpie_pet_inventory WHERE item_id = 'fragments'").get()?.quantity ?? 0,
   }));
   assert.equal(rows.active, 1, "在役位最多一个（引擎有触发器）");
-  assert.equal(rows.generations, 650, "代次必须唯一（引擎有唯一索引）");
+  assert.equal(rows.generations, DIGIMON_DATA.length, "代次必须唯一（引擎有唯一索引）");
   assert.equal(rows.receipts, 0, "回执清零");
   assert.equal(rows.achievements, 0, "成就清零");
   assert.equal(rows.fragments, 0, "碎片清零");
@@ -1391,6 +1391,122 @@ await test("digivice gear commands validate 5 facilities, reject removed chip co
   });
   assert.equal(removedChip.status, 400);
   assert.equal(removedChip.json.reason, "unknown-command");
+});
+
+await test("evolution backoff depresses seen Kapurimon (2-011) on Mokumon (1-012) while bondLock still wins", async () => {
+  const origRandom = Math.random;
+  try {
+    await withRawDb(dbD, (db) => {
+      // 确保 1-012 在役、2-011 已出现在历史事件中、2-005 与 2-037 未解锁
+      db.run("DELETE FROM partners WHERE partner_id LIKE 'evo-backoff-%'");
+      db.run("DELETE FROM partner_events WHERE partner_id LIKE 'evo-backoff-%' OR current_node_id IN ('2-005', '2-037')");
+      db.run("UPDATE partners SET current_node_id = '2-011' WHERE current_node_id IN ('2-005', '2-037')");
+      db.run(
+        "INSERT INTO partners (partner_id, generation, current_node_id, gauge, is_terminal, created_at, retired_at) VALUES ('evo-backoff-seed', 990, '2-011', 0, 0, '2026-01-01T00:00:00.000Z', '2026-01-01T00:01:00.000Z')",
+      );
+      db.run(
+        "INSERT INTO partner_events (event_id, partner_id, kind, current_node_id, gauge, is_terminal, token_delta, receipt_key, created_at) VALUES ('evo-backoff-seen', 'evo-backoff-seed', 'usage_applied', '2-011', 0, 0, NULL, NULL, '2026-01-01T00:00:30.000Z')",
+      );
+      db.run("UPDATE partners SET current_node_id = '1-012', gauge = 99999999, battle_opponent_node_id = '3-001' WHERE retired_at IS NULL");
+    });
+
+    // roll = 0.067 > 0.2/3 (6.67%) -> must evolve to unseen 2-005 rather than seen 2-011
+    Math.random = () => 0.067;
+    const res = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-battle", args: "data" },
+    });
+    assert.equal(res.status, 200);
+    assert.equal(res.json.state.partner.engineNode.id, "2-005");
+  } finally {
+    Math.random = origRandom;
+    await withRawDb(dbD, (db) => {
+      db.run("DELETE FROM partner_events WHERE partner_id = 'evo-backoff-seed'");
+      db.run("DELETE FROM partners WHERE partner_id = 'evo-backoff-seed'");
+      db.run("UPDATE partners SET current_node_id = '0-001', gauge = 0, battle_opponent_node_id = NULL WHERE retired_at IS NULL");
+    });
+  }
+});
+
+await test("pet-expedition-claim for stage 6+ can find an idle egg without mutating active partner or eggCounter", async () => {
+  const origRandom = Math.random;
+  try {
+    const initial = (await httpJson(serverD.port, "/api/state")).json;
+    const activePartnerId = initial.partner.id;
+
+    await withRawDb(dbD, (db) => {
+      db.run("DELETE FROM magpie_pet_expeditions WHERE partner_id = ?", [activePartnerId]);
+      db.run("DELETE FROM magpie_pet_care_events WHERE kind = 'expedition-egg'");
+      db.run("UPDATE partners SET current_node_id = '6-001', gauge = 0 WHERE partner_id = ?", [activePartnerId]);
+      const now = Date.now();
+      db.run(
+        "INSERT INTO magpie_pet_care_state (partner_id, satiety, mood, energy, hygiene, bond, last_decay_at, updated_at) VALUES (?, 90, 90, 90, 90, 20, ?, ?) ON CONFLICT(partner_id) DO UPDATE SET energy = 90, last_decay_at = ?, updated_at = ?",
+        [activePartnerId, now, now, now, now],
+      );
+      db.run(
+        "INSERT INTO magpie_pet_expeditions (expedition_id, partner_id, kind, status, started_at, ends_at) VALUES ('exp-egg-srv-1', ?, 'night', 'running', ?, ?)",
+        [activePartnerId, now - 1_900_000, now - 10_000],
+      );
+    });
+
+    const stateBefore = (await httpJson(serverD.port, "/api/state")).json;
+    const beforeIdleEggs = stateBefore.idleEggs;
+    const beforeEggCounter = stateBefore.eggCounter;
+
+    // r0 = 0.90 -> r3 = (0.90 + 3*0.37) % 1 = 0.01 < 0.12 (stage 6 night egg rate)
+    Math.random = () => 0.9;
+    const claim = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-expedition-claim", args: "exp-egg-srv-1" },
+    });
+    assert.equal(claim.status, 200);
+    assert.equal(claim.json.reward.foundEgg, true);
+    assert.ok(claim.json.toasts.some((t) => t.title === "意外收获"));
+    assert.equal(claim.json.state.idleEggs, beforeIdleEggs + 1);
+    assert.equal(claim.json.state.partner.id, activePartnerId);
+    assert.equal(claim.json.state.eggCounter, beforeEggCounter);
+    assert.equal(claim.json.state.collection.expeditionEggCap, undefined, "egg cap must stay hidden");
+
+    // Idle egg found in expedition is consumable by pet-redeem-egg (stage 1 costs 1 egg; 1-001 is in lineage)
+    const redeem = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-redeem-egg", args: "1-001" },
+    });
+    assert.equal(redeem.status, 200);
+    assert.equal(redeem.json.state.idleEggs, beforeIdleEggs);
+
+    // Trigger double-egg (stage 7 night doubleChance = 0.05 -> r3 = (0.88 + 3*0.37) % 1 = 0.99 >= 0.95)
+    await withRawDb(dbD, (db) => {
+      db.run("UPDATE partners SET current_node_id = '7-001', gauge = 0 WHERE partner_id = ?", [activePartnerId]);
+      const now = Date.now();
+      db.run("UPDATE magpie_pet_care_state SET energy = 90, last_decay_at = ?, updated_at = ? WHERE partner_id = ?", [now, now, activePartnerId]);
+      db.run(
+        "INSERT INTO magpie_pet_expeditions (expedition_id, partner_id, kind, status, started_at, ends_at) VALUES ('exp-egg-srv-2', ?, 'night', 'running', ?, ?)",
+        [activePartnerId, now - 1_900_000, now - 10_000],
+      );
+    });
+    Math.random = () => 0.88;
+    const dblClaim = await httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-expedition-claim", args: "exp-egg-srv-2" },
+    });
+    assert.equal(dblClaim.status, 200);
+    assert.equal(dblClaim.json.reward.foundEgg, true);
+    assert.equal(dblClaim.json.reward.eggCount, 2);
+    assert.equal(dblClaim.json.reward.doubleEgg, true);
+    assert.ok(dblClaim.json.toasts.some((t) => t.title === "双黄蛋惊喜"));
+    assert.equal(dblClaim.json.state.idleEggs, beforeIdleEggs + 2);
+  } finally {
+    Math.random = origRandom;
+    await withRawDb(dbD, (db) => {
+      db.run("DELETE FROM magpie_pet_consumed_eggs WHERE partner_id LIKE 'egg-exp-%'");
+      db.run("DELETE FROM partner_events WHERE kind = 'expedition_egg'");
+      db.run("DELETE FROM partners WHERE partner_id LIKE 'egg-exp-%'");
+      db.run("DELETE FROM magpie_pet_care_events WHERE kind = 'expedition-egg'");
+      db.run("DELETE FROM magpie_pet_expeditions WHERE expedition_id IN ('exp-egg-srv-1', 'exp-egg-srv-2')");
+      db.run("UPDATE partners SET current_node_id = '0-001', gauge = 0 WHERE retired_at IS NULL");
+    });
+  }
 });
 
 await serverD.close();
