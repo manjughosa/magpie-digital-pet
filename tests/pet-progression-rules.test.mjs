@@ -443,7 +443,7 @@ test("passive facility bonuses (play bond, expedition energy discount, energy re
   assert.equal(discounted.careState.energy, 73);
 
   const boostedRegen = decayCareState({ ...base, energy: 40, lastDecayAt: 0 }, 3_600_000, { energyRegenMultiplier: 1.35 });
-  assert.equal(Math.round((boostedRegen.energy - 40) * 100) / 100, 4.05);
+  assert.equal(Math.round((boostedRegen.energy - 40) * 100) / 100, 5.67);
 
   // patrol base rate = 0.55 + baby-curiosity 0.08 = 0.63; random = 0.65 fails without bonus, succeeds with monument +0.10 (0.73)
   const exp = runningExpedition({ kind: "patrol", endsAt: EXPEDITIONS.patrol.durationMs });

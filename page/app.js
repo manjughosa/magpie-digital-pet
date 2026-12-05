@@ -5391,6 +5391,22 @@ function updateButtons() {
     btn.dataset.tip = withTip(extraTip);
   }
   updateResetCareButton(s, partner, expRunning, now, previewOnly);
+  const resetStatsBtn = $("btn-reset-care-stats");
+  if (resetStatsBtn) {
+    const cost = Number(resetStatsBtn.dataset.cost);
+    const stats = [care?.satiety, care?.mood, care?.energy, care?.hygiene];
+    const full = stats.every((value) => Math.round(value) === 100);
+    let reason = "";
+    if (!s?.ok) reason = "状态还没读到";
+    else if (previewOnly) reason = "仅预览历史形态";
+    else if (!partner || !care) reason = "没有可以照顾的伙伴";
+    else if (expRunning) reason = "探险中，等它回来吧";
+    else if (full) reason = "四项状态已满";
+    else if (Number(s.collection?.fragments ?? 0) < cost) reason = `数据碎片不足，需要 ${cost} 个`;
+    if (reason && armedConfirm?.btn === resetStatsBtn) disarmConfirm();
+    resetStatsBtn.disabled = Boolean(reason);
+    resetStatsBtn.title = reason || "补满饱食、心情、精力和清洁";
+  }
   if (!s || !s.ok) hint.textContent = "";
   else if (!partner) hint.textContent = "先孵一颗蛋，再来照顾它。";
   else if (previewOnly) hint.textContent = "当前仅预览历史形态；切回背包里的伙伴即可照顾或探险。";

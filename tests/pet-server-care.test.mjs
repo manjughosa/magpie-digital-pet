@@ -1122,6 +1122,38 @@ await test("pet-display syncs care/expedition to displayed owned partner, enrich
     assert.equal(fed.json.state.care.state.partnerId, shownState.partner.viewPartnerId);
     assert.ok(fed.json.state.care.state.satiety > 81.9);
 
+    const resetCondition = () => httpJson(serverD.port, "/api/command", {
+      method: "POST",
+      body: { name: "pet-reset-care-stats" },
+    });
+    const seedFragments = (quantity) => withRawDb(dbD, (db) => db.run(
+      "INSERT INTO magpie_pet_inventory (item_id, kind, quantity, equipped) VALUES ('fragments', 'currency', ?, 0) ON CONFLICT(item_id) DO UPDATE SET quantity = excluded.quantity",
+      [quantity],
+    ));
+    seedFragments(3);
+    const poor = await resetCondition();
+    assert.equal(poor.status, 400);
+    assert.equal(poor.json.reason, "insufficient-fragments");
+    const afterPoor = (await httpJson(serverD.port, "/api/state")).json;
+    assert.equal(afterPoor.collection.fragments, 3);
+    assert.ok(afterPoor.care.state.satiety < 83);
+
+    seedFragments(8);
+    const reset = await resetCondition();
+    assert.equal(reset.status, 200);
+    assert.equal(reset.json.state.collection.fragments, 4);
+    const toppedUp = reset.json.state.care.state;
+    assert.equal(toppedUp.partnerId, shownState.partner.viewPartnerId);
+    assert.deepEqual(["satiety", "mood", "energy", "hygiene"].map((key) => Math.round(toppedUp[key])), [100, 100, 100, 100]);
+    assert.deepEqual(toppedUp.burstUses, fed.json.state.care.state.burstUses);
+    assert.deepEqual(toppedUp.cooldowns, fed.json.state.care.state.cooldowns);
+    assert.equal(toppedUp.bond, fed.json.state.care.state.bond);
+
+    const repeated = await resetCondition();
+    assert.equal(repeated.status, 400);
+    assert.equal(repeated.json.reason, "nothing-to-reset");
+    assert.equal((await httpJson(serverD.port, "/api/state")).json.collection.fragments, 4);
+
     const exp = await httpJson(serverD.port, "/api/command", {
       method: "POST",
       body: { name: "pet-expedition-start", args: "patrol" },
@@ -1129,6 +1161,9 @@ await test("pet-display syncs care/expedition to displayed owned partner, enrich
     assert.equal(exp.status, 200);
     assert.equal(exp.json.state.expedition?.partnerId, shownState.partner.viewPartnerId);
     assert.equal(exp.json.state.expedition?.status, "running");
+    const away = await resetCondition();
+    assert.equal(away.status, 400);
+    assert.equal(away.json.reason, "expedition-running");
 
     // dex 条目应带上各自的 careSummary 与 expeditionStatus
     const dex2001 = exp.json.state.dex.find((d) => d.id === "2-001");
@@ -1165,6 +1200,9 @@ await test("pet-display syncs care/expedition to displayed owned partner, enrich
     });
     assert.equal(blocked.status, 400);
     assert.equal(blocked.json.reason, "preview-only-partner");
+    const blockedReset = await resetCondition();
+    assert.equal(blockedReset.status, 400);
+    assert.equal(blockedReset.json.reason, "preview-only-partner");
 
     // 5. 切回出战蛋并置为四项全低（羸弱）：应暴露 weak 状态、xpMultiplier=0.75 并拦住玩耍与探险
     await httpJson(serverD.port, "/api/command", { method: "POST", body: { name: "pet-display", args: "0-001" } });

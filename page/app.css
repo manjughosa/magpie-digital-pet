@@ -755,6 +755,13 @@ h2 {
   stroke-linejoin: round;
 }
 
+#btn-reset-care-stats {
+  width: 100%;
+  min-height: 32px;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
 /* ---------------- Moment 1: Pixel Habitat Console ---------------- */
 
 .habitat {

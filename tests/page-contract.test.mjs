@@ -88,6 +88,7 @@ test("all pet-* and digital-pet-* commands have buttons", () => {
     "pet-rest",
     "pet-pet-egg",
     "pet-reset-care-uses",
+    "pet-reset-care-stats",
     "pet-expedition-start",
     "pet-expedition-claim",
     "pet-decoration-equip",
@@ -110,6 +111,10 @@ test("care reset sits in the daily-care header and requires a second click", () 
   assert.match(button, /data-confirm="1"/);
   assert.match(button, /data-confirm-label="再点一次确认"/);
   assert.match(button, /data-confirm-message="[^"]*消耗 2 个数据碎片/);
+  const statsButton = section.match(/<button[^>]*id="btn-reset-care-stats"[\s\S]*?<\/button>/)?.[0] ?? "";
+  assert.match(statsButton, /data-confirm="1"/);
+  assert.match(statsButton, /data-confirm-message="[^"]*消耗 4 个数据碎片/);
+  assert.match(statsButton, /重置所有状态/);
   assert.match(js, /btn\.dataset\.confirmLabel/);
   assert.match(js, /btn\.dataset\.armed = "1"/);
   assert.match(css, /\.section-head\s*\{/);

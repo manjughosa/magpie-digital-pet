@@ -430,6 +430,36 @@ if (!PW_PATH || !EDGE_PATH) {
       console.log(`  screenshot: ${shot}`);
       await context.close();
     });
+
+    await test("reset all stats confirms the cost and refills the four meters on the page", async () => {
+      withRawDb(pageDb, (db) => {
+        db.run(
+          "INSERT INTO magpie_pet_inventory (item_id, kind, quantity, equipped) VALUES ('fragments', 'currency', 8, 0) ON CONFLICT(item_id) DO UPDATE SET quantity = 8",
+        );
+      });
+      const context = await browser.newContext({ viewport: { width: 420, height: 900 }, colorScheme: "light" });
+      try {
+        const page = await context.newPage();
+        await page.goto(`http://127.0.0.1:${PAGE_PORT}/?theme=light`, { waitUntil: "load" });
+        const reset = page.locator("#actions #btn-reset-care-stats");
+        assert.match(await reset.innerText(), /重置所有状态[\s\S]*4 碎片/);
+        await reset.click();
+        assert.match(await reset.innerText(), /再点一次确认/);
+        assert.equal((await httpJson(PAGE_PORT, "/api/state")).json.collection.fragments, 8);
+
+        const [response] = await Promise.all([
+          page.waitForResponse((res) => new URL(res.url()).pathname === "/api/command" && res.request().method() === "POST"),
+          reset.click(),
+        ]);
+        assert.equal(response.status(), 200);
+        assert.equal((await response.json()).state.collection.fragments, 4);
+        await page.waitForFunction(() => ["satiety", "mood", "energy", "hygiene"].every((stat) =>
+          document.querySelector(`#care-bars [data-stat="${stat}"] .care-val`)?.textContent === "100"));
+        assert.equal(await reset.isDisabled(), true);
+      } finally {
+        await context.close();
+      }
+    });
   } finally {
     await browser.close();
     await pageServer.close();

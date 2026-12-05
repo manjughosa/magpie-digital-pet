@@ -199,7 +199,7 @@
                   data-confirm-message="再点一次就消耗 2 个数据碎片，重置点心、玩耍、清洁和休息的可用次数与冷却。"
                   title="消耗 2 个数据碎片，恢复点心、玩耍、清洁和休息的可用次数与冷却">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 1-2.34-5.66"/></svg>
-                  <span>重置</span>
+                  <span>重置照顾次数</span>
                   <span class="muted small">2 ◆</span>
                 </button>
               </div>
@@ -210,6 +210,14 @@
                 <button type="button" data-command="pet-rest" data-cooldown="rest">休息</button>
                 <button type="button" data-command="pet-pet-egg" data-cooldown="petEgg" id="btn-pet-egg">摸蛋</button>
               </div>
+              <button type="button" class="care-reset" id="btn-reset-care-stats" disabled
+                data-command="pet-reset-care-stats" data-confirm="1" data-cost="4"
+                data-confirm-label="再点一次确认"
+                data-confirm-message="再点一次就消耗 4 个数据碎片，把饱食、心情、精力和清洁补满。"
+                title="补满饱食、心情、精力和清洁">
+                <span>重置所有状态</span>
+                <span class="muted small">4 碎片</span>
+              </button>
               <p class="small muted hint" id="actions-hint"></p>
             </section>
           </div>

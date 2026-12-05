@@ -52,16 +52,17 @@ test("createDefaultCareState returns the documented initial values", () => {
 test("decay caps 48 hours offline to 24 hours and never lowers bond", () => {
   const state = { ...createDefaultCareState("p1", 0), bond: 12 };
   const decayed = decayCareState(state, 48 * HOUR);
-  assert.deepEqual(pick(decayed, ["satiety", "mood", "energy", "hygiene", "bond"]), [24, 34, 100, 51, 12]);
+  assert.deepEqual(pick(decayed, ["satiety", "mood", "energy", "hygiene", "bond"]), [72 - 48 / 1.8, 50, 100, 75 - 24 / 1.8, 12]);
   assert.equal(decayed.lastDecayAt, 48 * HOUR);
   // original object untouched
   assert.deepEqual(pick(state, ["satiety", "mood", "energy", "hygiene", "bond"]), [72, 70, 80, 75, 12]);
 });
 
-test("decay applies the exact hourly rates and clamps to 0-100", () => {
+test("1.8 hours causes one old hour of decay and energy recovers 1.4 times as fast", () => {
   const state = createDefaultCareState("p1", 0);
-  const oneHour = decayCareState(state, 1 * HOUR);
-  assert.deepEqual(pick(oneHour, ["satiety", "mood", "energy", "hygiene"]), [70, 68.5, 83, 74]);
+  const after = decayCareState(state, 1.8 * HOUR);
+  assert.deepEqual(pick(after, ["satiety", "mood", "hygiene"]), [70, 68.5, 74]);
+  assert.ok(Math.abs(after.energy - (80 + 3 * 1.4 * 1.8)) < 1e-9);
   const low = { ...state, satiety: 1, mood: 1, hygiene: 0.5 };
   const floored = decayCareState(low, 24 * HOUR);
   assert.deepEqual(pick(floored, ["satiety", "mood", "hygiene"]), [0, 0, 0]);
@@ -236,9 +237,9 @@ test("evaluatePetStatuses covers weak (4-low), sick, single debuffs, radiant, bo
 
   // 3. 脏兮兮加速心情衰减 ×1.5，深度羁绊 (bond >= 50) 减缓衰减 ×0.8
   const dirtyDecayed = decayCareState({ ...base, hygiene: 20, mood: 50 }, 1 * HOUR);
-  assert.ok(Math.abs(dirtyDecayed.mood - (50 - 1.5 * 1.5)) < 0.01);
+  assert.ok(Math.abs(dirtyDecayed.mood - (50 - 1.5 * 1.5 / 1.8)) < 0.01);
   const bondedDecayed = decayCareState({ ...base, bond: 50, satiety: 80 }, 1 * HOUR);
-  assert.ok(Math.abs(bondedDecayed.satiety - (80 - 2 * 0.8)) < 0.01);
+  assert.ok(Math.abs(bondedDecayed.satiety - (80 - 2 * 0.8 / 1.8)) < 0.01);
 
   // 4. 元气满满 + 心意相通
   const radiant = evaluatePetStatuses({ ...base, satiety: 80, mood: 80, energy: 80, hygiene: 80, bond: 80 });

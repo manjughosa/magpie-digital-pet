@@ -171,8 +171,8 @@ test("performAction allows four snacks before cooldown and persists the count", 
   assert.equal(refused.ok, false);
   assert.equal(refused.reason, "cooldown");
 
-  // One hour later the stored state decays by 2 satiety per hour.
-  const decayed = store.getCareSnapshot("p1", t0 + 60 * MINUTE);
+  // After 1.8 hours, the stored state loses two satiety points.
+  const decayed = store.getCareSnapshot("p1", t0 + 108 * MINUTE);
   assert.ok(Math.abs(decayed.state.satiety - 98) < 0.01, `${decayed.state.satiety} !~ 98`);
   store.close();
 });
